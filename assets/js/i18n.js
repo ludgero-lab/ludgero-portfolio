@@ -90,6 +90,24 @@
     "pager.titulo":     { pt: "Continue explorando", en: "Keep exploring" },
 
     /* --- Sobre ---------------------------------------------------------- */
+    /* --- Projeto em andamento ------------------------------------------ */
+    "wip.titulo":       { pt: "Em Andamento", en: "In Progress" },
+    "wip.contexto":     { pt: "Produto digital para uma parapsicóloga clínica",
+                          en: "Digital product for a clinical parapsychologist" },
+    "wip.texto": {
+      pt: "Uma profissional com demanda real e quase nenhuma presença digital. Estou desenhando com ela o caminho até o primeiro contato, do briefing ao site no ar, validando cada etapa com pessoas reais.",
+      en: "A practitioner with real demand and almost no digital presence. I'm designing with her the path to the first contact, from briefing to a live site, validating each step with real people."
+    },
+    "wip.data":         { pt: "Atualizado em dez/2026", en: "Updated Dec 2026" },
+    "wip.link":         { pt: "Protótipo em teste",     en: "Prototype in testing" },
+    "wip.linha":        { pt: "Etapas do projeto",      en: "Project stages" },
+    "wip.hoje":         { pt: "Hoje",                   en: "Today" },
+    "wip.etapa.1":      { pt: "Estratégia",             en: "Strategy" },
+    "wip.etapa.2":      { pt: "Estrutura",              en: "Structure" },
+    "wip.etapa.3":      { pt: "Validação",              en: "Validation" },
+    "wip.etapa.4":      { pt: "Design e construção",    en: "Design and build" },
+    "wip.etapa.5":      { pt: "Lançamento e medição",   en: "Launch and measurement" },
+
     "sobre.titulo":     { pt: "Sobre", en: "About" },
     "sobre.retratoAlt": { pt: "Retrato de Ludgero Ricardo Abilino",
                           en: "Portrait of Ludgero Ricardo Abilino" },

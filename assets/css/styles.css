@@ -1085,6 +1085,169 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 }
 
 /* ==========================================================================
+   HOME — Em andamento
+   ========================================================================== */
+
+/* A mesma moldura do card de case: filete de ponta a ponta, marcador de
+   acento sobre ele e o recuo passado para dentro. Sem hover nem fundo, porque
+   aqui o bloco não é um link — a única ação é o colchete. */
+.wip {
+  position: relative;
+  border-block: 1px solid var(--line);
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 48px var(--gutter) 56px;
+}
+.wip::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: var(--gutter);
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* As proporções do card de case, para o título, o texto e a ação caírem nas
+   mesmas verticais que o título, a miniatura e o KPI da lista acima. */
+.wip__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.97fr) minmax(0, 1fr);
+  align-items: start;
+}
+.wip__col-a { padding-right: 40px; }
+.wip__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 2.1vw, 29px);
+  line-height: 1.25;
+  color: var(--fg);
+}
+.wip__contexto {
+  margin-top: 12px;
+  max-width: 34ch;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--fg-4);
+}
+.wip__texto {
+  padding-inline: 24px;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--fg-3);
+  max-width: 46ch;
+}
+.wip__col-c {
+  align-self: stretch;
+  border-left: 1px solid var(--line);
+  padding-left: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.wip__col-c .cta-colchete { margin-top: 24px; }
+
+/* O mesmo aviso do "Disponível para contratação", com o ponto no acento:
+   verde ali quer dizer "livre"; aqui o pulso diz "em curso". */
+.wip__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+}
+.wip__status b {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+  animation: pulseAcento 2.4s var(--ease) infinite;
+}
+@keyframes pulseAcento {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); }
+  70% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+
+/* --- Linha do tempo --------------------------------------------------------
+   Cinco colunas iguais; cada ponto fica no começo da sua, com o rótulo
+   alinhado a ele. O trilho é desenhado por trecho: cada item pinta o pedaço
+   que sai do seu ponto até o próximo. Assim o estado de um item decide a cor
+   do trecho dele, e a mesma regra serve na horizontal e na vertical. O último
+   trecho segue até a borda, como linha que ainda não tem fim. */
+.wip__linha {
+  --ponto: 10px;
+  --trilho: 2px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 56px;
+  padding-top: 28px;
+}
+.wip__linha li {
+  position: relative;
+  padding: calc(var(--ponto) + 18px) 16px 0 0;
+}
+/* Trecho do trilho. */
+.wip__linha li::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--ponto) / 2 - var(--trilho) / 2);
+  left: 0;
+  right: 0;
+  height: var(--trilho);
+  background: var(--line-strong);
+}
+/* Ponto. */
+.wip__linha li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--ponto);
+  height: var(--ponto);
+  border-radius: 50%;
+  background: var(--line-loud);
+}
+.wip__linha span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  /* Futuro: o degrau mais baixo da escala que ainda passa de 4.5:1. */
+  color: var(--fg-6);
+}
+
+.wip__linha [data-estado="feito"]::before,
+.wip__linha [data-estado="feito"]::after { background: var(--accent); }
+.wip__linha [data-estado="feito"] span { color: var(--fg-3); }
+
+/* Hoje: ponto maior, com anel, centrado no mesmo eixo dos outros. */
+.wip__linha [data-estado="atual"]::after {
+  --hoje: 16px;
+  top: calc(var(--ponto) / 2 - var(--hoje) / 2);
+  left: calc(var(--ponto) / 2 - var(--hoje) / 2);
+  width: var(--hoje);
+  height: var(--hoje);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-wash);
+}
+.wip__linha [data-estado="atual"] span { color: var(--fg); font-weight: 600; }
+.wip__linha em {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: -3px;
+  font-style: normal;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ==========================================================================
    HOME — Sobre
    ========================================================================== */
 
@@ -2902,6 +3065,12 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
      de 24px do texto sai junto. */
   .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
   .about > :last-child { padding-left: 0; }
+  /* Em andamento: título e texto lado a lado, a ação desce para baixo do
+     título com filete por cima — como o KPI desce no card de case. */
+  .wip__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 32px; }
+  .wip__col-a { padding-right: 32px; }
+  .wip__texto { padding-inline: 0; }
+  .wip__col-c { grid-column: 1; border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 24px; }
   /* A grade de terços segue valendo; só o respiro entre nav e texto encolhe. */
   .case-body > .case-nav { padding-right: 28px; }
   .kpi-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2938,6 +3107,29 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
      coluna única o retrato fica na margem e o texto e o botão seguem
      centrados sob ele. */
   .about__aside { position: static; }
+  /* Em andamento: tudo empilha na mesma ordem e a linha do tempo fica de pé.
+     Cada trecho do trilho passa a descer do seu ponto até o próximo; o último
+     some, porque na vertical não há borda para ele seguir. */
+  .wip { padding-block: 40px 48px; }
+  .wip__grid { grid-template-columns: 1fr; row-gap: 24px; }
+  .wip__col-a { padding-right: 0; }
+  .wip__col-c { grid-column: 1; }
+  .wip__linha { grid-template-columns: 1fr; margin-top: 40px; padding-top: 0; }
+  .wip__linha li { padding: 0 0 28px calc(var(--ponto) + 18px); }
+  .wip__linha li:last-child { padding-bottom: 0; }
+  .wip__linha li::before {
+    top: calc(var(--ponto) / 2);
+    bottom: calc(var(--ponto) / -2);
+    left: calc(var(--ponto) / 2 - var(--trilho) / 2);
+    right: auto;
+    width: var(--trilho);
+    height: auto;
+  }
+  .wip__linha li:last-child::before { display: none; }
+  .wip__linha span { line-height: var(--ponto); }
+  .wip__linha em { position: static; display: block; margin-bottom: 8px; line-height: var(--ponto); }
+  .wip__linha [data-estado="atual"] { padding-top: 0; }
+  .wip__linha [data-estado="atual"]::after { top: calc(var(--ponto) / 2 - 8px); }
   /* Coluna única: a grade de terços some e o recuo volta para o contêiner. */
   .case-body {
     grid-template-columns: 1fr;

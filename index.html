@@ -46,7 +46,7 @@
      uma vez, em vez de misturado.
 
      Formato: data da publicação e uma letra, para o caso de duas no mesmo dia. -->
-<link rel="stylesheet" href="assets/css/styles.css?v=20261111a">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261214a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><text x='50' y='68' font-family='Barlow,sans-serif' font-weight='900' font-size='46' fill='%23fff' text-anchor='middle'>LRA</text></svg>">
 
 <script>
@@ -251,6 +251,62 @@
         <span class="section-head__count">01 / 03</span>
       </div>
       <div class="case-list" id="case-list"><!-- montado por app.js --></div>
+    </section>
+
+    <!-- Projeto em andamento. Não é um case: é uma faixa curta que mostra
+         que existe trabalho em curso, e sai quando o case ficar pronto. Por
+         isso vem depois dos cases, e não antes — eles continuam sendo a
+         prova principal.
+
+         A grade de cima é a mesma dos cards de case (título, texto, ação),
+         para os três eixos caírem nas mesmas verticais da lista acima.
+
+         Ao mudar de etapa: passar o "atual" para "feito", marcar o próximo
+         como "atual", mover o rótulo "Hoje" junto e atualizar a data. -->
+    <section class="wrap" id="andamento" aria-labelledby="andamento-title">
+      <div class="section-head reveal">
+        <h2 class="eyebrow" id="andamento-title" data-i18n="wip.titulo">Em Andamento</h2>
+      </div>
+      <article class="wip reveal">
+        <div class="wip__grid">
+          <div class="wip__col-a">
+            <h3 class="wip__title">Percurso</h3>
+            <p class="wip__contexto" data-i18n="wip.contexto">Produto digital para uma parapsicóloga clínica</p>
+          </div>
+          <p class="wip__texto" data-i18n="wip.texto">Uma profissional com demanda real e quase nenhuma presença digital. Estou desenhando com ela o caminho até o primeiro contato, do briefing ao site no ar, validando cada etapa com pessoas reais.</p>
+          <div class="wip__col-c">
+            <p class="wip__status">
+              <b aria-hidden="true"></b>
+              <span data-i18n="wip.data">Atualizado em dez/2026</span>
+            </p>
+            <a class="cta-colchete"
+               href="https://ludgero-lab.github.io/percurso-prototipo/site/"
+               target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">[</span>
+              <span data-i18n="wip.link">Protótipo em teste</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M8.5 7H17v8.5"/>
+              </svg>
+              <span aria-hidden="true">]</span>
+              <span class="sr-only" data-i18n="sobre.whatsNota">(abre em nova aba)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cinco pontos que agrupam as dez fases do roteiro. O estado mora
+             no data-estado de cada item; o CSS pinta a linha e os pontos a
+             partir dele. A fase do case não vira ponto: esta faixa já é ela. -->
+        <ol class="wip__linha" aria-label="Etapas do projeto" data-i18n-aria="wip.linha">
+          <li data-estado="feito"><span data-i18n="wip.etapa.1">Estratégia</span></li>
+          <li data-estado="feito"><span data-i18n="wip.etapa.2">Estrutura</span></li>
+          <li data-estado="atual" aria-current="step">
+            <em data-i18n="wip.hoje">Hoje</em>
+            <span data-i18n="wip.etapa.3">Validação</span>
+          </li>
+          <li data-estado="futuro"><span data-i18n="wip.etapa.4">Design e construção</span></li>
+          <li data-estado="futuro"><span data-i18n="wip.etapa.5">Lançamento e medição</span></li>
+        </ol>
+      </article>
     </section>
 
     <section class="wrap" id="sobre" aria-labelledby="sobre-title">
@@ -463,10 +519,10 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- O mesmo ?v= do <link> do <head>. Ver a nota lá sobre por que existe. -->
-<script src="assets/js/i18n.js?v=20261111a"></script>
-<script src="assets/js/tool-icons.js?v=20261111a"></script>
-<script src="assets/js/cases.js?v=20261111a"></script>
-<script src="assets/js/app.js?v=20261111a"></script>
+<script src="assets/js/i18n.js?v=20261214a"></script>
+<script src="assets/js/tool-icons.js?v=20261214a"></script>
+<script src="assets/js/cases.js?v=20261214a"></script>
+<script src="assets/js/app.js?v=20261214a"></script>
 
 <!-- Cloudflare Web Analytics: sem cookies e sem identificar ninguém, então
      não exige aviso de consentimento.
