@@ -704,8 +704,6 @@ precisa do seu.
 
 ## Pontos em aberto
 
-- **Percurso — texto a confirmar**: no `cases.js`, os exemplos de uso medido
-  no texto de Lançamento e medição, que aparecem com [confirmar] na página
-  até serem revisados. O número de participantes da Validação muda a cada
-  rodada de testes.
+- **Percurso — número de participantes**: o destaque da Validação, no
+  `cases.js`, muda a cada rodada de testes.
 - **Versão EN**: o seletor de idioma está presente mas ainda sem tradução.

@@ -1198,9 +1198,6 @@
        link: { url: "https://…", rotulo: { pt: "Ver o site", en: "View the site" } }
      (até dez/2026 era o protótipo:
       https://ludgero-lab.github.io/percurso-prototipo/site/)
-
-     Os trechos marcados [confirmar] ainda serão revisados e aparecem assim na
-     página até lá.
      ------------------------------------------------------------------------ */
   const PERCURSO = {
     link: null,
@@ -1251,9 +1248,8 @@
         estado: "futuro",
         nome: { pt: "Lançamento e medição", en: "Launch and measurement" },
         texto: {
-          // [confirmar] os exemplos de uso medido
-          pt: "Previsto: publicar o site e acompanhar o uso real, [confirmar: como pedidos de agendamento e conclusões do quiz], para orientar a próxima versão.",
-          en: "Planned: launch the site and track real usage, [confirm: such as booking requests and quiz completions], to guide the next version."
+          pt: "Previsto: publicar o site e acompanhar o uso real, como pedidos de agendamento e conclusões do quiz, para orientar a próxima versão.",
+          en: "Planned: launch the site and track real usage, such as booking requests and quiz completions, to guide the next version."
         },
         destaque: null
       }
