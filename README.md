@@ -699,10 +699,6 @@ precisa do seu.
 
 ## Pontos em aberto
 
-- **Outros Projetos — dados a confirmar**: no `cases.js`, o ano do ROB; a
-  área, o ano e a descrição da Matriz de Competências; e o título em inglês da
-  Matriz ("21st Century Competency Matrix"). Os valores pendentes aparecem
-  entre [colchetes] na página até serem trocados.
 - **Percurso — textos a confirmar**: no `cases.js`, o número de participantes
   do destaque da Validação e os exemplos de uso medido no texto de Lançamento
   e medição. Aparecem com [confirmar] na página até serem revisados.

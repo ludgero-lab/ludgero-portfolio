@@ -1151,7 +1151,7 @@
     },
     {
       title: "ROB",
-      meta: [{ pt: "IA Conversacional", en: "Conversational AI" }, "UX", { pt: "[ano]", en: "[year]" }], // A CONFIRMAR: ano
+      meta: [{ pt: "IA Conversacional", en: "Conversational AI" }, "UX", "2023"],
       desc: {
         pt: "Prova de conceito de um assistente conversacional com IA para aprendizado corporativo.",
         en: "Proof of concept for an AI conversational assistant for corporate learning."
@@ -1164,9 +1164,14 @@
       }
     },
     {
-      title: { pt: "Matriz de Competências para o Século 21", en: "21st Century Competency Matrix" },
-      meta: ["Instituto Ayrton Senna", { pt: "[área]", en: "[area]" }, { pt: "[ano]", en: "[year]" }], // A CONFIRMAR: área e ano
-      desc: { pt: "[uma linha sobre o que foi feito]", en: "[one line]" }, // A CONFIRMAR
+      // O nome completo do projeto é "Matriz de Competências para o século
+      // XXI"; no card vai a forma curta.
+      title: { pt: "Matriz de Competências", en: "Competency Matrix" },
+      meta: [{ pt: "Educação", en: "Education" }, "UX/UI", "2017"],
+      desc: {
+        pt: "Objetos digitais lúdicos para a formação de professores do Instituto Ayrton Senna.",
+        en: "Playful digital learning objects for teacher training at Instituto Ayrton Senna."
+      },
       url: "https://www.behance.net/gallery/135328169/Matriz-de-competencias-para-o-sculo-21-IAS",
       thumb: "assets/img/outros-projetos/instituto-ayrton-senna",
       thumbAlt: {
