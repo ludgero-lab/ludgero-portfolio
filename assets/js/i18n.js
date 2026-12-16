@@ -116,11 +116,10 @@
     "wip.status.atual": { pt: "Em andamento",           en: "In progress" },
     "wip.status.futuro":{ pt: "Próxima etapa",          en: "Next step" },
 
-    /* --- Outros projetos (Behance) ------------------------------------- */
-    // O conteúdo dos cards mora em OUTROS_PROJETOS, no cases.js.
-    "outros.titulo":    { pt: "Outros Projetos", en: "Other Projects" },
-    "outros.subtitulo": { pt: "Trabalhos anteriores publicados no Behance.",
-                          en: "Earlier work published on Behance." },
+    /* --- Behance (a seção já se chamou "Outros Projetos") -------------- */
+    // O conteúdo dos cards mora em OUTROS_PROJETOS, no cases.js. O título é
+    // o nome da plataforma, igual nos dois idiomas.
+    "outros.titulo":    { pt: "Behance", en: "Behance" },
     "outros.ver":       { pt: "Ver no Behance", en: "View on Behance" },
     // Rótulo do card inteiro: "Abrir" + título + este fecho.
     "outros.abrir":     { pt: "Abrir", en: "Open" },

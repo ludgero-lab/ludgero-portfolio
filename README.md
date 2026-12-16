@@ -324,7 +324,7 @@ Entre a faixa de Tecnologia e o Sobre, três seções dentro de um invólucro
 |---|---|---|
 | Cases de Destaque | `#cases` | os três cases, em faixas de ponta a ponta |
 | Projeto em Andamento | `#em-desenvolvimento` | o card do Projeto Percurso, com a linha de etapas em abas |
-| Outros Projetos | `#outros-projetos` | trabalhos do Behance, em cards compactos |
+| Behance | `#outros-projetos` | trabalhos do Behance, em cards compactos |
 
 "Projeto em Andamento" já se chamou **"Em Andamento"**, com a âncora
 `#andamento`, e **"Em Desenvolvimento"**, que deu a âncora atual
@@ -333,10 +333,11 @@ mais antiga continuam funcionando: o `app.js` a traduz para a nova
 (`ANCORAS_ANTIGAS`), ao abrir a página e dentro dela.
 
 **Cabeçalho das seções.** O título é o próprio eyebrow (`h2.eyebrow`, preso sob
-o header), como em todo o site — não há um rótulo acima dele. Outros Projetos
-tem um subtítulo (`.section-sub`), um degrau abaixo do texto
-dos cards (13px em `--fg-5`, contra 14px em `--fg-4`), para ler como parte do
-cabeçalho e não do conteúdo.
+o header), como em todo o site — não há um rótulo acima dele, nem
+subtítulo. A seção Behance já se chamou **"Outros Projetos"**, com o
+subtítulo "Trabalhos anteriores publicados no Behance."; o nome da plataforma
+no título tornou a frase redundante. A âncora `#outros-projetos` ficou, para
+não quebrar links.
 
 **Menu.** No header, "Projetos" leva ao começo do bloco, sem dropdown. No menu
 mobile as três seções aparecem como subitens, sempre visíveis, recuados sob
@@ -344,8 +345,8 @@ mobile as três seções aparecem como subitens, sempre visíveis, recuados sob
 aparecem, acima disso ficam ocultos). Os subitens usam as mesmas chaves de
 tradução dos títulos das seções, para o menu e a página nunca dizerem nomes
 diferentes. O scrollspy observa só as seções-folha e acende todo link cuja
-seção contém a que está à frente: em Outros Projetos acendem "Projetos" e
-"Outros Projetos".
+seção contém a que está à frente: em Behance acendem "Projetos" e
+"Behance".
 
 **Rolagem até as seções.** `.projetos`, as três seções e `#sobre` têm
 `scroll-margin-top: var(--header-h)`. Rolando para cima o header reaparece, e
@@ -398,7 +399,7 @@ do `i18n.js`; a data do "Atualizado em" é `wip.data`.
 - **Movimento**: fade de 180ms com `--ease` só no painel que entra; com
   movimento reduzido, troca seca.
 
-### Outros Projetos
+### Behance
 
 Os cards vêm de `OUTROS_PROJETOS`, no fim do `cases.js`: título, linha de
 metadados, descrição, URL do Behance, capa e `alt`, com `{ pt, en }` onde o
@@ -425,14 +426,10 @@ array.
   ficava a 21:1 — mais forte que qualquer texto. O token `--capa-brilho` (0.88
   no escuro, 1 no claro) baixa o brilho sem tocar no matiz, e o hover devolve
   o brilho cheio.
-- **Grade**: a partir de 1181px (o mesmo corte das 3 colunas dos cases), 4
-  colunas — a apresentação ("Trabalhos anteriores…") na primeira e os três
-  cards nas outras. Assim as capas ficam um degrau abaixo das imagens dos
-  cases (em 1440px, 310px contra 359px; com 3 colunas eram 422px, maiores que
-  as dos cases). Abaixo disso a apresentação volta a ser subtítulo, acima do
-  filete, e a grade é 3 colunas até 1024px, 2 até 640px e 1 abaixo disso;
-  nessas larguras a imagem dos cases fica numa coluna larga, e as capas não
-  passam dela.
+- **Grade**: 3 colunas a partir de 1024px, 2 a partir de 640px (o terceiro
+  card fica sozinho, à esquerda, com a mesma largura), 1 abaixo disso. Em
+  1440px as capas ficam mais largas que as imagens dos cases (422px contra
+  359px), mas, em faixa, mais baixas (237px contra 298px).
 
 ## Menu mobile
 

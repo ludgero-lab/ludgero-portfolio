@@ -1120,7 +1120,8 @@
   };
 
   /* ---------------------------------------------------------------------------
-     Outros Projetos — trabalhos anteriores publicados no Behance.
+     Outros Projetos — trabalhos anteriores publicados no Behance. Na home a
+     seção se chama "Behance".
 
      Cards compactos na home, depois de "Projeto em Andamento". Cada um é um link
      só, para a página do projeto no Behance. Capas em

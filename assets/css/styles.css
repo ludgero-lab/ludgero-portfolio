@@ -1387,41 +1387,13 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 
 /* Âncoras do menu: a seção para logo abaixo do header. Rolando para cima o
    header reaparece, e sem esta margem cobria o começo da seção — o
-   cabeçalho preso se salvava, mas o subtítulo logo abaixo dele não. */
+   cabeçalho preso se salvava, mas o que vinha logo abaixo dele não. */
 .projetos,
 .projetos > section,
 #sobre { scroll-margin-top: var(--header-h, 66px); }
 
 /* ==========================================================================
-   HOME — Subtítulo de seção
-   ========================================================================== */
-
-/* Uma linha que diz o que a seção reúne. Fica fora do cabeçalho preso, de
-   propósito: ele é uma régua fina, e uma frase inteira presa ao topo
-   ocuparia a tela enquanto os cards passam.
-
-   Pertence ao cabeçalho, não aos cards, e por isso fica um degrau abaixo do
-   texto deles: 13px em --fg-5, contra 14px em --fg-4 do contexto do Percurso
-   e da descrição dos cards. Com o mesmo corpo e o mesmo tom, as duas linhas
-   se liam como um nível só, separadas apenas pelo filete. 13px é o corpo do
-   papel nos cards de case; --fg-5 passa de 4.5:1 nos dois temas.
-
-   A medida de 64ch deixa a frase numa linha só no desktop — a 46ch ela
-   quebrava antes da última palavra.
-
-   Os 6px de cima existem pelo cabeçalho preso: chegando pela âncora do menu
-   ele já está preso e desenha o filete, e sem a folga a frase encostava
-   nele. */
-.section-sub {
-  margin: 6px 0 32px;
-  max-width: 64ch;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--fg-5);
-}
-
-/* ==========================================================================
-   HOME — Outros projetos
+   HOME — Behance
    ========================================================================== */
 
 /* O nível mais leve do bloco de Projetos: cards compactos, numa grade, em
@@ -1429,32 +1401,20 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
    a borda como o das outras duas seções, para as três começarem do mesmo
    jeito; sem o marcador de acento, que lá anuncia cada case.
 
-   A partir de 1181px a grade tem quatro colunas: a apresentação da seção na
-   primeira e os três cards nas outras. Com três colunas as capas chegavam a
-   422px de largura, maiores que as imagens dos cases acima (359px) — a seção
-   mais leve tinha as imagens mais fortes. Em quatro elas ficam com ~310px,
-   um degrau abaixo dos cases, sem coluna vazia e sem mudar o card. A lista
-   ocupa as três colunas da direita com o mesmo vão, então as colunas dela
-   caem exatamente nas da grade. */
+   Três colunas de ponta a ponta. As capas ficam mais largas que as imagens
+   dos cases, mas, em faixa (16:9), mais baixas: em 1440px, 237px de altura
+   contra 298px. */
 .outros {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 48px 24px;
   border-top: 1px solid var(--line);
   margin-inline: calc(var(--gutter) * -1);
   padding: 40px var(--gutter) 0;
 }
-/* Na coluna, a apresentação começa na linha das capas. */
-.outros__intro { margin: 0; }
-.outros__lista {
-  grid-column: 2 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 48px 24px;
-}
 /* A grade estica cada item até a altura da linha; o card ocupa o item
    inteiro e empurra o link para a base, então os três terminam juntos. */
-.outros__lista > li { display: flex; }
+.outros > li { display: flex; }
 .outro-card {
   display: flex;
   flex-direction: column;
@@ -1566,32 +1526,13 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 .outro-card:focus-visible .outro-card__cta { color: var(--fg); }
 .outro-card:focus-visible .outro-card__cta svg { transform: translate(3px, -3px); }
 
-/* Abaixo de 1181px — o mesmo corte em que os cases deixam as três colunas —
-   a coluna da apresentação não cabe sem espremer os cards (a linha "IA
-   Conversacional · UX · 2023" pede ~250px e quebraria, tirando os títulos do
-   alinhamento). A apresentação volta para cima do filete, como subtítulo — o
-   mesmo lugar e o mesmo respiro de antes —, a lista assume o filete, e a
-   grade volta à de antes: 3, 2 e 1 coluna. Nessas larguras os cases passam a
-   ter a imagem numa coluna larga, então as capas não passam delas. */
-@media (max-width: 1180px) {
-  .outros {
-    display: block;
-    border-top: 0;
-    margin-inline: 0;
-    padding: 0;
-  }
-  .outros__intro { margin: 6px 0 32px; }
-  .outros__lista {
-    border-top: 1px solid var(--line);
-    margin-inline: calc(var(--gutter) * -1);
-    padding: 40px var(--gutter) 0;
-  }
-}
+/* Duas colunas no tablet; o terceiro card fica sozinho, à esquerda, com a
+   mesma largura dos outros. Uma coluna no celular. */
 @media (max-width: 1023px) {
-  .outros__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .outros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 639px) {
-  .outros__lista { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; }
+  .outros { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; }
 }
 
 /* ==========================================================================
