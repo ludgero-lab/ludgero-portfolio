@@ -1132,9 +1132,28 @@
      médio. Os trechos entre [colchetes] ainda não foram confirmados e
      aparecem assim na página até alguém trocá-los.
 
+     A ordem é a cronológica, do mais antigo para o mais novo: na grade, da
+     esquerda para a direita. Um projeto novo entra no fim.
+
      ROB: não citar o nome do cliente nem marcas de produto neste card.
      ------------------------------------------------------------------------ */
   const OUTROS_PROJETOS = [
+    {
+      // O nome completo do projeto é "Matriz de Competências para o século
+      // XXI"; no card vai a forma curta.
+      title: { pt: "Matriz de Competências", en: "Competency Matrix" },
+      meta: [{ pt: "Educação", en: "Education" }, "UX/UI", "2017"],
+      desc: {
+        pt: "Objetos digitais lúdicos para a formação de professores do Instituto Ayrton Senna.",
+        en: "Playful digital learning objects for teacher training at Instituto Ayrton Senna."
+      },
+      url: "https://www.behance.net/gallery/135328169/Matriz-de-competencias-para-o-sculo-21-IAS",
+      thumb: "assets/img/outros-projetos/instituto-ayrton-senna",
+      thumbAlt: {
+        pt: "Tablet com a matriz de competências: um personagem no centro de uma rede, cercado de ícones de competências",
+        en: "Tablet showing the competency matrix: a character at the center of a network, surrounded by competency icons"
+      }
+    },
     {
       title: "Bradesco Click Conta",
       meta: [{ pt: "Fintech", en: "Fintech" }, "UX/UI", "2020"],
@@ -1161,22 +1180,6 @@
       thumbAlt: {
         pt: "Robô assistente em 3D acenando ao lado de uma janela com o ambiente virtual da conversa",
         en: "3D assistant robot waving beside a window showing the virtual chat environment"
-      }
-    },
-    {
-      // O nome completo do projeto é "Matriz de Competências para o século
-      // XXI"; no card vai a forma curta.
-      title: { pt: "Matriz de Competências", en: "Competency Matrix" },
-      meta: [{ pt: "Educação", en: "Education" }, "UX/UI", "2017"],
-      desc: {
-        pt: "Objetos digitais lúdicos para a formação de professores do Instituto Ayrton Senna.",
-        en: "Playful digital learning objects for teacher training at Instituto Ayrton Senna."
-      },
-      url: "https://www.behance.net/gallery/135328169/Matriz-de-competencias-para-o-sculo-21-IAS",
-      thumb: "assets/img/outros-projetos/instituto-ayrton-senna",
-      thumbAlt: {
-        pt: "Tablet com a matriz de competências: um personagem no centro de uma rede, cercado de ícones de competências",
-        en: "Tablet showing the competency matrix: a character at the center of a network, surrounded by competency icons"
       }
     }
   ];

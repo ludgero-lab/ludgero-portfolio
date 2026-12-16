@@ -402,12 +402,18 @@ do `i18n.js`; a data do "Atualizado em" é `wip.data`.
 
 Os cards vêm de `OUTROS_PROJETOS`, no fim do `cases.js`: título, linha de
 metadados, descrição, URL do Behance, capa e `alt`, com `{ pt, en }` onde o
-texto muda de idioma. Para incluir um projeto, basta um item novo no array.
+texto muda de idioma. A ordem é a cronológica, do mais antigo para o mais
+novo (na grade, da esquerda para a direita): um projeto novo entra no fim do
+array.
 
 - **Capa**: em `assets/img/outros-projetos/`, sempre **808 × 632** (a proporção
   das capas do Behance), em `.webp` com o `.jpg` de reserva, mesmo nome. Em
-  `thumb` vai o caminho sem a extensão. A grade usa `aspect-ratio: 808 / 632`,
-  então uma capa em outra proporção é cortada, nunca distorcida.
+  `thumb` vai o caminho sem a extensão. No card a capa aparece numa faixa
+  16:9 (a proporção dos vídeos do site), mais baixa que a capa: ela entra
+  inteira (`object-fit: contain`), e as laterais que sobram ficam em
+  `--capa-fundo`, o branco das capas, então a faixa parece uma peça só. Um
+  recorte em 16:9 cortaria os logos, que ficam na base das capas. Uma capa
+  nova precisa de fundo branco, ou as laterais vão aparecer.
 - **Card**: um único link para o Behance, com `target="_blank"`,
   `rel="noopener noreferrer"` e `aria-label` "Abrir … no Behance (abre em nova
   aba)". Título em `<h3>`, como nos cards de case.
@@ -419,8 +425,14 @@ texto muda de idioma. Para incluir um projeto, basta um item novo no array.
   ficava a 21:1 — mais forte que qualquer texto. O token `--capa-brilho` (0.88
   no escuro, 1 no claro) baixa o brilho sem tocar no matiz, e o hover devolve
   o brilho cheio.
-- **Grade**: 3 colunas a partir de 1024px, 2 a partir de 640px (o terceiro
-  card fica sozinho, à esquerda, com a mesma largura), 1 abaixo disso.
+- **Grade**: a partir de 1181px (o mesmo corte das 3 colunas dos cases), 4
+  colunas — a apresentação ("Trabalhos anteriores…") na primeira e os três
+  cards nas outras. Assim as capas ficam um degrau abaixo das imagens dos
+  cases (em 1440px, 310px contra 359px; com 3 colunas eram 422px, maiores que
+  as dos cases). Abaixo disso a apresentação volta a ser subtítulo, acima do
+  filete, e a grade é 3 colunas até 1024px, 2 até 640px e 1 abaixo disso;
+  nessas larguras a imagem dos cases fica numa coluna larga, e as capas não
+  passam dela.
 
 ## Menu mobile
 

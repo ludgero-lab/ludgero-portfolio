@@ -46,7 +46,7 @@
      uma vez, em vez de misturado.
 
      Formato: data da publicação e uma letra, para o caso de duas no mesmo dia. -->
-<link rel="stylesheet" href="assets/css/styles.css?v=20261216m">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261216s">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><text x='50' y='68' font-family='Barlow,sans-serif' font-weight='900' font-size='46' fill='%23fff' text-anchor='middle'>LRA</text></svg>">
 
 <script>
@@ -320,8 +320,12 @@
       <div class="section-head reveal">
         <h2 class="eyebrow" id="outros-projetos-title" data-i18n="outros.titulo">Outros Projetos</h2>
       </div>
-      <p class="section-sub reveal" data-i18n="outros.subtitulo">Trabalhos anteriores publicados no Behance.</p>
-      <ul class="outros" id="outros-lista"><!-- montado por app.js --></ul>
+      <!-- No desktop a apresentação é a primeira coluna da grade; abaixo de
+           1024px volta a ser o subtítulo, acima do filete. -->
+      <div class="outros">
+        <p class="section-sub outros__intro reveal" data-i18n="outros.subtitulo">Trabalhos anteriores publicados no Behance.</p>
+        <ul class="outros__lista" id="outros-lista"><!-- montado por app.js --></ul>
+      </div>
     </section>
 
     </div><!-- /#projetos -->
@@ -536,10 +540,10 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- O mesmo ?v= do <link> do <head>. Ver a nota lá sobre por que existe. -->
-<script src="assets/js/i18n.js?v=20261216m"></script>
-<script src="assets/js/tool-icons.js?v=20261216m"></script>
-<script src="assets/js/cases.js?v=20261216m"></script>
-<script src="assets/js/app.js?v=20261216m"></script>
+<script src="assets/js/i18n.js?v=20261216s"></script>
+<script src="assets/js/tool-icons.js?v=20261216s"></script>
+<script src="assets/js/cases.js?v=20261216s"></script>
+<script src="assets/js/app.js?v=20261216s"></script>
 
 <!-- Cloudflare Web Analytics: sem cookies e sem identificar ninguém, então
      não exige aviso de consentimento.

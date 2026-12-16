@@ -61,6 +61,10 @@
      isso brilho, e não inversão nem opacidade, que mostraria o fundo). No
      claro a capa já está no tom da página e fica intacta. */
   --capa-brilho: 0.88;
+  /* O fundo das capas do Behance (medido nos arquivos: branco puro). Preenche
+     as laterais da faixa de Outros Projetos, para a capa inteira caber sem
+     corte e a faixa parecer uma peça só. */
+  --capa-fundo: #ffffff;
 
   /* Identidade do Percurso — só no nome do projeto, no card da home: a
      serifa do nome no topo do protótipo do produto (ui-serif: New York no
@@ -1423,18 +1427,34 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 /* O nível mais leve do bloco de Projetos: cards compactos, numa grade, em
    vez das faixas de ponta a ponta dos cases. O filete de cima corre de borda
    a borda como o das outras duas seções, para as três começarem do mesmo
-   jeito; sem o marcador de acento, que lá anuncia cada case. */
+   jeito; sem o marcador de acento, que lá anuncia cada case.
+
+   A partir de 1181px a grade tem quatro colunas: a apresentação da seção na
+   primeira e os três cards nas outras. Com três colunas as capas chegavam a
+   422px de largura, maiores que as imagens dos cases acima (359px) — a seção
+   mais leve tinha as imagens mais fortes. Em quatro elas ficam com ~310px,
+   um degrau abaixo dos cases, sem coluna vazia e sem mudar o card. A lista
+   ocupa as três colunas da direita com o mesmo vão, então as colunas dela
+   caem exatamente nas da grade. */
 .outros {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 48px 24px;
   border-top: 1px solid var(--line);
   margin-inline: calc(var(--gutter) * -1);
   padding: 40px var(--gutter) 0;
 }
+/* Na coluna, a apresentação começa na linha das capas. */
+.outros__intro { margin: 0; }
+.outros__lista {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 24px;
+}
 /* A grade estica cada item até a altura da linha; o card ocupa o item
    inteiro e empurra o link para a base, então os três terminam juntos. */
-.outros > li { display: flex; }
+.outros__lista > li { display: flex; }
 .outro-card {
   display: flex;
   flex-direction: column;
@@ -1442,22 +1462,34 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 }
 .outro-card:focus-visible { border-radius: var(--radius); }
 
-/* Mesma moldura da miniatura dos cases, na proporção das capas do Behance. */
+/* Mesma moldura da miniatura dos cases, mas em faixa: 16:9, a proporção dos
+   vídeos do site, em vez da quase quadrada das capas do Behance (808 × 632),
+   e por isso mais baixa e mais leve que as imagens dos cases.
+
+   A capa entra inteira (contain), e não recortada: o conteúdo dela ocupa
+   ~500 dos 632px de altura, com logos na base, e um recorte em 16:9 cortaria
+   as marcas. As laterais que sobram ficam no branco da própria capa, e o
+   brilho vale para a faixa toda, então a junta não aparece. */
 .outro-card__thumb {
   display: block;
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--bg-elev);
   border: var(--media-frame);
-  aspect-ratio: 808 / 632;
+  aspect-ratio: 16 / 9;
 }
-.outro-card__thumb picture { display: block; height: 100%; }
+.outro-card__thumb picture {
+  display: block;
+  height: 100%;
+  background: var(--capa-fundo);
+  filter: brightness(var(--capa-brilho));
+  transition: filter 400ms var(--ease);
+}
 .outro-card__thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  filter: brightness(var(--capa-brilho));
-  transition: transform 700ms var(--ease-out), filter 400ms var(--ease);
+  object-fit: contain;
+  transition: transform 700ms var(--ease-out);
 }
 
 /* Linha de apoio no microtipo do cliente do card de case. */
@@ -1522,23 +1554,44 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
    O hover só vale com ponteiro de verdade: no toque o :hover gruda depois do
    toque, e quem voltasse da aba do Behance encontraria o card ainda aceso. */
 @media (hover: hover) {
-  .outro-card:hover .outro-card__thumb img { transform: scale(1.05); filter: none; }
+  .outro-card:hover .outro-card__thumb img { transform: scale(1.05); }
+  .outro-card:hover .outro-card__thumb picture { filter: none; }
   .outro-card:hover .outro-card__title { color: var(--accent); }
   .outro-card:hover .outro-card__cta { color: var(--fg); }
   .outro-card:hover .outro-card__cta svg { transform: translate(3px, -3px); }
 }
-.outro-card:focus-visible .outro-card__thumb img { transform: scale(1.05); filter: none; }
+.outro-card:focus-visible .outro-card__thumb img { transform: scale(1.05); }
+.outro-card:focus-visible .outro-card__thumb picture { filter: none; }
 .outro-card:focus-visible .outro-card__title { color: var(--accent); }
 .outro-card:focus-visible .outro-card__cta { color: var(--fg); }
 .outro-card:focus-visible .outro-card__cta svg { transform: translate(3px, -3px); }
 
-/* Duas colunas no tablet; o terceiro card fica sozinho, à esquerda, com a
-   mesma largura dos outros. Uma coluna no celular. */
+/* Abaixo de 1181px — o mesmo corte em que os cases deixam as três colunas —
+   a coluna da apresentação não cabe sem espremer os cards (a linha "IA
+   Conversacional · UX · 2023" pede ~250px e quebraria, tirando os títulos do
+   alinhamento). A apresentação volta para cima do filete, como subtítulo — o
+   mesmo lugar e o mesmo respiro de antes —, a lista assume o filete, e a
+   grade volta à de antes: 3, 2 e 1 coluna. Nessas larguras os cases passam a
+   ter a imagem numa coluna larga, então as capas não passam delas. */
+@media (max-width: 1180px) {
+  .outros {
+    display: block;
+    border-top: 0;
+    margin-inline: 0;
+    padding: 0;
+  }
+  .outros__intro { margin: 6px 0 32px; }
+  .outros__lista {
+    border-top: 1px solid var(--line);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 40px var(--gutter) 0;
+  }
+}
 @media (max-width: 1023px) {
-  .outros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .outros__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 639px) {
-  .outros { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; }
+  .outros__lista { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; }
 }
 
 /* ==========================================================================
@@ -3642,7 +3695,7 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
   /* A transição já some com a regra geral acima; sem isto a capa ainda
      saltaria para a escala maior, só que de uma vez. */
   .outro-card:hover .outro-card__thumb img,
-  .outro-card:focus-visible .outro-card__thumb img { transform: none; filter: none; }
+  .outro-card:focus-visible .outro-card__thumb img { transform: none; }
   /* Percurso: o painel troca de uma vez, sem fade. A regra geral já zera a
      duração; esta deixa explícito. */
   .wip__painel[data-ativo="true"] { animation: none; }
