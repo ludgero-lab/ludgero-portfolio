@@ -1393,7 +1393,7 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 #sobre { scroll-margin-top: var(--header-h, 66px); }
 
 /* ==========================================================================
-   HOME — Behance
+   HOME — Mais Projetos
    ========================================================================== */
 
 /* O nível mais leve do bloco de Projetos: cards compactos, numa grade, em

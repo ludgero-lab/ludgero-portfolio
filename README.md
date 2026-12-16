@@ -324,7 +324,7 @@ Entre a faixa de Tecnologia e o Sobre, três seções dentro de um invólucro
 |---|---|---|
 | Cases de Destaque | `#cases` | os três cases, em faixas de ponta a ponta |
 | Projeto em Andamento | `#em-desenvolvimento` | o card do Projeto Percurso, com a linha de etapas em abas |
-| Behance | `#outros-projetos` | trabalhos do Behance, em cards compactos |
+| Mais Projetos | `#outros-projetos` | trabalhos do Behance, em cards compactos |
 
 "Projeto em Andamento" já se chamou **"Em Andamento"**, com a âncora
 `#andamento`, e **"Em Desenvolvimento"**, que deu a âncora atual
@@ -334,10 +334,10 @@ mais antiga continuam funcionando: o `app.js` a traduz para a nova
 
 **Cabeçalho das seções.** O título é o próprio eyebrow (`h2.eyebrow`, preso sob
 o header), como em todo o site — não há um rótulo acima dele, nem
-subtítulo. A seção Behance já se chamou **"Outros Projetos"**, com o
-subtítulo "Trabalhos anteriores publicados no Behance."; o nome da plataforma
-no título tornou a frase redundante. A âncora `#outros-projetos` ficou, para
-não quebrar links.
+subtítulo. A seção Mais Projetos já se chamou **"Outros Projetos"**, com o
+subtítulo "Trabalhos anteriores publicados no Behance.", e depois
+**"Behance"**, quando a frase saiu por repetir o título. A âncora
+`#outros-projetos` ficou, para não quebrar links.
 
 **Menu.** No header, "Projetos" leva ao começo do bloco, sem dropdown. No menu
 mobile as três seções aparecem como subitens, sempre visíveis, recuados sob
@@ -345,8 +345,8 @@ mobile as três seções aparecem como subitens, sempre visíveis, recuados sob
 aparecem, acima disso ficam ocultos). Os subitens usam as mesmas chaves de
 tradução dos títulos das seções, para o menu e a página nunca dizerem nomes
 diferentes. O scrollspy observa só as seções-folha e acende todo link cuja
-seção contém a que está à frente: em Behance acendem "Projetos" e
-"Behance".
+seção contém a que está à frente: em Mais Projetos acendem "Projetos"
+e "Mais Projetos".
 
 **Rolagem até as seções.** `.projetos`, as três seções e `#sobre` têm
 `scroll-margin-top: var(--header-h)`. Rolando para cima o header reaparece, e
@@ -399,7 +399,7 @@ do `i18n.js`; a data do "Atualizado em" é `wip.data`.
 - **Movimento**: fade de 180ms com `--ease` só no painel que entra; com
   movimento reduzido, troca seca.
 
-### Behance
+### Mais Projetos
 
 Os cards vêm de `OUTROS_PROJETOS`, no fim do `cases.js`: título, linha de
 metadados, descrição, URL do Behance, capa e `alt`, com `{ pt, en }` onde o

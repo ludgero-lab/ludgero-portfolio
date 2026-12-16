@@ -1237,8 +1237,8 @@
   /* "Projetos" aponta para um invólucro que contém três seções, e cada uma
      delas tem o seu subitem no menu mobile. Por isso o espião observa só as
      seções-folha (as que não contêm outra seção do menu), e um link fica
-     ativo quando a seção dele contém a que está à frente: em Behance,
-     acendem "Behance" e "Projetos" juntos. */
+     ativo quando a seção dele contém a que está à frente: em Mais
+     Projetos, acendem "Mais Projetos" e "Projetos" juntos. */
   function setupHomeSpy() {
     const links = $$("[data-spy]", mainNav);
     const alvos = links.map((a) => document.getElementById(a.dataset.spy)).filter(Boolean);
