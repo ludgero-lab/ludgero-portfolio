@@ -323,16 +323,18 @@ Entre a faixa de Tecnologia e o Sobre, três seções dentro de um invólucro
 | Seção | Âncora | O que é |
 |---|---|---|
 | Cases de Destaque | `#cases` | os três cases, em faixas de ponta a ponta |
-| Em Desenvolvimento | `#em-desenvolvimento` | o card do Percurso, com a linha de etapas em abas |
+| Projeto em Andamento | `#em-desenvolvimento` | o card do Projeto Percurso, com a linha de etapas em abas |
 | Outros Projetos | `#outros-projetos` | trabalhos do Behance, em cards compactos |
 
-"Em Desenvolvimento" se chamava **"Em Andamento"** até dez/2026, com a âncora
-`#andamento`. Links antigos continuam funcionando: o `app.js` traduz a âncora
-velha para a nova (`ANCORAS_ANTIGAS`), ao abrir a página e dentro dela.
+"Projeto em Andamento" já se chamou **"Em Andamento"**, com a âncora
+`#andamento`, e **"Em Desenvolvimento"**, que deu a âncora atual
+(`#em-desenvolvimento`, mantida para não quebrar links). Links com a âncora
+mais antiga continuam funcionando: o `app.js` a traduz para a nova
+(`ANCORAS_ANTIGAS`), ao abrir a página e dentro dela.
 
 **Cabeçalho das seções.** O título é o próprio eyebrow (`h2.eyebrow`, preso sob
-o header), como em todo o site — não há um rótulo acima dele. Em Desenvolvimento
-e Outros Projetos têm um subtítulo (`.section-sub`), um degrau abaixo do texto
+o header), como em todo o site — não há um rótulo acima dele. Outros Projetos
+tem um subtítulo (`.section-sub`), um degrau abaixo do texto
 dos cards (13px em `--fg-5`, contra 14px em `--fg-4`), para ler como parte do
 cabeçalho e não do conteúdo.
 
@@ -350,7 +352,14 @@ seção contém a que está à frente: em Outros Projetos acendem "Projetos" e
 sem essa margem cobria o subtítulo. O `irParaAncora` desconta a margem ao
 conferir se chegou.
 
-### Em Desenvolvimento: a linha do tempo do Percurso
+### Projeto em Andamento: o card do Percurso
+
+O nome do projeto ("Projeto Percurso", `wip.nome`) usa a identidade do
+próprio produto, e não a do portfólio: a serifa do nome no topo do protótipo
+(`--percurso-serifa`), em `--fg` como os títulos de case. Ela é `ui-serif`,
+que só o Safari reconhece (New York, no Mac, iPhone e iPad); nos outros
+navegadores cai para Georgia. A New York não pode ser servida como webfont
+(a licença da Apple restringe o uso aos aparelhos dela).
 
 A linha do tempo e os painéis vêm de `PERCURSO`, no fim do `cases.js`. Lá cada
 etapa tem `estado` (`feito`, `atual` ou `futuro`), nome, texto e destaque

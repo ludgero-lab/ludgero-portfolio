@@ -1122,7 +1122,7 @@
   /* ---------------------------------------------------------------------------
      Outros Projetos — trabalhos anteriores publicados no Behance.
 
-     Cards compactos na home, depois de "Em Desenvolvimento". Cada um é um link
+     Cards compactos na home, depois de "Projeto em Andamento". Cada um é um link
      só, para a página do projeto no Behance. Capas em
      assets/img/outros-projetos/, sempre em 808 × 632 (a proporção das capas
      do Behance), em .webp com o .jpg de reserva — mesmo nome, só muda a
@@ -1182,7 +1182,7 @@
   ];
 
   /* ---------------------------------------------------------------------------
-     Percurso — o projeto da seção Em Desenvolvimento.
+     Percurso — o projeto da seção Projeto em Andamento.
 
      A linha do tempo do card é montada a partir de `etapas`, na ordem do
      array. Cada etapa é uma aba: clicada, abre o painel com o texto e, se

@@ -93,10 +93,10 @@
     "pager.titulo":     { pt: "Continue explorando", en: "Keep exploring" },
 
     /* --- Projeto em desenvolvimento ------------------------------------ */
-    // Até dez/2026 a seção se chamava "Em Andamento".
-    "wip.titulo":       { pt: "Em Desenvolvimento", en: "In Progress" },
-    "wip.subtitulo":    { pt: "Produtos que estou construindo agora, da estratégia ao lançamento.",
-                          en: "Products I'm building right now, from strategy to launch." },
+    // A seção já se chamou "Em Andamento" e "Em Desenvolvimento" (dez/2026).
+    "wip.titulo":       { pt: "Projeto em Andamento", en: "Project in Progress" },
+    // Nome do projeto no card, com a tipografia da identidade do Percurso.
+    "wip.nome":         { pt: "Projeto Percurso",     en: "Percurso Project" },
     "wip.contexto":     { pt: "Produto digital para uma parapsicóloga clínica",
                           en: "Digital product for a clinical parapsychologist" },
     "wip.texto": {

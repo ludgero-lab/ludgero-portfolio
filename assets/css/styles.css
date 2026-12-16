@@ -62,6 +62,11 @@
      claro a capa já está no tom da página e fica intacta. */
   --capa-brilho: 0.88;
 
+  /* Identidade do Percurso — só no nome do projeto, no card da home: a
+     serifa do nome no topo do protótipo do produto (ui-serif: New York no
+     Safari, Georgia nos demais navegadores). */
+  --percurso-serifa: ui-serif, Georgia, "Times New Roman", serif;
+
   /* --- Camadas do hero --- */
   --hero-img-opacity: 0.25;
   /* O véu abre no topo para as linhas da arte aparecerem, fecha aos poucos e
@@ -1127,11 +1132,15 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   align-items: start;
 }
 .wip__col-a { padding-right: 40px; }
+/* O nome do projeto fala com a voz do produto, e não com a do portfólio:
+   a serifa da identidade do Percurso, com o mesmo aperto de -0.01em do nome
+   no protótipo. Cor e tamanho continuam os dos títulos de case. */
 .wip__title {
-  font-family: var(--font-display);
+  font-family: var(--percurso-serifa);
   font-weight: 700;
   font-size: clamp(22px, 2.1vw, 29px);
   line-height: 1.25;
+  letter-spacing: -0.01em;
   color: var(--fg);
 }
 .wip__contexto {

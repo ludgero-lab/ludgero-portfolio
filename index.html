@@ -46,7 +46,7 @@
      uma vez, em vez de misturado.
 
      Formato: data da publicação e uma letra, para o caso de duas no mesmo dia. -->
-<link rel="stylesheet" href="assets/css/styles.css?v=20261216k">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261216m">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><text x='50' y='68' font-family='Barlow,sans-serif' font-weight='900' font-size='46' fill='%23fff' text-anchor='middle'>LRA</text></svg>">
 
 <script>
@@ -95,7 +95,7 @@
         <a href="#projetos" data-spy="projetos" data-i18n="nav.projetos">Projetos</a>
         <ul class="main-nav__sub">
           <li><a href="#cases" data-spy="cases" data-i18n="cases.titulo">Cases de Destaque</a></li>
-          <li><a href="#em-desenvolvimento" data-spy="em-desenvolvimento" data-i18n="wip.titulo">Em Desenvolvimento</a></li>
+          <li><a href="#em-desenvolvimento" data-spy="em-desenvolvimento" data-i18n="wip.titulo">Projeto em Andamento</a></li>
           <li><a href="#outros-projetos" data-spy="outros-projetos" data-i18n="outros.titulo">Outros Projetos</a></li>
         </ul>
       </li>
@@ -271,8 +271,10 @@
       <div class="case-list" id="case-list"><!-- montado por app.js --></div>
     </section>
 
-    <!-- Em Desenvolvimento (até dez/2026 "Em Andamento", com id #andamento —
-         o app.js ainda resolve a âncora antiga para esta). Não é um case: é
+    <!-- Projeto em Andamento. Já se chamou "Em Andamento" (com id #andamento —
+         o app.js ainda resolve a âncora antiga para esta) e "Em
+         Desenvolvimento", que deu o id atual: o id fica, para não quebrar
+         links. Não é um case: é
          uma faixa curta que mostra que existe trabalho em curso, e sai quando
          o case ficar pronto. Por isso vem depois dos cases, e não antes —
          eles continuam sendo a prova principal.
@@ -285,13 +287,12 @@
          do "Atualizado em" fica no i18n.js (wip.data). -->
     <section class="wrap" id="em-desenvolvimento" aria-labelledby="em-desenvolvimento-title">
       <div class="section-head reveal">
-        <h2 class="eyebrow" id="em-desenvolvimento-title" data-i18n="wip.titulo">Em Desenvolvimento</h2>
+        <h2 class="eyebrow" id="em-desenvolvimento-title" data-i18n="wip.titulo">Projeto em Andamento</h2>
       </div>
-      <p class="section-sub reveal" data-i18n="wip.subtitulo">Produtos que estou construindo agora, da estratégia ao lançamento.</p>
       <article class="wip reveal">
         <div class="wip__grid">
           <div class="wip__col-a">
-            <h3 class="wip__title">Percurso</h3>
+            <h3 class="wip__title" data-i18n="wip.nome">Projeto Percurso</h3>
             <p class="wip__contexto" data-i18n="wip.contexto">Produto digital para uma parapsicóloga clínica</p>
           </div>
           <p class="wip__texto" data-i18n="wip.texto">O primeiro site da profissional, para que quem a procura entenda como é o atendimento e consiga marcar uma sessão. Estou construindo em parceria com ela, e o protótipo está em teste com potenciais clientes.</p>
@@ -535,10 +536,10 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- O mesmo ?v= do <link> do <head>. Ver a nota lá sobre por que existe. -->
-<script src="assets/js/i18n.js?v=20261216k"></script>
-<script src="assets/js/tool-icons.js?v=20261216k"></script>
-<script src="assets/js/cases.js?v=20261216k"></script>
-<script src="assets/js/app.js?v=20261216k"></script>
+<script src="assets/js/i18n.js?v=20261216m"></script>
+<script src="assets/js/tool-icons.js?v=20261216m"></script>
+<script src="assets/js/cases.js?v=20261216m"></script>
+<script src="assets/js/app.js?v=20261216m"></script>
 
 <!-- Cloudflare Web Analytics: sem cookies e sem identificar ninguém, então
      não exige aviso de consentimento.

@@ -578,7 +578,7 @@
     }).join("");
   }
 
-  /* Percurso: a linha do tempo do card de Em Desenvolvimento, em abas.
+  /* Percurso: a linha do tempo do card de Projeto em Andamento, em abas.
 
      Padrão de abas do ARIA: o <ol> é o tablist, cada etapa é um
      <button role="tab"> e cada uma tem o seu tabpanel. A seleção segue o foco
