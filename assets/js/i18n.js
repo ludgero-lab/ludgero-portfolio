@@ -100,8 +100,8 @@
     "wip.contexto":     { pt: "Produto digital para uma parapsicóloga clínica",
                           en: "Digital product for a clinical parapsychologist" },
     "wip.texto": {
-      pt: "O primeiro site da profissional, para que quem a procura entenda como é o atendimento e consiga marcar uma sessão. Estou construindo em parceria com ela, e o protótipo está em teste com usuários.",
-      en: "The practitioner's first website, so that people looking for her understand how her sessions work and can book one. I'm building it in partnership with her, and the prototype is being tested with users."
+      pt: "O primeiro site da profissional, para que quem a procura entenda como é o atendimento e consiga marcar uma sessão. Estou construindo em parceria com ela, e o protótipo está em teste com potenciais clientes.",
+      en: "Her first website, so people looking for her can understand how sessions work and book one. I'm building it in partnership with her, and the prototype is now being tested with potential clients."
     },
     "wip.data":         { pt: "Atualizado em dez/2026", en: "Updated Dec 2026" },
     // Nomes, textos e destaques das etapas moram em PERCURSO, no cases.js.

@@ -1230,11 +1230,11 @@
         estado: "atual",
         nome: { pt: "Validação", en: "Validation" },
         texto: {
-          pt: "Validei as novidades do wireframe com a parapsicóloga e coloquei a alternativa escolhida em teste de guerrilha com pessoas reais. Agora estou reunindo o que os testes mostraram para ajustar o protótipo.",
-          en: "I validated the new wireframe features with the parapsychologist and put the chosen alternative through guerrilla testing with real people. I'm now gathering what the tests showed to adjust the prototype."
+          pt: "Revisei as mudanças do wireframe com ela e levei a alternativa escolhida para um teste de guerrilha. Estou reunindo os aprendizados para ajustar o protótipo.",
+          en: "I reviewed the wireframe changes with her and took the chosen alternative to guerrilla testing. I'm gathering what we learned to adjust the prototype."
         },
-        // [confirmar] o número de participantes
-        destaque: { pt: "[confirmar] 2 participantes até agora", en: "[confirm] 2 participants so far" }
+        // Atualizar o número a cada nova rodada de testes.
+        destaque: { pt: "2 participantes até agora", en: "2 participants so far" }
       },
       {
         id: "design",

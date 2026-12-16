@@ -372,15 +372,20 @@ do `i18n.js`; a data do "Atualizado em" é `wip.data`.
   com a seleção. A selecionada é a única com rótulo em `--fg`, peso 600 e o
   marcador de 22×2px — a atual, quando não está aberta, fica no tom das
   concluídas.
-- **Altura estável**: acima de 860px os cinco painéis dividem a mesma célula de
-  grade, e a caixa tem sempre a altura do maior. Cada rótulo leva uma cópia
-  invisível em negrito (`.wip__etapa-reserva`), para a seleção nunca quebrar
-  uma linha a mais.
-- **Mobile (até 860px)**: a linha fica de pé e o painel abre sob a etapa
-  aberta. Ele continua fora da lista no documento (o ARIA não admite painel
-  dentro de `tablist`); o `app.js` abre o vão (`--painel-vao`) e posiciona o
-  painel nele. Ao tocar numa etapa abaixo da aberta, a página rola para a
-  etapa ficar parada sob o dedo, e o header ignora essa rolagem.
+- **Painel**: abre com o status ("Em andamento", "Concluída", "Próxima
+  etapa") no estilo de título dos cards compactos; depois o texto e, se
+  houver, o destaque "● …". O nome da etapa não se repete: ele já está aceso
+  na linha, logo acima, e o leitor de tela recebe o nome pela aba
+  (`aria-labelledby`).
+- **Altura estável, sem rolagem**: em qualquer largura o painel fica embaixo da
+  linha inteira, e os cinco painéis dividem a mesma célula de grade — a caixa
+  tem sempre a altura do maior, com o conteúdo no topo. Trocar de etapa não
+  mexe na página. Cada rótulo leva uma cópia invisível em negrito
+  (`.wip__etapa-reserva`), para a seleção nunca quebrar uma linha a mais.
+- **Mobile (até 860px)**: a linha fica de pé e o painel vem logo depois dela,
+  em coluna única. Até dez/2026 o painel abria sob a etapa tocada; trocar de
+  etapa fechava o de cima e obrigava a página a rolar para compensar, e essa
+  rolagem atrapalhava a leitura.
 - **Movimento**: fade de 180ms com `--ease` só no painel que entra; com
   movimento reduzido, troca seca.
 
@@ -699,7 +704,8 @@ precisa do seu.
 
 ## Pontos em aberto
 
-- **Percurso — textos a confirmar**: no `cases.js`, o número de participantes
-  do destaque da Validação e os exemplos de uso medido no texto de Lançamento
-  e medição. Aparecem com [confirmar] na página até serem revisados.
+- **Percurso — texto a confirmar**: no `cases.js`, os exemplos de uso medido
+  no texto de Lançamento e medição, que aparecem com [confirmar] na página
+  até serem revisados. O número de participantes da Validação muda a cada
+  rodada de testes.
 - **Versão EN**: o seletor de idioma está presente mas ainda sem tradução.

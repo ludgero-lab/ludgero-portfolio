@@ -580,34 +580,20 @@
 
   /* Percurso: a linha do tempo do card de Em Desenvolvimento, em abas.
 
-     Padrão de abas do ARIA nas duas montagens: o <ol> é o tablist, cada etapa
-     é um <button role="tab"> e cada uma tem o seu tabpanel. A seleção segue o
-     foco (setas, Home e End trocam de etapa na hora), porque o painel aparece
-     sem espera nenhuma.
+     Padrão de abas do ARIA: o <ol> é o tablist, cada etapa é um
+     <button role="tab"> e cada uma tem o seu tabpanel. A seleção segue o foco
+     (setas, Home e End trocam de etapa na hora), porque o painel aparece sem
+     espera nenhuma.
 
-     Acima de 860px os cinco painéis ficam empilhados na mesma célula de uma
-     grade, embaixo da linha inteira: a caixa tem sempre a altura do mais
-     alto, e a página não pula ao trocar de etapa — em qualquer largura e nos
-     dois idiomas, sem medir nada.
-
-     Até 860px a linha fica de pé e o painel abre logo abaixo da etapa
-     selecionada. Ele não pode morar dentro da lista (o ARIA não admite
-     painel dentro de tablist), então continua depois dela no documento e é
-     posicionado sob a etapa: a etapa abre um vão do tamanho do painel e o
-     painel ocupa o vão. O trilho do <li> se estica junto e passa ao lado. */
-  const linhaVertical = window.matchMedia("(max-width: 860px)");
+     Em qualquer largura o painel fica embaixo da linha inteira, e os cinco
+     painéis dividem a mesma célula de uma grade: a caixa tem sempre a altura
+     do mais alto. Trocar de etapa não muda nada acima nem abaixo do painel —
+     nem a linha, nem a rolagem —, só o conteúdo dele. Até dez/2026 o painel
+     abria sob a etapa no mobile; ao trocar, o que estava aberto acima fechava
+     e a página precisava rolar para compensar, e essa rolagem atrapalhava a
+     leitura. */
   // Etapa aberta: começa na atual e sobrevive à troca de idioma.
   let etapaAberta = Math.max(0, PERCURSO.etapas.findIndex((e) => e.estado === "atual"));
-  // Folga entre o rótulo da etapa e o painel, no mobile. O rótulo já inclui
-  // o marcador de selecionada nos seus 8px de baixo.
-  const PAINEL_FOLGA = 12;
-  // Um observador só: a troca de idioma refaz o HTML e passa a observar a
-  // caixa nova, sem acumular observadores das antigas.
-  const observaPaineis = window.ResizeObserver ? new ResizeObserver(() => posicionarPainel()) : null;
-  // Liga quando a própria linha do tempo rola a página para segurar a etapa
-  // tocada no lugar (só no mobile). O header lê isso e não reage: a rolagem
-  // não foi da pessoa, então ele não deve aparecer nem sumir por causa dela.
-  let rolagemDaLinha = false;
 
   function renderPercurso() {
     const raiz = $("#wip-etapas");
@@ -645,13 +631,14 @@
         </li>`;
     }).join("");
 
-    // Mesmas colunas do card: nome e status, texto, destaque.
+    // Mesmas colunas do card: status, texto, destaque. O nome da etapa não se
+    // repete — ele já está aceso na linha, logo acima; para o leitor de tela o
+    // painel leva o nome da aba (aria-labelledby).
     const paineis = PERCURSO.etapas.map((e, i) => `
         <div class="wip__painel wip__grid" role="tabpanel" id="wip-painel-${esc(e.id)}"
              aria-labelledby="wip-aba-${esc(e.id)}" tabindex="0" data-ativo="${i === etapaAberta}">
           <div class="wip__col-a">
-            <p class="wip__painel-nome">${esc(t(e.nome))}</p>
-            <p class="label wip__painel-status">${esc(t("wip.status." + e.estado))}</p>
+            <p class="wip__painel-status">${esc(t("wip.status." + e.estado))}</p>
           </div>
           <p class="wip__texto">${esc(t(e.texto))}</p>
           ${e.destaque ? `
@@ -663,65 +650,19 @@
     raiz.innerHTML = `
       <ol class="wip__linha" role="tablist" aria-label="${esc(t("wip.linha"))}">${abas}</ol>
       <div class="wip__paineis">${paineis}</div>`;
-
-    if (observaPaineis) {
-      observaPaineis.disconnect();
-      observaPaineis.observe($(".wip__paineis", raiz));
-    }
-    posicionarPainel();
-  }
-
-  /* Só no mobile: abre o vão sob a etapa aberta e põe o painel nele. No
-     desktop limpa tudo, e o painel volta ao fluxo embaixo da linha. */
-  function posicionarPainel() {
-    const raiz = $("#wip-etapas");
-    const caixa = raiz && $(".wip__paineis", raiz);
-    const card = raiz && raiz.closest(".wip");
-    if (!caixa || !card) return;
-    const itens = $$(".wip__linha > li", raiz);
-    itens.forEach((li) => li.style.removeProperty("--painel-vao"));
-    if (!linhaVertical.matches) {
-      caixa.style.removeProperty("top");
-      caixa.style.removeProperty("left");
-      return;
-    }
-    // Mede depois de fechar os vãos: um vão acima mudaria a posição desta.
-    const nome = $(".wip__etapa-nome", itens[etapaAberta]);
-    if (!nome) return;
-    const rCard = card.getBoundingClientRect();
-    const rNome = nome.getBoundingClientRect();
-    caixa.style.left = Math.round(rNome.left - rCard.left) + "px";
-    caixa.style.top = Math.round(rNome.bottom - rCard.top + PAINEL_FOLGA) + "px";
-    itens[etapaAberta].style.setProperty("--painel-vao", (PAINEL_FOLGA + caixa.offsetHeight) + "px");
   }
 
   function selecionarEtapa(i, { focar = false } = {}) {
     const raiz = $("#wip-etapas");
     const abas = $$('[role="tab"]', raiz);
     if (!abas[i]) return;
-    // No mobile o painel troca de lugar e o que vem abaixo dele se desloca.
-    // A etapa tocada precisa ficar parada sob o dedo: mede antes e depois e
-    // devolve a diferença na rolagem.
-    const antes = abas[i].getBoundingClientRect().top;
     etapaAberta = i;
     abas.forEach((a, j) => {
       a.setAttribute("aria-selected", String(j === i));
       a.tabIndex = j === i ? 0 : -1;
     });
     $$('[role="tabpanel"]', raiz).forEach((p, j) => { p.dataset.ativo = String(j === i); });
-    posicionarPainel();
     if (focar) abas[i].focus({ preventScroll: true });
-    if (linhaVertical.matches) {
-      const delta = abas[i].getBoundingClientRect().top - antes;
-      if (Math.abs(delta) > 1) {
-        const y0 = window.scrollY;
-        rolagemDaLinha = true;
-        window.scrollBy({ top: delta, behavior: "instant" });
-        // No limite da página a rolagem não acontece e o aviso não pode
-        // ficar pendurado, engolindo a próxima rolagem da pessoa.
-        if (window.scrollY === y0) rolagemDaLinha = false;
-      }
-    }
   }
 
   (function ligarPercurso() {
@@ -734,7 +675,8 @@
     });
     // Setas nas quatro direções nas duas montagens: na horizontal valem
     // esquerda e direita, na vertical cima e baixo, e quem tentar a outra
-    // dupla não fica sem resposta.
+    // dupla não fica sem resposta. Com modificador, a seta é do navegador
+    // (Alt+← volta a página).
     raiz.addEventListener("keydown", (e) => {
       const aba = e.target.closest('[role="tab"]');
       if (!aba || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -749,9 +691,6 @@
       e.preventDefault();
       selecionarEtapa((destino + abas.length) % abas.length, { focar: true });
     });
-    linhaVertical.addEventListener("change", posicionarPainel);
-    window.addEventListener("resize", posicionarPainel, { passive: true });
-    document.fonts?.ready.then(posicionarPainel);
   })();
 
   /* ==========================================================================
@@ -1665,14 +1604,8 @@
     progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
 
     // Esconde o header ao descer, revela ao subir — sem esconder no topo.
-    // A rolagem que a linha do tempo do Percurso faz para segurar a etapa
-    // tocada não conta: o header fica como estava.
-    if (rolagemDaLinha) {
-      rolagemDaLinha = false;
-    } else {
-      const goingDown = y > lastY && y > 220;
-      header.dataset.hidden = String(goingDown && lb.hidden);
-    }
+    const goingDown = y > lastY && y > 220;
+    header.dataset.hidden = String(goingDown && lb.hidden);
     lastY = y;
 
     toTop.dataset.show = String(y > window.innerHeight * 0.8);

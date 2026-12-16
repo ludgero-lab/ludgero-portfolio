@@ -1341,7 +1341,10 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   padding: 32px var(--gutter) 0;
   border-top: 1px solid var(--line);
 }
-.wip__painel { grid-area: 1 / 1; }
+/* align-content: os painéis mais curtos esticam até a altura do maior, e
+   sem isto a grade repartia a sobra entre as linhas — o texto descia para o
+   meio da caixa. O conteúdo fica sempre no topo e a sobra, embaixo. */
+.wip__painel { grid-area: 1 / 1; align-content: start; }
 /* O painel recebe foco (padrão de abas, para quem lê com Tab). Com a folga
    padrão de 3px o anel colava no nome da etapa; com 8px e o raio dos cards,
    ele abraça o painel como o anel dos cards de Outros Projetos. */
@@ -1352,15 +1355,19 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 .wip__painel[data-ativo="true"] { animation: painelEntra 180ms var(--ease) both; }
 @keyframes painelEntra { from { opacity: 0; } to { opacity: 1; } }
 
-.wip__painel-nome {
+/* O status abre o painel: é a primeira coisa que se lê dele, no lugar do
+   nome da etapa (que já está aceso na linha logo acima). No estilo de título
+   dos cards compactos — Barlow 700, 18px, como em Outros Projetos —, um
+   degrau abaixo de "Percurso" e acima do texto. Em caixa normal de
+   propósito: assim ele não se confunde com os rótulos da linha, todos em
+   caixa alta. */
+.wip__painel-status {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 18px;
   line-height: 1.35;
   color: var(--fg);
 }
-/* Mesmo respiro de título → contexto no card (.wip__contexto). */
-.wip__painel-status { margin-top: 12px; }
 /* No painel o ponto do destaque é marcador, não sinal de "em curso": sem
    pulso. */
 .wip__status--fixo b { animation: none; }
@@ -3416,9 +3423,8 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
   .wip__col-c { grid-column: 1; }
   .wip__dica { margin-top: 40px; }
   .wip__linha { grid-template-columns: 1fr; margin-top: 20px; padding-top: 0; }
-  /* O vão do painel (--painel-vao) é aberto pelo app.js na etapa aberta. */
-  .wip__linha li { padding: 0 0 calc(28px + var(--painel-vao, 0px)); }
-  .wip__linha li:last-child { padding-bottom: var(--painel-vao, 0px); }
+  .wip__linha li { padding: 0 0 28px; }
+  .wip__linha li:last-child { padding-bottom: 0; }
   /* O recuo do rótulo passa para o botão, e as margens negativas estendem o
      alvo de toque sobre o intervalo entre as etapas sem mudar o desenho. */
   .wip__etapa { margin-block: -14px; padding: 14px 0 6px calc(var(--ponto) + 18px); }
@@ -3432,17 +3438,10 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
   }
   .wip__linha li:last-child::before { display: none; }
   .wip__etapa-nome { line-height: var(--ponto); }
-  /* O painel sai do fluxo e ocupa o vão sob a etapa aberta, recuado até a
-     coluna dos rótulos; o app.js dá o topo e o recuo. Fechados somem de vez:
-     aqui a altura é a do painel aberto, não a do maior. */
-  .wip__paineis {
-    position: absolute;
-    right: var(--gutter);
-    display: block;
-    margin: 0;
-    padding: 16px 0 0;
-  }
-  .wip__painel[data-ativo="false"] { display: none; }
+  /* O painel fica embaixo da linha, como no desktop, com a altura do maior:
+     tocar numa etapa não mexe na página. Coluna única, na ordem status,
+     texto e destaque — a mesma do topo do card nesta largura. */
+  .wip__paineis { margin-top: 28px; padding-top: 28px; }
   .wip__linha em { position: static; display: block; margin-bottom: 8px; line-height: var(--ponto); }
   .wip__linha [data-estado="atual"] { padding-top: 0; }
   .wip__linha [data-estado="atual"]::after { top: calc(var(--ponto) / 2 - 8px); }
