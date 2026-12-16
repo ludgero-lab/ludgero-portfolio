@@ -1193,6 +1193,29 @@
   window.addEventListener("popstate", onHistoryNav);
   window.addEventListener("hashchange", onHistoryNav);
 
+  /* Âncoras da home. A seção para sob o header (scroll-margin-top), mas o
+     header se recolhe quando a página desce — e aí a margem sobrava como uma
+     faixa vazia acima do título. Antes de rolar, quem desce marca o destino
+     com data-descendo, que zera a margem no CSS; quem sobe encontra o header
+     de volta e mantém a margem. O navegador lê a margem ao começar a rolar,
+     então a marca sai logo depois. */
+  const ALVOS_COM_MARGEM = ".projetos, .projetos > section, #sobre";
+  function marcarDescida(el) {
+    if (!el || !el.matches(ALVOS_COM_MARGEM)) return;
+    delete el.dataset.descendo;
+    const margem = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    if (el.getBoundingClientRect().top > margem + 1) {
+      el.dataset.descendo = "";
+      setTimeout(() => { delete el.dataset.descendo; }, 1500);
+    }
+  }
+  // Na captura, antes que o link mude o hash e o navegador role.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    const id = a && a.getAttribute("href").slice(1);
+    if (id && !id.startsWith("/")) marcarDescida(document.getElementById(id));
+  }, true);
+
   /* Delegação: qualquer elemento com data-goto navega. */
   document.addEventListener("click", (e) => {
     const goto = e.target.closest("[data-goto]");
@@ -1206,6 +1229,7 @@
     if (scrollTo) {
       e.preventDefault();
       const el = document.getElementById(scrollTo.dataset.scrollTo);
+      marcarDescida(el);
       if (el) el.scrollIntoView({ behavior: prefersReduced.matches ? "auto" : "smooth", block: "start" });
       return;
     }

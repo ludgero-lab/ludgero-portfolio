@@ -1279,7 +1279,7 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 .wip__linha [data-estado="feito"]::before,
 .wip__linha [data-estado="feito"]::after { background: var(--accent); }
 /* A atual tem o rótulo no tom das concluídas: quem marca o andamento é o
-   ponto maior com "Hoje", que não muda nunca. Branco e peso 600 ficam só
+   ponto que pulsa, com "Hoje", e isso não muda nunca. Branco e peso 600 ficam só
    para a selecionada — assim, com outra etapa aberta, há um único rótulo em
    destaque na linha, o que está sendo lido. Com a atual aberta (o padrão),
    ela soma as duas marcas. */
@@ -1295,15 +1295,13 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   .wip__linha [data-estado="futuro"] .wip__etapa:not([aria-selected="true"]):hover .wip__etapa-nome { color: var(--fg-4); }
 }
 
-/* Hoje: ponto maior, com anel, centrado no mesmo eixo dos outros. */
+/* Hoje: o ponto tem o tamanho dos outros e pulsa — o mesmo pulso do
+   "Disponível para contratação", no acento, como o do "Atualizado em" do
+   card. O movimento já marca a etapa; um ponto maior seria redundante. Com
+   movimento reduzido, a regra geral para o pulso e o ponto fica parado. */
 .wip__linha [data-estado="atual"]::after {
-  --hoje: 16px;
-  top: calc(var(--ponto) / 2 - var(--hoje) / 2);
-  left: calc(var(--ponto) / 2 - var(--hoje) / 2);
-  width: var(--hoje);
-  height: var(--hoje);
   background: var(--accent);
-  box-shadow: 0 0 0 5px var(--accent-wash);
+  animation: pulseAcento 2.4s var(--ease) infinite;
 }
 
 /* Selecionada — o que a pessoa está lendo, e não o andamento do projeto: o
@@ -1391,6 +1389,12 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 .projetos,
 .projetos > section,
 #sobre { scroll-margin-top: var(--header-h, 66px); }
+/* Descendo, o header se recolhe (o mesmo critério que solta o cabeçalho
+   preso para o topo, acima), e a margem que o abrigaria sobrava como uma
+   faixa vazia acima do título. O app.js marca o destino só nesse caso. */
+.projetos[data-descendo],
+.projetos > section[data-descendo],
+#sobre[data-descendo] { scroll-margin-top: 0; }
 
 /* ==========================================================================
    HOME — Mais Projetos
@@ -3447,7 +3451,6 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
   .wip__paineis { margin-top: 28px; padding-top: 28px; }
   .wip__linha em { position: static; display: block; margin-bottom: 8px; line-height: var(--ponto); }
   .wip__linha [data-estado="atual"] { padding-top: 0; }
-  .wip__linha [data-estado="atual"]::after { top: calc(var(--ponto) / 2 - 8px); }
   /* Coluna única: a grade de terços some e o recuo volta para o contêiner. */
   .case-body {
     grid-template-columns: 1fr;

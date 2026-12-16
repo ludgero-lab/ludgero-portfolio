@@ -369,8 +369,10 @@ etapa tem `estado` (`feito`, `atual` ou `futuro`), nome, texto e destaque
 do `i18n.js`; a data do "Atualizado em" é `wip.data`.
 
 - **Mudar de etapa**: passar a `atual` para `feito` e a próxima para `atual`,
-  revisar os textos e a data. O "Hoje", o ponto maior e a etapa aberta por
-  padrão acompanham sozinhos.
+  revisar os textos e a data. O "Hoje", o ponto que pulsa e a etapa aberta
+  por padrão acompanham sozinhos. O pulso é o do "Disponível para
+  contratação", no acento (`pulseAcento`), e o ponto tem o tamanho dos
+  outros.
 - **Link do card**: `link: null` não mostra nada. Para voltar com um atalho:
   `link: { url: "https://…", rotulo: { pt: "…", en: "…" } }`.
 - **Abas**: padrão de abas do ARIA nas duas montagens (`tablist` no `<ol>`,
