@@ -55,6 +55,13 @@
   /* --- Sinais --- */
   --ok: #00c950;
 
+  /* Brilho das capas de Outros Projetos. As do Behance têm fundo branco
+     chapado: sobre o preto, três retângulos a 21:1 gritavam mais que qualquer
+     texto da página. 0.88 leva o branco a ~#e0e0e0 sem tocar no matiz (por
+     isso brilho, e não inversão nem opacidade, que mostraria o fundo). No
+     claro a capa já está no tom da página e fica intacta. */
+  --capa-brilho: 0.88;
+
   /* --- Camadas do hero --- */
   --hero-img-opacity: 0.25;
   /* O véu abre no topo para as linhas da arte aparecerem, fecha aos poucos e
@@ -103,6 +110,8 @@
   --accent-wash: rgba(0, 89, 201, 0.1);
 
   --ok: #0a8f3c;
+
+  --capa-brilho: 1;
 
   --hero-img-opacity: 0.16;
   --hero-veil: linear-gradient(180deg, rgba(251, 251, 249, 0.4) 0%, rgba(251, 251, 249, 0.26) 26%, rgba(251, 251, 249, 0.2) 42%, rgba(251, 251, 249, 0.96) 100%);
@@ -271,7 +280,10 @@ figure, blockquote { margin: 0; }
 .brand span { color: var(--fg-3); letter-spacing: 0.15em; text-transform: uppercase; }
 .brand:hover b { color: var(--accent); transition: color 200ms var(--ease); }
 
-.main-nav { display: flex; align-items: center; gap: 28px; }
+.main-nav__lista { display: flex; align-items: center; gap: 28px; }
+/* As seções de Projetos só aparecem no menu mobile: no header não há
+   dropdown, e "Projetos" leva ao começo do bloco. */
+.main-nav__sub { display: none; }
 .main-nav a {
   position: relative;
   font-size: 11px;
@@ -1170,23 +1182,43 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
 }
 
+/* A dica fica acima da linha: a instrução vem antes do gesto. Microtipo dos
+   rótulos (.label), no lugar onde a linha começava. Em duas linhas, as duas
+   ficam do mesmo tamanho, sem "detalhes." sozinho embaixo. */
+.wip__dica { margin-top: 56px; text-wrap: balance; }
+
 /* --- Linha do tempo --------------------------------------------------------
    Cinco colunas iguais; cada ponto fica no começo da sua, com o rótulo
    alinhado a ele. O trilho é desenhado por trecho: cada item pinta o pedaço
    que sai do seu ponto até o próximo. Assim o estado de um item decide a cor
    do trecho dele, e a mesma regra serve na horizontal e na vertical. O último
    trecho segue até a borda, como linha que ainda não tem fim. */
+
 .wip__linha {
   --ponto: 10px;
   --trilho: 2px;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin-top: 56px;
+  margin-top: 20px;
   padding-top: 28px;
 }
-.wip__linha li {
-  position: relative;
-  padding: calc(var(--ponto) + 18px) 16px 0 0;
+.wip__linha li { position: relative; }
+
+/* Cada etapa é um botão que cobre o item inteiro — ponto e rótulo —, então
+   o alvo é a coluna toda e não só o texto. O recuo que era do <li> passou
+   para o botão. O marcador de selecionada mora dentro do rótulo (nos 8px
+   de baixo dele), e o botão guarda os outros 6px. */
+.wip__etapa {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: calc(var(--ponto) + 18px) 16px 6px 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 /* Trecho do trilho. */
 .wip__linha li::before {
@@ -1209,7 +1241,8 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   border-radius: 50%;
   background: var(--line-loud);
 }
-.wip__linha span {
+.wip__etapa-nome {
+  position: relative;
   display: block;
   font-size: 10px;
   letter-spacing: 0.3em;
@@ -1217,11 +1250,37 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   line-height: 1.6;
   /* Futuro: o degrau mais baixo da escala que ainda passa de 4.5:1. */
   color: var(--fg-6);
+  transition: color 200ms var(--ease);
 }
+/* Selecionado, o rótulo vai a 600 e fica mais largo; se quebrasse uma linha
+   a mais, a linha do tempo cresceria e a página pularia. Uma cópia invisível
+   já em 600 divide a célula com o nome e reserva esse espaço desde o começo:
+   a altura é a mesma com qualquer etapa selecionada, em qualquer largura e
+   nos dois idiomas. */
+/* Do tamanho do texto, e não da coluna: é o rótulo que recebe o anel de
+   foco, e o anel abraça só o nome e o marcador. */
+.wip__etapa-nome { display: grid; width: fit-content; max-width: 100%; padding-bottom: 8px; }
+.wip__etapa-nome > span { grid-area: 1 / 1; }
+.wip__etapa-reserva { visibility: hidden; font-weight: 600; }
 
 .wip__linha [data-estado="feito"]::before,
 .wip__linha [data-estado="feito"]::after { background: var(--accent); }
-.wip__linha [data-estado="feito"] span { color: var(--fg-3); }
+/* A atual tem o rótulo no tom das concluídas: quem marca o andamento é o
+   ponto maior com "Hoje", que não muda nunca. Branco e peso 600 ficam só
+   para a selecionada — assim, com outra etapa aberta, há um único rótulo em
+   destaque na linha, o que está sendo lido. Com a atual aberta (o padrão),
+   ela soma as duas marcas. */
+.wip__linha [data-estado="feito"] .wip__etapa-nome,
+.wip__linha [data-estado="atual"] .wip__etapa-nome { color: var(--fg-3); }
+
+/* Hover: o rótulo sobe um passo a partir do próprio tom — as futuras
+   (--fg-6) vão a --fg-4, as concluídas e a atual (--fg-3) a --fg-2. Nos dois
+   temas os degraus andam na direção do --fg, então "clarear" vale também no
+   claro, onde o rótulo escurece. A selecionada já está no topo e não muda. */
+@media (hover: hover) {
+  .wip__etapa:not([aria-selected="true"]):hover .wip__etapa-nome { color: var(--fg-2); }
+  .wip__linha [data-estado="futuro"] .wip__etapa:not([aria-selected="true"]):hover .wip__etapa-nome { color: var(--fg-4); }
+}
 
 /* Hoje: ponto maior, com anel, centrado no mesmo eixo dos outros. */
 .wip__linha [data-estado="atual"]::after {
@@ -1233,7 +1292,30 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   background: var(--accent);
   box-shadow: 0 0 0 5px var(--accent-wash);
 }
-.wip__linha [data-estado="atual"] span { color: var(--fg); font-weight: 600; }
+
+/* Selecionada — o que a pessoa está lendo, e não o andamento do projeto: o
+   ponto não muda. Rótulo no tom mais alto e o marcador de 22×2px, o mesmo
+   traço que abre o card sobre o filete de cima. Sob o texto, e não sobre o
+   trilho, para não se confundir com um trecho concluído. */
+.wip__etapa[aria-selected="true"] .wip__etapa-nome { color: var(--fg); font-weight: 600; }
+.wip__etapa[aria-selected="true"] .wip__etapa-nome::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+}
+/* Foco: o anel do site (2px --accent, 3px de folga), no rótulo. No botão
+   inteiro ele cortava o ponto e o trilho e invadia a coluna vizinha. */
+.wip__etapa:focus-visible { outline: none; }
+.wip__etapa:focus-visible .wip__etapa-nome {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 .wip__linha em {
   position: absolute;
   bottom: calc(100% + 10px);
@@ -1245,6 +1327,202 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   letter-spacing: 0.45em;
   text-transform: uppercase;
   color: var(--accent);
+}
+
+/* --- Painel da etapa -------------------------------------------------------
+   Embaixo da linha, atrás de um filete de ponta a ponta como o de cima do
+   card. Os cinco painéis ocupam a mesma célula da grade e só o aberto
+   aparece: a caixa tem a altura do mais alto, e a página não pula na troca.
+   Por dentro, as colunas do próprio card (.wip__grid): nome e status,
+   texto, destaque. */
+.wip__paineis {
+  display: grid;
+  margin: 32px calc(var(--gutter) * -1) 0;
+  padding: 32px var(--gutter) 0;
+  border-top: 1px solid var(--line);
+}
+.wip__painel { grid-area: 1 / 1; }
+/* O painel recebe foco (padrão de abas, para quem lê com Tab). Com a folga
+   padrão de 3px o anel colava no nome da etapa; com 8px e o raio dos cards,
+   ele abraça o painel como o anel dos cards de Outros Projetos. */
+.wip__painel:focus-visible { outline-offset: 8px; border-radius: var(--radius); }
+.wip__painel[data-ativo="false"] { visibility: hidden; }
+/* Só o que entra anima; o que sai some na hora, para os dois textos não se
+   sobreporem no meio da troca. */
+.wip__painel[data-ativo="true"] { animation: painelEntra 180ms var(--ease) both; }
+@keyframes painelEntra { from { opacity: 0; } to { opacity: 1; } }
+
+.wip__painel-nome {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--fg);
+}
+/* Mesmo respiro de título → contexto no card (.wip__contexto). */
+.wip__painel-status { margin-top: 12px; }
+/* No painel o ponto do destaque é marcador, não sinal de "em curso": sem
+   pulso. */
+.wip__status--fixo b { animation: none; }
+
+/* Âncoras do menu: a seção para logo abaixo do header. Rolando para cima o
+   header reaparece, e sem esta margem cobria o começo da seção — o
+   cabeçalho preso se salvava, mas o subtítulo logo abaixo dele não. */
+.projetos,
+.projetos > section,
+#sobre { scroll-margin-top: var(--header-h, 66px); }
+
+/* ==========================================================================
+   HOME — Subtítulo de seção
+   ========================================================================== */
+
+/* Uma linha que diz o que a seção reúne. Fica fora do cabeçalho preso, de
+   propósito: ele é uma régua fina, e uma frase inteira presa ao topo
+   ocuparia a tela enquanto os cards passam.
+
+   Pertence ao cabeçalho, não aos cards, e por isso fica um degrau abaixo do
+   texto deles: 13px em --fg-5, contra 14px em --fg-4 do contexto do Percurso
+   e da descrição dos cards. Com o mesmo corpo e o mesmo tom, as duas linhas
+   se liam como um nível só, separadas apenas pelo filete. 13px é o corpo do
+   papel nos cards de case; --fg-5 passa de 4.5:1 nos dois temas.
+
+   A medida de 64ch deixa a frase numa linha só no desktop — a 46ch ela
+   quebrava antes da última palavra.
+
+   Os 6px de cima existem pelo cabeçalho preso: chegando pela âncora do menu
+   ele já está preso e desenha o filete, e sem a folga a frase encostava
+   nele. */
+.section-sub {
+  margin: 6px 0 32px;
+  max-width: 64ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--fg-5);
+}
+
+/* ==========================================================================
+   HOME — Outros projetos
+   ========================================================================== */
+
+/* O nível mais leve do bloco de Projetos: cards compactos, numa grade, em
+   vez das faixas de ponta a ponta dos cases. O filete de cima corre de borda
+   a borda como o das outras duas seções, para as três começarem do mesmo
+   jeito; sem o marcador de acento, que lá anuncia cada case. */
+.outros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 24px;
+  border-top: 1px solid var(--line);
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 40px var(--gutter) 0;
+}
+/* A grade estica cada item até a altura da linha; o card ocupa o item
+   inteiro e empurra o link para a base, então os três terminam juntos. */
+.outros > li { display: flex; }
+.outro-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.outro-card:focus-visible { border-radius: var(--radius); }
+
+/* Mesma moldura da miniatura dos cases, na proporção das capas do Behance. */
+.outro-card__thumb {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  border: var(--media-frame);
+  aspect-ratio: 808 / 632;
+}
+.outro-card__thumb picture { display: block; height: 100%; }
+.outro-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(var(--capa-brilho));
+  transition: transform 700ms var(--ease-out), filter 400ms var(--ease);
+}
+
+/* Linha de apoio no microtipo do cliente do card de case. */
+.outro-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+}
+.outro-card__dot { color: var(--fg-8); letter-spacing: 0; }
+
+.outro-card__title {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--fg);
+  transition: color 260ms var(--ease);
+}
+.outro-card__desc {
+  display: block;
+  margin-top: 8px;
+  max-width: 46ch;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--fg-4);
+}
+
+/* A gramática do "[ Protótipo em teste ↗ ]": colchetes, caixa alta espaçada e
+   a seta diagonal de link externo. Aqui quem dispara o hover é o card. */
+.outro-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 20px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--fg-6);
+  transition: color 260ms var(--ease);
+}
+.outro-card__cta svg {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  transition: transform 320ms var(--ease-out);
+}
+
+/* O hover do card de case, na versão compacta: a capa aproxima e acende, o
+   título ganha o acento e o link acende. O foco repete o hover.
+
+   O hover só vale com ponteiro de verdade: no toque o :hover gruda depois do
+   toque, e quem voltasse da aba do Behance encontraria o card ainda aceso. */
+@media (hover: hover) {
+  .outro-card:hover .outro-card__thumb img { transform: scale(1.05); filter: none; }
+  .outro-card:hover .outro-card__title { color: var(--accent); }
+  .outro-card:hover .outro-card__cta { color: var(--fg); }
+  .outro-card:hover .outro-card__cta svg { transform: translate(3px, -3px); }
+}
+.outro-card:focus-visible .outro-card__thumb img { transform: scale(1.05); filter: none; }
+.outro-card:focus-visible .outro-card__title { color: var(--accent); }
+.outro-card:focus-visible .outro-card__cta { color: var(--fg); }
+.outro-card:focus-visible .outro-card__cta svg { transform: translate(3px, -3px); }
+
+/* Duas colunas no tablet; o terceiro card fica sozinho, à esquerda, com a
+   mesma largura dos outros. Uma coluna no celular. */
+@media (max-width: 1023px) {
+  .outros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .outros { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; }
 }
 
 /* ==========================================================================
@@ -2909,8 +3187,9 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
 }
 
 /* Navegação: uma linha por seção, no lugar da fileira horizontal do topo. */
-.drawer .main-nav { flex-direction: column; align-items: stretch; gap: 0; }
+.drawer .main-nav__lista { flex-direction: column; align-items: stretch; gap: 0; }
 .drawer .main-nav a {
+  display: block;
   padding: 12px 0;
   font-family: var(--font-display);
   font-weight: 700;
@@ -2921,7 +3200,28 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
 .drawer .main-nav a::after { display: none; }
 .drawer .main-nav a[aria-current="true"] { color: var(--accent); }
 /* Contato tem seção própria dentro do menu; o link ficaria redundante. */
-.drawer .main-nav a[data-spy="contato"] { display: none; }
+.drawer .main-nav__item--contato { display: none; }
+
+/* Subitens de Projetos: sempre visíveis, recuados sob o item e presos a um
+   filete vertical, como os cargos sob a empresa na lista de experiências.
+   Um degrau abaixo do primeiro nível em tudo: fonte de texto em vez da de
+   título, peso normal, corpo menor e tom mais baixo. */
+.drawer .main-nav__sub {
+  display: block;
+  margin: 0 0 10px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.drawer .main-nav__sub a {
+  padding: 8px 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--fg-3);
+}
+.drawer .main-nav__sub a[aria-current="true"] { color: var(--accent); }
 
 /* Tema e idioma mantêm os controles reais do header; no toque eles ganham
    altura de alvo confortável. O indicador do seletor mede o botão ativo em
@@ -3114,9 +3414,14 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
   .wip__grid { grid-template-columns: 1fr; row-gap: 24px; }
   .wip__col-a { padding-right: 0; }
   .wip__col-c { grid-column: 1; }
-  .wip__linha { grid-template-columns: 1fr; margin-top: 40px; padding-top: 0; }
-  .wip__linha li { padding: 0 0 28px calc(var(--ponto) + 18px); }
-  .wip__linha li:last-child { padding-bottom: 0; }
+  .wip__dica { margin-top: 40px; }
+  .wip__linha { grid-template-columns: 1fr; margin-top: 20px; padding-top: 0; }
+  /* O vão do painel (--painel-vao) é aberto pelo app.js na etapa aberta. */
+  .wip__linha li { padding: 0 0 calc(28px + var(--painel-vao, 0px)); }
+  .wip__linha li:last-child { padding-bottom: var(--painel-vao, 0px); }
+  /* O recuo do rótulo passa para o botão, e as margens negativas estendem o
+     alvo de toque sobre o intervalo entre as etapas sem mudar o desenho. */
+  .wip__etapa { margin-block: -14px; padding: 14px 0 6px calc(var(--ponto) + 18px); }
   .wip__linha li::before {
     top: calc(var(--ponto) / 2);
     bottom: calc(var(--ponto) / -2);
@@ -3126,7 +3431,18 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
     height: auto;
   }
   .wip__linha li:last-child::before { display: none; }
-  .wip__linha span { line-height: var(--ponto); }
+  .wip__etapa-nome { line-height: var(--ponto); }
+  /* O painel sai do fluxo e ocupa o vão sob a etapa aberta, recuado até a
+     coluna dos rótulos; o app.js dá o topo e o recuo. Fechados somem de vez:
+     aqui a altura é a do painel aberto, não a do maior. */
+  .wip__paineis {
+    position: absolute;
+    right: var(--gutter);
+    display: block;
+    margin: 0;
+    padding: 16px 0 0;
+  }
+  .wip__painel[data-ativo="false"] { display: none; }
   .wip__linha em { position: static; display: block; margin-bottom: 8px; line-height: var(--ponto); }
   .wip__linha [data-estado="atual"] { padding-top: 0; }
   .wip__linha [data-estado="atual"]::after { top: calc(var(--ponto) / 2 - 8px); }
@@ -3277,8 +3593,8 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
 
 @media (max-width: 560px) {
   /* Espaço apertado: "Contato" sai do topo — continua no rodapé. */
-  .main-nav a[data-spy="contato"] { display: none; }
-  .main-nav { gap: 14px; }
+  .main-nav__item--contato { display: none; }
+  .main-nav__lista { gap: 14px; }
   .case-hero { padding-block: 48px; gap: 32px; }
   .brand-mark img { height: 40px; }
   .site-footer { flex-direction: column; gap: 32px; }
@@ -3315,6 +3631,13 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
   .hero__scroll { opacity: 1; transform: none; animation: none; }
   .hero__tag::before { transform: none; background-color: var(--line); animation: none; }
   .hero__scroll b { animation: none; }
+  /* A transição já some com a regra geral acima; sem isto a capa ainda
+     saltaria para a escala maior, só que de uma vez. */
+  .outro-card:hover .outro-card__thumb img,
+  .outro-card:focus-visible .outro-card__thumb img { transform: none; filter: none; }
+  /* Percurso: o painel troca de uma vez, sem fade. A regra geral já zera a
+     duração; esta deixa explícito. */
+  .wip__painel[data-ativo="true"] { animation: none; }
 }
 
 @media print {

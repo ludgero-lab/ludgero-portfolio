@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  const { CASES, TOOLS, ENVOLVIMENTO } = window.PORTFOLIO_DATA;
+  const { CASES, TOOLS, ENVOLVIMENTO, OUTROS_PROJETOS = [], PERCURSO = { link: null, etapas: [] } } = window.PORTFOLIO_DATA;
   const I18N = window.PORTFOLIO_I18N || { UI: {}, IDIOMAS: ["pt"], PADRAO: "pt" };
 
   /* ==========================================================================
@@ -79,6 +79,8 @@
 
       // O conteúdo montado por JS (cards e case aberto) precisa ser refeito.
       renderCaseCards();
+      renderOutrosProjetos();
+      renderPercurso();
       render(parseRoute(), { restore: window.scrollY });
     }
   }
@@ -536,6 +538,222 @@
     ).join("");
   }
 
+  /* Outros Projetos: um link por card, para o Behance. O card inteiro é o
+     alvo; o "Ver no Behance" é só o sinal visível de para onde ele leva. A
+     capa vai em <picture>, com o .webp na frente e o .jpg de reserva.
+
+     Título em <h3>, como no card de case: quem navega por títulos com leitor
+     de tela encontra cada projeto, e não só o cabeçalho da seção. */
+  function renderOutrosProjetos() {
+    const lista = $("#outros-lista");
+    if (!lista) return;
+    lista.innerHTML = OUTROS_PROJETOS.map((p, i) => {
+      const titulo = t(p.title);
+      const meta = p.meta.map((m) => `<span>${esc(t(m))}</span>`)
+        .join('<span class="outro-card__dot" aria-hidden="true">·</span>');
+      return `
+      <li class="reveal" style="--reveal-delay:${i * 80}ms">
+        <a class="outro-card" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"
+           aria-label="${esc(t("outros.abrir"))} ${esc(titulo)} ${esc(t("outros.abrirNota"))}">
+          <span class="outro-card__thumb">
+            <picture>
+              <source srcset="${esc(p.thumb)}.webp" type="image/webp">
+              <img src="${esc(p.thumb)}.jpg" alt="${esc(t(p.thumbAlt))}" width="808" height="632"
+                   loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <p class="outro-card__meta">${meta}</p>
+          <h3 class="outro-card__title">${esc(titulo)}</h3>
+          <p class="outro-card__desc">${esc(t(p.desc))}</p>
+          <span class="outro-card__cta" aria-hidden="true">
+            <span>[</span>
+            <span>${esc(t("outros.ver"))}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17 17 7M8.5 7H17v8.5"/>
+            </svg>
+            <span>]</span>
+          </span>
+        </a>
+      </li>`;
+    }).join("");
+  }
+
+  /* Percurso: a linha do tempo do card de Em Desenvolvimento, em abas.
+
+     Padrão de abas do ARIA nas duas montagens: o <ol> é o tablist, cada etapa
+     é um <button role="tab"> e cada uma tem o seu tabpanel. A seleção segue o
+     foco (setas, Home e End trocam de etapa na hora), porque o painel aparece
+     sem espera nenhuma.
+
+     Acima de 860px os cinco painéis ficam empilhados na mesma célula de uma
+     grade, embaixo da linha inteira: a caixa tem sempre a altura do mais
+     alto, e a página não pula ao trocar de etapa — em qualquer largura e nos
+     dois idiomas, sem medir nada.
+
+     Até 860px a linha fica de pé e o painel abre logo abaixo da etapa
+     selecionada. Ele não pode morar dentro da lista (o ARIA não admite
+     painel dentro de tablist), então continua depois dela no documento e é
+     posicionado sob a etapa: a etapa abre um vão do tamanho do painel e o
+     painel ocupa o vão. O trilho do <li> se estica junto e passa ao lado. */
+  const linhaVertical = window.matchMedia("(max-width: 860px)");
+  // Etapa aberta: começa na atual e sobrevive à troca de idioma.
+  let etapaAberta = Math.max(0, PERCURSO.etapas.findIndex((e) => e.estado === "atual"));
+  // Folga entre o rótulo da etapa e o painel, no mobile. O rótulo já inclui
+  // o marcador de selecionada nos seus 8px de baixo.
+  const PAINEL_FOLGA = 12;
+  // Um observador só: a troca de idioma refaz o HTML e passa a observar a
+  // caixa nova, sem acumular observadores das antigas.
+  const observaPaineis = window.ResizeObserver ? new ResizeObserver(() => posicionarPainel()) : null;
+  // Liga quando a própria linha do tempo rola a página para segurar a etapa
+  // tocada no lugar (só no mobile). O header lê isso e não reage: a rolagem
+  // não foi da pessoa, então ele não deve aparecer nem sumir por causa dela.
+  let rolagemDaLinha = false;
+
+  function renderPercurso() {
+    const raiz = $("#wip-etapas");
+    if (!raiz || !PERCURSO.etapas.length) return;
+
+    // O atalho do card para o projeto: só existe com link preenchido.
+    const colC = $(".wip__col-c", raiz.closest(".wip"));
+    if (colC) {
+      $$(".wip__link", colC).forEach((el) => el.remove());
+      if (PERCURSO.link && PERCURSO.link.url) {
+        colC.insertAdjacentHTML("beforeend", `
+          <a class="cta-colchete wip__link" href="${esc(PERCURSO.link.url)}" target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">[</span>
+            <span>${esc(t(PERCURSO.link.rotulo))}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M8.5 7H17v8.5"/>
+            </svg>
+            <span aria-hidden="true">]</span>
+            <span class="sr-only">${esc(t("sobre.whatsNota"))}</span>
+          </a>`);
+      }
+    }
+
+    const abas = PERCURSO.etapas.map((e, i) => {
+      const aberta = i === etapaAberta;
+      const atual = e.estado === "atual";
+      // "Hoje" é só visual; o leitor de tela ouve "Validação, etapa atual".
+      return `
+        <li role="presentation" data-estado="${esc(e.estado)}">
+          <button type="button" class="wip__etapa" role="tab" id="wip-aba-${esc(e.id)}"
+                  aria-controls="wip-painel-${esc(e.id)}" aria-selected="${aberta}" tabindex="${aberta ? 0 : -1}">
+            ${atual ? `<em aria-hidden="true">${esc(t("wip.hoje"))}</em>` : ""}
+            <span class="wip__etapa-nome"><span>${esc(t(e.nome))}</span><span class="wip__etapa-reserva" aria-hidden="true">${esc(t(e.nome))}</span></span>${atual ? `<span class="sr-only">, ${esc(t("wip.atualSr"))}</span>` : ""}
+          </button>
+        </li>`;
+    }).join("");
+
+    // Mesmas colunas do card: nome e status, texto, destaque.
+    const paineis = PERCURSO.etapas.map((e, i) => `
+        <div class="wip__painel wip__grid" role="tabpanel" id="wip-painel-${esc(e.id)}"
+             aria-labelledby="wip-aba-${esc(e.id)}" tabindex="0" data-ativo="${i === etapaAberta}">
+          <div class="wip__col-a">
+            <p class="wip__painel-nome">${esc(t(e.nome))}</p>
+            <p class="label wip__painel-status">${esc(t("wip.status." + e.estado))}</p>
+          </div>
+          <p class="wip__texto">${esc(t(e.texto))}</p>
+          ${e.destaque ? `
+          <div class="wip__col-c">
+            <p class="wip__status wip__status--fixo"><b aria-hidden="true"></b><span>${esc(t(e.destaque))}</span></p>
+          </div>` : ""}
+        </div>`).join("");
+
+    raiz.innerHTML = `
+      <ol class="wip__linha" role="tablist" aria-label="${esc(t("wip.linha"))}">${abas}</ol>
+      <div class="wip__paineis">${paineis}</div>`;
+
+    if (observaPaineis) {
+      observaPaineis.disconnect();
+      observaPaineis.observe($(".wip__paineis", raiz));
+    }
+    posicionarPainel();
+  }
+
+  /* Só no mobile: abre o vão sob a etapa aberta e põe o painel nele. No
+     desktop limpa tudo, e o painel volta ao fluxo embaixo da linha. */
+  function posicionarPainel() {
+    const raiz = $("#wip-etapas");
+    const caixa = raiz && $(".wip__paineis", raiz);
+    const card = raiz && raiz.closest(".wip");
+    if (!caixa || !card) return;
+    const itens = $$(".wip__linha > li", raiz);
+    itens.forEach((li) => li.style.removeProperty("--painel-vao"));
+    if (!linhaVertical.matches) {
+      caixa.style.removeProperty("top");
+      caixa.style.removeProperty("left");
+      return;
+    }
+    // Mede depois de fechar os vãos: um vão acima mudaria a posição desta.
+    const nome = $(".wip__etapa-nome", itens[etapaAberta]);
+    if (!nome) return;
+    const rCard = card.getBoundingClientRect();
+    const rNome = nome.getBoundingClientRect();
+    caixa.style.left = Math.round(rNome.left - rCard.left) + "px";
+    caixa.style.top = Math.round(rNome.bottom - rCard.top + PAINEL_FOLGA) + "px";
+    itens[etapaAberta].style.setProperty("--painel-vao", (PAINEL_FOLGA + caixa.offsetHeight) + "px");
+  }
+
+  function selecionarEtapa(i, { focar = false } = {}) {
+    const raiz = $("#wip-etapas");
+    const abas = $$('[role="tab"]', raiz);
+    if (!abas[i]) return;
+    // No mobile o painel troca de lugar e o que vem abaixo dele se desloca.
+    // A etapa tocada precisa ficar parada sob o dedo: mede antes e depois e
+    // devolve a diferença na rolagem.
+    const antes = abas[i].getBoundingClientRect().top;
+    etapaAberta = i;
+    abas.forEach((a, j) => {
+      a.setAttribute("aria-selected", String(j === i));
+      a.tabIndex = j === i ? 0 : -1;
+    });
+    $$('[role="tabpanel"]', raiz).forEach((p, j) => { p.dataset.ativo = String(j === i); });
+    posicionarPainel();
+    if (focar) abas[i].focus({ preventScroll: true });
+    if (linhaVertical.matches) {
+      const delta = abas[i].getBoundingClientRect().top - antes;
+      if (Math.abs(delta) > 1) {
+        const y0 = window.scrollY;
+        rolagemDaLinha = true;
+        window.scrollBy({ top: delta, behavior: "instant" });
+        // No limite da página a rolagem não acontece e o aviso não pode
+        // ficar pendurado, engolindo a próxima rolagem da pessoa.
+        if (window.scrollY === y0) rolagemDaLinha = false;
+      }
+    }
+  }
+
+  (function ligarPercurso() {
+    const raiz = $("#wip-etapas");
+    if (!raiz) return;
+    raiz.addEventListener("click", (e) => {
+      const aba = e.target.closest('[role="tab"]');
+      if (!aba) return;
+      selecionarEtapa($$('[role="tab"]', raiz).indexOf(aba));
+    });
+    // Setas nas quatro direções nas duas montagens: na horizontal valem
+    // esquerda e direita, na vertical cima e baixo, e quem tentar a outra
+    // dupla não fica sem resposta.
+    raiz.addEventListener("keydown", (e) => {
+      const aba = e.target.closest('[role="tab"]');
+      if (!aba || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const abas = $$('[role="tab"]', raiz);
+      const i = abas.indexOf(aba);
+      const destino = {
+        ArrowRight: i + 1, ArrowDown: i + 1,
+        ArrowLeft: i - 1, ArrowUp: i - 1,
+        Home: 0, End: abas.length - 1
+      }[e.key];
+      if (destino === undefined) return;
+      e.preventDefault();
+      selecionarEtapa((destino + abas.length) % abas.length, { focar: true });
+    });
+    linhaVertical.addEventListener("change", posicionarPainel);
+    window.addEventListener("resize", posicionarPainel, { passive: true });
+    document.fonts?.ready.then(posicionarPainel);
+  })();
+
   /* ==========================================================================
      5 · Renderização — blocos de conteúdo de case
      ========================================================================== */
@@ -897,11 +1115,16 @@
 
   const keyOf = (route) => (route.name === "case" ? `case:${route.slug}` : "home");
 
+  /* Âncoras que já existiram e mudaram de nome. Um link antigo continua
+     levando à seção certa. */
+  const ANCORAS_ANTIGAS = { andamento: "em-desenvolvimento" };
+
   function parseRoute() {
     const raw = (location.hash || "#/").slice(1);
     const m = raw.match(/^\/case\/([\w-]+)/);
     if (m && CASE_BY_SLUG[m[1]]) return { name: "case", slug: m[1] };
-    return { name: "home", anchor: raw.startsWith("/") ? "" : raw };
+    const anchor = raw.startsWith("/") ? "" : raw;
+    return { name: "home", anchor: ANCORAS_ANTIGAS[anchor] || anchor };
   }
 
   /* A classe sai assim que a animação termina. Com `fill-mode: both` ela
@@ -931,7 +1154,9 @@
     const el = document.getElementById(id);
     if (!el) { window.scrollTo({ top: 0, behavior: "auto" }); return; }
     el.scrollIntoView({ behavior: "auto", block: "start" });
-    if (quadros > 0 && Math.abs(el.getBoundingClientRect().top) > 2) {
+    // A seção para abaixo do header (scroll-margin-top), não no topo da tela.
+    const margem = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    if (quadros > 0 && Math.abs(el.getBoundingClientRect().top - margem) > 2) {
       requestAnimationFrame(() => irParaAncora(id, quadros - 1));
     }
   }
@@ -1012,7 +1237,13 @@
      chave e portanto não passam pelo roteador. */
   function onHistoryNav() {
     const route = parseRoute();
-    if (keyOf(route) === currentKey) return;
+    if (keyOf(route) === currentKey) {
+      // Já na home, uma âncora antiga não tem elemento para o navegador
+      // rolar até ele: quem rola é o app, até a seção com o nome novo.
+      const antiga = location.hash.slice(1);
+      if (ANCORAS_ANTIGAS[antiga]) irParaAncora(ANCORAS_ANTIGAS[antiga]);
+      return;
+    }
     /* Uma âncora explícita manda mais que a posição lembrada da home: vindo de
        um case pelo menu, "#sobre" precisa abrir na seção Sobre, e não no ponto
        onde a home havia parado. */
@@ -1064,10 +1295,22 @@
     return spy;
   }
 
+  /* "Projetos" aponta para um invólucro que contém três seções, e cada uma
+     delas tem o seu subitem no menu mobile. Por isso o espião observa só as
+     seções-folha (as que não contêm outra seção do menu), e um link fica
+     ativo quando a seção dele contém a que está à frente: em Outros
+     Projetos, acendem "Outros Projetos" e "Projetos" juntos. */
   function setupHomeSpy() {
     const links = $$("[data-spy]", mainNav);
-    const sections = links.map((a) => document.getElementById(a.dataset.spy)).filter(Boolean);
-    sectionSpy = makeSpy(links, sections);
+    const alvos = links.map((a) => document.getElementById(a.dataset.spy)).filter(Boolean);
+    const folhas = alvos.filter((s) => !alvos.some((o) => o !== s && s.contains(o)));
+    sectionSpy = makeSpy(links, folhas, (id) => {
+      const ativa = document.getElementById(id);
+      links.forEach((a) => {
+        const secao = document.getElementById(a.dataset.spy);
+        a.setAttribute("aria-current", String(!!secao && secao.contains(ativa)));
+      });
+    });
   }
 
   /* Fecha o menu flutuante ao clicar fora ou apertar Esc. Registrado uma vez
@@ -1422,8 +1665,14 @@
     progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
 
     // Esconde o header ao descer, revela ao subir — sem esconder no topo.
-    const goingDown = y > lastY && y > 220;
-    header.dataset.hidden = String(goingDown && lb.hidden);
+    // A rolagem que a linha do tempo do Percurso faz para segurar a etapa
+    // tocada não conta: o header fica como estava.
+    if (rolagemDaLinha) {
+      rolagemDaLinha = false;
+    } else {
+      const goingDown = y > lastY && y > 220;
+      header.dataset.hidden = String(goingDown && lb.hidden);
+    }
     lastY = y;
 
     toTop.dataset.show = String(y > window.innerHeight * 0.8);
@@ -1719,8 +1968,8 @@
 
   /* A navegação da home some do header quando se está num case: lá quem orienta
      é a navegação de seções. Já dentro do painel do mobile ela fica, porque é o
-     caminho de volta para Cases e Sobre — e os links resolvem isso sozinhos:
-     o roteador lê "#cases" como home + âncora. */
+     caminho de volta para Projetos e Sobre — e os links resolvem isso
+     sozinhos: o roteador lê "#projetos" como home + âncora. */
   function atualizarNavDaHome() {
     mainNav.hidden = rotaAtual === "case" && !telaEstreita.matches;
   }
@@ -1742,7 +1991,7 @@
     medirHeader();
     drawer.hidden = false;
     menuBtn.setAttribute("aria-expanded", "true");
-    $("[data-menu-label]", menuBtn).textContent = "Fechar menu";
+    $("[data-menu-label]", menuBtn).textContent = t("menu.fechar");
     document.body.style.overflow = "hidden";
     // O header não pode se esconder com o painel aberto.
     header.dataset.hidden = "false";
@@ -1753,7 +2002,7 @@
     if (drawer.hidden) return;
     drawer.hidden = true;
     menuBtn.setAttribute("aria-expanded", "false");
-    $("[data-menu-label]", menuBtn).textContent = "Abrir menu";
+    $("[data-menu-label]", menuBtn).textContent = t("menu.abrir");
     document.body.style.overflow = "";
     if (devolverFoco) menuBtn.focus();
   }
@@ -1823,6 +2072,8 @@
   aplicarIdioma(idioma);
 
   renderCaseCards();
+  renderOutrosProjetos();
+  renderPercurso();
   render(parseRoute());
   observeCounters(viewHome);
   onScroll();

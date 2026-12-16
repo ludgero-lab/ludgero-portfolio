@@ -16,6 +16,12 @@ powershell -ExecutionPolicy Bypass -File serve.ps1 -Port 5173
 
 Depois acesse `http://localhost:5173`.
 
+No macOS, sem PowerShell, o servidor do próprio Python faz o mesmo:
+
+```bash
+python3 -m http.server 5173 --bind 127.0.0.1
+```
+
 ## Ao publicar: trocar o `?v=`
 
 O `index.html` carrega o CSS e os quatro scripts com um parâmetro de versão:
@@ -47,7 +53,7 @@ index.html              Shell da aplicação + markup da home
 serve.ps1               Servidor estático mínimo (PowerShell, sem dependências)
 assets/
   css/styles.css        Design system: tokens, temas, componentes, responsivo
-  js/cases.js           Conteúdo dos 3 cases, descrito como dados
+  js/cases.js           Conteúdo dos 3 cases, de Outros Projetos e do Percurso, descrito como dados
   js/app.js             Roteador, tema, scrollspy, reveal, lightbox, vídeo
   img/                  Imagens dos cases (JPEG otimizado; 1 PNG com recorte)
   logos/                Logotipos SVG, versões negativa e positiva
@@ -135,7 +141,8 @@ Atalho: tecla **T** alterna claro/escuro.
   limite, e o que sobrou de deslocamento é bem menor
 - Contadores animados nos números da home
 - *Reveal* progressivo por `IntersectionObserver`
-- Scrollspy no menu do topo (home) e na sidebar (cases)
+- Scrollspy no menu do topo (home) e na sidebar (cases). Na home, "Projetos"
+  fica aceso em qualquer uma das três seções do bloco (ver *Bloco de Projetos*)
 - Lightbox nas imagens dos cases, com teclado (`←` `→` `Esc`) e foco preso no diálogo
 - Paginador de duas direções ao final de cada case
 - Copiar e-mail com feedback em toast
@@ -308,6 +315,99 @@ ser o que sempre foi: hero de uma tela, faixa de números logo abaixo, com os
 filetes dela. O fundo preso continua valendo; só o `prefers-reduced-motion`
 desliga tudo.
 
+## Bloco de Projetos
+
+Entre a faixa de Tecnologia e o Sobre, três seções dentro de um invólucro
+`#projetos`, da prova principal à mais leve:
+
+| Seção | Âncora | O que é |
+|---|---|---|
+| Cases de Destaque | `#cases` | os três cases, em faixas de ponta a ponta |
+| Em Desenvolvimento | `#em-desenvolvimento` | o card do Percurso, com a linha de etapas em abas |
+| Outros Projetos | `#outros-projetos` | trabalhos do Behance, em cards compactos |
+
+"Em Desenvolvimento" se chamava **"Em Andamento"** até dez/2026, com a âncora
+`#andamento`. Links antigos continuam funcionando: o `app.js` traduz a âncora
+velha para a nova (`ANCORAS_ANTIGAS`), ao abrir a página e dentro dela.
+
+**Cabeçalho das seções.** O título é o próprio eyebrow (`h2.eyebrow`, preso sob
+o header), como em todo o site — não há um rótulo acima dele. Em Desenvolvimento
+e Outros Projetos têm um subtítulo (`.section-sub`), um degrau abaixo do texto
+dos cards (13px em `--fg-5`, contra 14px em `--fg-4`), para ler como parte do
+cabeçalho e não do conteúdo.
+
+**Menu.** No header, "Projetos" leva ao começo do bloco, sem dropdown. No menu
+mobile as três seções aparecem como subitens, sempre visíveis, recuados sob
+"Projetos" (listas aninhadas no mesmo `<nav>`; abaixo de 860px os subitens
+aparecem, acima disso ficam ocultos). Os subitens usam as mesmas chaves de
+tradução dos títulos das seções, para o menu e a página nunca dizerem nomes
+diferentes. O scrollspy observa só as seções-folha e acende todo link cuja
+seção contém a que está à frente: em Outros Projetos acendem "Projetos" e
+"Outros Projetos".
+
+**Rolagem até as seções.** `.projetos`, as três seções e `#sobre` têm
+`scroll-margin-top: var(--header-h)`. Rolando para cima o header reaparece, e
+sem essa margem cobria o subtítulo. O `irParaAncora` desconta a margem ao
+conferir se chegou.
+
+### Em Desenvolvimento: a linha do tempo do Percurso
+
+A linha do tempo e os painéis vêm de `PERCURSO`, no fim do `cases.js`. Lá cada
+etapa tem `estado` (`feito`, `atual` ou `futuro`), nome, texto e destaque
+(`null` quando não há), com `{ pt, en }`. O status do painel ("Concluída",
+"Em andamento", "Próxima etapa") sai do `estado`, pelas chaves `wip.status.*`
+do `i18n.js`; a data do "Atualizado em" é `wip.data`.
+
+- **Mudar de etapa**: passar a `atual` para `feito` e a próxima para `atual`,
+  revisar os textos e a data. O "Hoje", o ponto maior e a etapa aberta por
+  padrão acompanham sozinhos.
+- **Link do card**: `link: null` não mostra nada. Para voltar com um atalho:
+  `link: { url: "https://…", rotulo: { pt: "…", en: "…" } }`.
+- **Abas**: padrão de abas do ARIA nas duas montagens (`tablist` no `<ol>`,
+  `<button role="tab">`, um `tabpanel` por etapa). Setas nas quatro direções,
+  Home e End; a seleção segue o foco. Tab entra na etapa aberta e o próximo
+  Tab vai para o painel. O "Hoje" é só visual; a aba anuncia "Validação,
+  etapa atual".
+- **Atual × selecionada**: o andamento é o ponto e o trilho, que nunca mudam
+  com a seleção. A selecionada é a única com rótulo em `--fg`, peso 600 e o
+  marcador de 22×2px — a atual, quando não está aberta, fica no tom das
+  concluídas.
+- **Altura estável**: acima de 860px os cinco painéis dividem a mesma célula de
+  grade, e a caixa tem sempre a altura do maior. Cada rótulo leva uma cópia
+  invisível em negrito (`.wip__etapa-reserva`), para a seleção nunca quebrar
+  uma linha a mais.
+- **Mobile (até 860px)**: a linha fica de pé e o painel abre sob a etapa
+  aberta. Ele continua fora da lista no documento (o ARIA não admite painel
+  dentro de `tablist`); o `app.js` abre o vão (`--painel-vao`) e posiciona o
+  painel nele. Ao tocar numa etapa abaixo da aberta, a página rola para a
+  etapa ficar parada sob o dedo, e o header ignora essa rolagem.
+- **Movimento**: fade de 180ms com `--ease` só no painel que entra; com
+  movimento reduzido, troca seca.
+
+### Outros Projetos
+
+Os cards vêm de `OUTROS_PROJETOS`, no fim do `cases.js`: título, linha de
+metadados, descrição, URL do Behance, capa e `alt`, com `{ pt, en }` onde o
+texto muda de idioma. Para incluir um projeto, basta um item novo no array.
+
+- **Capa**: em `assets/img/outros-projetos/`, sempre **808 × 632** (a proporção
+  das capas do Behance), em `.webp` com o `.jpg` de reserva, mesmo nome. Em
+  `thumb` vai o caminho sem a extensão. A grade usa `aspect-ratio: 808 / 632`,
+  então uma capa em outra proporção é cortada, nunca distorcida.
+- **Card**: um único link para o Behance, com `target="_blank"`,
+  `rel="noopener noreferrer"` e `aria-label` "Abrir … no Behance (abre em nova
+  aba)". Título em `<h3>`, como nos cards de case.
+- **Hover**: o do card de case em versão compacta — a capa aproxima e acende,
+  o título ganha o acento, o link acende. Só com ponteiro de verdade
+  (`hover: hover`): no toque o `:hover` grudaria depois do toque. O foco por
+  teclado repete o hover. Com movimento reduzido não há zoom.
+- **Capas no tema escuro**: as do Behance têm fundo branco, que sobre o preto
+  ficava a 21:1 — mais forte que qualquer texto. O token `--capa-brilho` (0.88
+  no escuro, 1 no claro) baixa o brilho sem tocar no matiz, e o hover devolve
+  o brilho cheio.
+- **Grade**: 3 colunas a partir de 1024px, 2 a partir de 640px (o terceiro
+  card fica sozinho, à esquerda, com a mesma largura), 1 abaixo disso.
+
 ## Menu mobile
 
 Abaixo de 860px o topo fica só com a marca e o botão do menu: três filetes
@@ -323,8 +423,8 @@ header e do rodapé para dentro do painel e os devolve acima de 860px. Existe
 um único seletor de tema, um único botão de idioma e um único botão de
 copiar e-mail — mesmos handlers, sem IDs repetidos e sem estado para
 sincronizar. Nas páginas de case a navegação da home **continua no painel**: é
-o caminho de volta para Cases e Sobre. Os links resolvem isso sozinhos, porque
-o roteador lê `#cases` como home + âncora — e uma âncora explícita tem
+o caminho de volta para Projetos e Sobre. Os links resolvem isso sozinhos, porque
+o roteador lê `#projetos` como home + âncora — e uma âncora explícita tem
 precedência sobre a posição lembrada da home. No header, onde quem orienta é a
 navegação de seções do case, ela continua sumindo.
 
@@ -367,6 +467,10 @@ antialiasing das bordas arredondadas do Figma, descartado pelo enquadramento
 WebP/AVIF renderia mais ainda, mas esta máquina não tem codificador disponível
 (sem Node, Python, ImageMagick ou ffmpeg). Se for publicar em um serviço com
 otimização automática de imagem, ele cobre esse último passo.
+
+As capas de Outros Projetos (dez/2026) já saíram em WebP, gerado com `cwebp
+-q 82`, com o JPEG ao lado como reserva no `<picture>`: 17–28 KB cada, contra
+73–180 KB do JPEG.
 
 ## Vídeos
 
@@ -595,4 +699,11 @@ precisa do seu.
 
 ## Pontos em aberto
 
+- **Outros Projetos — dados a confirmar**: no `cases.js`, o ano do ROB; a
+  área, o ano e a descrição da Matriz de Competências; e o título em inglês da
+  Matriz ("21st Century Competency Matrix"). Os valores pendentes aparecem
+  entre [colchetes] na página até serem trocados.
+- **Percurso — textos a confirmar**: no `cases.js`, o número de participantes
+  do destaque da Validação e os exemplos de uso medido no texto de Lançamento
+  e medição. Aparecem com [confirmar] na página até serem revisados.
 - **Versão EN**: o seletor de idioma está presente mas ainda sem tradução.

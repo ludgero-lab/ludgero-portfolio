@@ -17,7 +17,10 @@
 
   const UI = {
     /* --- Cabeçalho, menu e rodapé ------------------------------------- */
-    "nav.cases":        { pt: "Cases",   en: "Work" },
+    // "Projetos" leva ao bloco inteiro; os subitens do menu mobile usam os
+    // próprios títulos das seções (cases.titulo, wip.titulo, outros.titulo),
+    // para o menu e a página nunca dizerem nomes diferentes.
+    "nav.projetos":     { pt: "Projetos", en: "Projects" },
     "nav.sobre":        { pt: "Sobre",   en: "About" },
     "nav.contato":      { pt: "Contato", en: "Contact" },
 
@@ -89,25 +92,42 @@
     "pager.proximo":    { pt: "Próximo case",       en: "Next case" },
     "pager.titulo":     { pt: "Continue explorando", en: "Keep exploring" },
 
-    /* --- Sobre ---------------------------------------------------------- */
-    /* --- Projeto em andamento ------------------------------------------ */
-    "wip.titulo":       { pt: "Em Andamento", en: "In Progress" },
+    /* --- Projeto em desenvolvimento ------------------------------------ */
+    // Até dez/2026 a seção se chamava "Em Andamento".
+    "wip.titulo":       { pt: "Em Desenvolvimento", en: "In Progress" },
+    "wip.subtitulo":    { pt: "Produtos que estou construindo agora, da estratégia ao lançamento.",
+                          en: "Products I'm building right now, from strategy to launch." },
     "wip.contexto":     { pt: "Produto digital para uma parapsicóloga clínica",
                           en: "Digital product for a clinical parapsychologist" },
     "wip.texto": {
-      pt: "Uma profissional com demanda real e quase nenhuma presença digital. Estou desenhando com ela o caminho até o primeiro contato, do briefing ao site no ar, validando cada etapa com pessoas reais.",
-      en: "A practitioner with real demand and almost no digital presence. I'm designing with her the path to the first contact, from briefing to a live site, validating each step with real people."
+      pt: "O primeiro site da profissional, para que quem a procura entenda como é o atendimento e consiga marcar uma sessão. Estou construindo em parceria com ela, e o protótipo está em teste com usuários.",
+      en: "The practitioner's first website, so that people looking for her understand how her sessions work and can book one. I'm building it in partnership with her, and the prototype is being tested with users."
     },
     "wip.data":         { pt: "Atualizado em dez/2026", en: "Updated Dec 2026" },
-    "wip.link":         { pt: "Protótipo em teste",     en: "Prototype in testing" },
+    // Nomes, textos e destaques das etapas moram em PERCURSO, no cases.js.
     "wip.linha":        { pt: "Etapas do projeto",      en: "Project stages" },
     "wip.hoje":         { pt: "Hoje",                   en: "Today" },
-    "wip.etapa.1":      { pt: "Estratégia",             en: "Strategy" },
-    "wip.etapa.2":      { pt: "Estrutura",              en: "Structure" },
-    "wip.etapa.3":      { pt: "Validação",              en: "Validation" },
-    "wip.etapa.4":      { pt: "Design e construção",    en: "Design and build" },
-    "wip.etapa.5":      { pt: "Lançamento e medição",   en: "Launch and measurement" },
+    // Lido junto com o nome da etapa atual: "Validação, etapa atual".
+    "wip.atualSr":      { pt: "etapa atual",            en: "current step" },
+    "wip.dica":         { pt: "Selecione uma etapa para ver os detalhes.",
+                          en: "Select a step to see the details." },
+    // Status no painel, derivado do estado da etapa.
+    "wip.status.feito": { pt: "Concluída",              en: "Completed" },
+    "wip.status.atual": { pt: "Em andamento",           en: "In progress" },
+    "wip.status.futuro":{ pt: "Próxima etapa",          en: "Next step" },
 
+    /* --- Outros projetos (Behance) ------------------------------------- */
+    // O conteúdo dos cards mora em OUTROS_PROJETOS, no cases.js.
+    "outros.titulo":    { pt: "Outros Projetos", en: "Other Projects" },
+    "outros.subtitulo": { pt: "Trabalhos anteriores publicados no Behance.",
+                          en: "Earlier work published on Behance." },
+    "outros.ver":       { pt: "Ver no Behance", en: "View on Behance" },
+    // Rótulo do card inteiro: "Abrir" + título + este fecho.
+    "outros.abrir":     { pt: "Abrir", en: "Open" },
+    "outros.abrirNota": { pt: "no Behance (abre em nova aba)",
+                          en: "on Behance (opens in a new tab)" },
+
+    /* --- Sobre ---------------------------------------------------------- */
     "sobre.titulo":     { pt: "Sobre", en: "About" },
     "sobre.retratoAlt": { pt: "Retrato de Ludgero Ricardo Abilino",
                           en: "Portrait of Ludgero Ricardo Abilino" },

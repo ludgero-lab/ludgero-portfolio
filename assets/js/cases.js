@@ -1119,5 +1119,141 @@
     }
   };
 
-  global.PORTFOLIO_DATA = { CASES: CASES, TOOLS: TOOLS, ENVOLVIMENTO: ENVOLVIMENTO };
+  /* ---------------------------------------------------------------------------
+     Outros Projetos — trabalhos anteriores publicados no Behance.
+
+     Cards compactos na home, depois de "Em Desenvolvimento". Cada um é um link
+     só, para a página do projeto no Behance. Capas em
+     assets/img/outros-projetos/, sempre em 808 × 632 (a proporção das capas
+     do Behance), em .webp com o .jpg de reserva — mesmo nome, só muda a
+     extensão; `thumb` é o caminho sem ela.
+
+     `meta` vira a linha de cima do card, com as partes separadas por ponto
+     médio. Os trechos entre [colchetes] ainda não foram confirmados e
+     aparecem assim na página até alguém trocá-los.
+
+     ROB: não citar o nome do cliente nem marcas de produto neste card.
+     ------------------------------------------------------------------------ */
+  const OUTROS_PROJETOS = [
+    {
+      title: "Bradesco Click Conta",
+      meta: [{ pt: "Fintech", en: "Fintech" }, "UX/UI", "2020"],
+      desc: {
+        pt: "Projeto acadêmico FIAP × Bradesco: benchmarking, wireframes e identidade visual de uma conta digital.",
+        en: "FIAP × Bradesco academic project: benchmarking, wireframes and visual identity for a digital account."
+      },
+      url: "https://www.behance.net/gallery/130760991/Bradesco-Click-Conta",
+      thumb: "assets/img/outros-projetos/click-conta",
+      thumbAlt: {
+        pt: "Tela de jogo do app Click Conta num celular, com o robô mascote ao lado",
+        en: "Game screen of the Click Conta app on a phone, with the robot mascot beside it"
+      }
+    },
+    {
+      title: "ROB",
+      meta: [{ pt: "IA Conversacional", en: "Conversational AI" }, "UX", { pt: "[ano]", en: "[year]" }], // A CONFIRMAR: ano
+      desc: {
+        pt: "Prova de conceito de um assistente conversacional com IA para aprendizado corporativo.",
+        en: "Proof of concept for an AI conversational assistant for corporate learning."
+      },
+      url: "https://www.behance.net/gallery/255391573/IA-para-Aprendizado-Corporativo",
+      thumb: "assets/img/outros-projetos/rob",
+      thumbAlt: {
+        pt: "Robô assistente em 3D acenando ao lado de uma janela com o ambiente virtual da conversa",
+        en: "3D assistant robot waving beside a window showing the virtual chat environment"
+      }
+    },
+    {
+      title: { pt: "Matriz de Competências para o Século 21", en: "21st Century Competency Matrix" },
+      meta: ["Instituto Ayrton Senna", { pt: "[área]", en: "[area]" }, { pt: "[ano]", en: "[year]" }], // A CONFIRMAR: área e ano
+      desc: { pt: "[uma linha sobre o que foi feito]", en: "[one line]" }, // A CONFIRMAR
+      url: "https://www.behance.net/gallery/135328169/Matriz-de-competencias-para-o-sculo-21-IAS",
+      thumb: "assets/img/outros-projetos/instituto-ayrton-senna",
+      thumbAlt: {
+        pt: "Tablet com a matriz de competências: um personagem no centro de uma rede, cercado de ícones de competências",
+        en: "Tablet showing the competency matrix: a character at the center of a network, surrounded by competency icons"
+      }
+    }
+  ];
+
+  /* ---------------------------------------------------------------------------
+     Percurso — o projeto da seção Em Desenvolvimento.
+
+     A linha do tempo do card é montada a partir de `etapas`, na ordem do
+     array. Cada etapa é uma aba: clicada, abre o painel com o texto e, se
+     houver, o destaque. A que tem estado "atual" abre selecionada.
+
+     Ao mudar de etapa: passar a "atual" para "feito", marcar a próxima como
+     "atual" e revisar os textos — o rótulo "Hoje", o status de cada painel e
+     a etapa aberta por padrão acompanham sozinhos. A data do "Atualizado em"
+     continua no i18n.js (wip.data).
+
+     `link`: o atalho do card para o projeto. Vazio enquanto o site não é
+     lançado — com null nada aparece. Para voltar, no formato:
+       link: { url: "https://…", rotulo: { pt: "Ver o site", en: "View the site" } }
+     (até dez/2026 era o protótipo:
+      https://ludgero-lab.github.io/percurso-prototipo/site/)
+
+     Os trechos marcados [confirmar] ainda serão revisados e aparecem assim na
+     página até lá.
+     ------------------------------------------------------------------------ */
+  const PERCURSO = {
+    link: null,
+    etapas: [
+      {
+        id: "estrategia",
+        estado: "feito",
+        nome: { pt: "Estratégia", en: "Strategy" },
+        texto: {
+          pt: "Ponto de partida: uma profissional com demanda real e sem site, só com perfil no Google e canal no YouTube. Defini com ela a proposta de valor e os princípios do produto: linguagem acolhedora e nenhuma promessa de cura.",
+          en: "Starting point: a practitioner with real demand and no website, only a Google profile and a YouTube channel. Together we defined the value proposition and the product principles: welcoming language and no promise of a cure."
+        },
+        destaque: { pt: "Proposta de valor aprovada por ela", en: "Value proposition approved by her" }
+      },
+      {
+        id: "estrutura",
+        estado: "feito",
+        nome: { pt: "Estrutura", en: "Structure" },
+        texto: {
+          pt: "Organizei a home em cartões no formato de flash card, trouxe o quiz de autoconhecimento para o MVP e defini que o primeiro agendamento é uma solicitação, com retorno claro para quem pede. Explorei três alternativas de layout antes de levar uma para teste.",
+          en: "I organized the home page into flash-card style cards, brought the self-discovery quiz into the MVP and made the first booking a request, with clear feedback for whoever sends it. I explored three layout alternatives before taking one to testing."
+        },
+        destaque: { pt: "3 alternativas · 1 levada a teste", en: "3 alternatives · 1 taken to testing" }
+      },
+      {
+        id: "validacao",
+        estado: "atual",
+        nome: { pt: "Validação", en: "Validation" },
+        texto: {
+          pt: "Validei as novidades do wireframe com a parapsicóloga e coloquei a alternativa escolhida em teste de guerrilha com pessoas reais. Agora estou reunindo o que os testes mostraram para ajustar o protótipo.",
+          en: "I validated the new wireframe features with the parapsychologist and put the chosen alternative through guerrilla testing with real people. I'm now gathering what the tests showed to adjust the prototype."
+        },
+        // [confirmar] o número de participantes
+        destaque: { pt: "[confirmar] 2 participantes até agora", en: "[confirm] 2 participants so far" }
+      },
+      {
+        id: "design",
+        estado: "futuro",
+        nome: { pt: "Design e construção", en: "Design and build" },
+        texto: {
+          pt: "Previsto: definir a identidade visual e construir o MVP em código, com tokens de design e acessibilidade WCAG AA.",
+          en: "Planned: define the visual identity and build the MVP in code, with design tokens and WCAG AA accessibility."
+        },
+        destaque: null
+      },
+      {
+        id: "lancamento",
+        estado: "futuro",
+        nome: { pt: "Lançamento e medição", en: "Launch and measurement" },
+        texto: {
+          // [confirmar] os exemplos de uso medido
+          pt: "Previsto: publicar o site e acompanhar o uso real, [confirmar: como pedidos de agendamento e conclusões do quiz], para orientar a próxima versão.",
+          en: "Planned: launch the site and track real usage, [confirm: such as booking requests and quiz completions], to guide the next version."
+        },
+        destaque: null
+      }
+    ]
+  };
+
+  global.PORTFOLIO_DATA = { CASES: CASES, TOOLS: TOOLS, ENVOLVIMENTO: ENVOLVIMENTO, OUTROS_PROJETOS: OUTROS_PROJETOS, PERCURSO: PERCURSO };
 })(window);
