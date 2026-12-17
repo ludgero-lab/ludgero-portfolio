@@ -46,8 +46,15 @@
      uma vez, em vez de misturado.
 
      Formato: data da publicação e uma letra, para o caso de duas no mesmo dia. -->
-<link rel="stylesheet" href="assets/css/styles.css?v=20261216x">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261217f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><text x='50' y='68' font-family='Barlow,sans-serif' font-weight='900' font-size='46' fill='%23fff' text-anchor='middle'>LRA</text></svg>">
+<!-- Ícone de favoritos e da tela de início (iPhone, iPad e Android). O
+     iOS não usa o favicon em SVG acima: sem um PNG, ele mostrava um quadrado
+     preto nos Favoritos do Safari. É o mesmo desenho do favicon (LRA em
+     Barlow 900, branco sobre preto), em 180 × 180px e de ponta a ponta: o
+     próprio sistema arredonda os cantos. Fica na raiz porque o iOS também
+     procura /apple-touch-icon.png sozinho. -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <script>
   /* Aplica o tema antes da primeira pintura para não haver flash.
@@ -72,6 +79,16 @@
     } catch (e) {}
   })();
 </script>
+
+<!-- Umami Analytics: sem cookies, então sem aviso de consentimento. O
+     data-domains faz contar só o domínio publicado: em localhost e em
+     qualquer outro endereço o script carrega, mas não envia nada.
+
+     Navegação: o Umami conta uma visualização a cada history.pushState, com
+     o hash (#/case/…), então abrir um case pelos cards, pelo pager ou por
+     "Todos os cases" aparece como página própria. Cliques marcados com
+     data-umami-event viram eventos. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="394732c2-3cfb-409f-9239-2f2f66c1043f" data-domains="ludgeroabilino.com.br"></script>
 </head>
 <body>
 
@@ -321,7 +338,31 @@
       <div class="section-head reveal">
         <h2 class="eyebrow" id="outros-projetos-title" data-i18n="outros.titulo">Mais Projetos</h2>
       </div>
-      <ul class="outros" id="outros-lista"><!-- montado por app.js --></ul>
+      <div class="outros">
+        <ul class="outros__lista" id="outros-lista"><!-- montado por app.js --></ul>
+
+        <!-- Chamada para o perfil: os três cards são uma amostra, e o resto
+             está no Behance. A marca vai no azul do Behance, num quadrado,
+             como o ícone do app; o resto segue a gramática dos cards. -->
+        <a class="behance-cta reveal" href="https://www.behance.net/ludgero" target="_blank" rel="noopener noreferrer"
+           aria-label="Ver o perfil no Behance (abre em nova aba)" data-i18n-aria="outros.perfil.aria">
+          <span class="behance-cta__marca" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm-.169-7.071c.509.02 1.012-.12 1.437-.4.389-.333.594-.833.551-1.343a1.736 1.736 0 0 0-.183-.844 1.383 1.383 0 0 0-.497-.507 1.957 1.957 0 0 0-.704-.255 4.18 4.18 0 0 0-.843-.067H3.271v3.416h3.272Zm13.418.926a2.188 2.188 0 0 0-1.692-.614 2.399 2.399 0 0 0-1.11.229 2.13 2.13 0 0 0-.71.568 2.064 2.064 0 0 0-.371.719 3.007 3.007 0 0 0-.13.672h4.766a3.137 3.137 0 0 0-.753-1.574ZM15.36 5.07h5.97v1.453h-5.97V5.07Z"/></svg>
+          </span>
+          <span class="behance-cta__texto">
+            <span class="behance-cta__titulo" data-i18n="outros.perfil.titulo">Mais trabalhos no Behance</span>
+            <span class="behance-cta__url">behance.net/ludgero</span>
+          </span>
+          <span class="behance-cta__ver" aria-hidden="true">
+            <span>[</span>
+            <span data-i18n="outros.perfil.ver">Ver perfil</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17 17 7M8.5 7H17v8.5"/>
+            </svg>
+            <span>]</span>
+          </span>
+        </a>
+      </div>
     </section>
 
     </div><!-- /#projetos -->
@@ -349,6 +390,7 @@
                servindo o PDF antigo — foi o que fez uma substituição anterior
                parecer que não tinha funcionado. Trocou o PDF, troca a data. -->
           <a class="btn-ghost reveal" style="--reveal-delay:150ms"
+             data-umami-event="cv-download"
              href="assets/cv/CV_Ludgero_PD.pdf?v=20261113b"
              target="_blank" rel="noopener noreferrer">
             <span data-i18n="sobre.cv">Ver currículo</span>
@@ -378,6 +420,7 @@
                  página: quem clica só precisa enviar. O link troca junto com
                  o idioma, pelo data-i18n-href. -->
             <a class="cta-colchete"
+               data-umami-event="whatsapp"
                href="https://wa.me/5541996556391?text=Ol%C3%A1%2C%20Ludgero!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar."
                data-i18n-href="sobre.whatsLink"
                target="_blank" rel="noopener noreferrer">
@@ -494,7 +537,7 @@
       <ul>
         <li>
           <span class="mail-row">
-            <a href="mailto:ludgero.ra@gmail.com">ludgero.ra@gmail.com</a>
+            <a href="mailto:ludgero.ra@gmail.com" data-umami-event="email">ludgero.ra@gmail.com</a>
             <button type="button" class="copy-btn" id="copy-email"
                     data-email="ludgero.ra@gmail.com" aria-label="Copiar endereço de e-mail" data-i18n-aria="rodape.copiar">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -509,9 +552,9 @@
     <div>
       <h4 data-i18n="rodape.social">Social</h4>
       <ul>
-        <li><a href="https://www.linkedin.com/in/ludgero-abilino" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://www.behance.net/ludgero" target="_blank" rel="noopener noreferrer">Behance</a></li>
-        <li><a href="https://vimeo.com/ludgeroabilino?fl=pp&amp;fe=sh" target="_blank" rel="noopener noreferrer">Vimeo</a></li>
+        <li><a href="https://www.linkedin.com/in/ludgero-abilino" target="_blank" rel="noopener noreferrer" data-umami-event="linkedin">LinkedIn</a></li>
+        <li><a href="https://www.behance.net/ludgero" target="_blank" rel="noopener noreferrer" data-umami-event="behance-perfil">Behance</a></li>
+        <li><a href="https://vimeo.com/ludgeroabilino?fl=pp&amp;fe=sh" target="_blank" rel="noopener noreferrer" data-umami-event="vimeo">Vimeo</a></li>
       </ul>
     </div>
   </div>
@@ -536,10 +579,10 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- O mesmo ?v= do <link> do <head>. Ver a nota lá sobre por que existe. -->
-<script src="assets/js/i18n.js?v=20261216x"></script>
-<script src="assets/js/tool-icons.js?v=20261216x"></script>
-<script src="assets/js/cases.js?v=20261216x"></script>
-<script src="assets/js/app.js?v=20261216x"></script>
+<script src="assets/js/i18n.js?v=20261217f"></script>
+<script src="assets/js/tool-icons.js?v=20261217f"></script>
+<script src="assets/js/cases.js?v=20261217f"></script>
+<script src="assets/js/app.js?v=20261217f"></script>
 
 <!-- Cloudflare Web Analytics: sem cookies e sem identificar ninguém, então
      não exige aviso de consentimento.

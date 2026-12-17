@@ -539,8 +539,9 @@
   }
 
   /* Outros Projetos: um link por card, para o Behance. O card inteiro é o
-     alvo; o "Ver no Behance" é só o sinal visível de para onde ele leva. A
-     capa vai em <picture>, com o .webp na frente e o .jpg de reserva.
+     alvo; o "Ver no Behance" é só o sinal visível de para onde ele leva. Por
+     ora o card é só texto: as capas saíram (os dados `thumb` continuam no
+     cases.js, para elas poderem voltar).
 
      Título em <h3>, como no card de case: quem navega por títulos com leitor
      de tela encontra cada projeto, e não só o cabeçalho da seção. */
@@ -553,15 +554,8 @@
         .join('<span class="outro-card__dot" aria-hidden="true">·</span>');
       return `
       <li class="reveal" style="--reveal-delay:${i * 80}ms">
-        <a class="outro-card" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"
+        <a class="outro-card" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"${p.evento ? ` data-umami-event="${esc(p.evento)}"` : ""}
            aria-label="${esc(t("outros.abrir"))} ${esc(titulo)} ${esc(t("outros.abrirNota"))}">
-          <span class="outro-card__thumb">
-            <picture>
-              <source srcset="${esc(p.thumb)}.webp" type="image/webp">
-              <img src="${esc(p.thumb)}.jpg" alt="${esc(t(p.thumbAlt))}" width="808" height="632"
-                   loading="lazy" decoding="async">
-            </picture>
-          </span>
           <p class="outro-card__meta">${meta}</p>
           <h3 class="outro-card__title">${esc(titulo)}</h3>
           <p class="outro-card__desc">${esc(t(p.desc))}</p>
@@ -626,7 +620,7 @@
           <button type="button" class="wip__etapa" role="tab" id="wip-aba-${esc(e.id)}"
                   aria-controls="wip-painel-${esc(e.id)}" aria-selected="${aberta}" tabindex="${aberta ? 0 : -1}">
             ${atual ? `<em aria-hidden="true">${esc(t("wip.hoje"))}</em>` : ""}
-            <span class="wip__etapa-nome"><span>${esc(t(e.nome))}</span><span class="wip__etapa-reserva" aria-hidden="true">${esc(t(e.nome))}</span></span>${atual ? `<span class="sr-only">, ${esc(t("wip.atualSr"))}</span>` : ""}
+            <span class="wip__etapa-nome">${esc(t(e.nome))}</span>${atual ? `<span class="sr-only">, ${esc(t("wip.atualSr"))}</span>` : ""}
           </button>
         </li>`;
     }).join("");
@@ -1188,6 +1182,20 @@
        onde a home havia parado. */
     const restaurar = route.name === "home" && !route.anchor ? scrollMemory.home ?? 0 : null;
     render(route, { restore: restaurar });
+    avisarAnalytics();
+  }
+
+  /* O Umami conta uma página a cada history.pushState e replaceState, mas não
+     a cada hashchange nem a cada popstate que só muda o hash. Por isso o
+     voltar e o avançar do navegador e os links do menu que saem de um case
+     (#sobre, #contato…) passavam sem contar. Repassar o endereço atual num
+     replaceState, que não muda nada na página nem no histórico, entrega a
+     troca ao próprio Umami: ele registra a página com o hash e atualiza o
+     endereço de onde a pessoa veio, então o clique seguinte num case também
+     conta. Só roda quando a rota mudou de fato (a guarda acima barra as
+     âncoras dentro da home). Sem o Umami, é uma chamada que não faz nada. */
+  function avisarAnalytics() {
+    history.replaceState(history.state, "", location.href);
   }
 
   window.addEventListener("popstate", onHistoryNav);

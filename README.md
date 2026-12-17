@@ -103,6 +103,15 @@ no nível do documento (o Figma exporta o fundo da página junto).
 | `#/case/stefani` | `31:4` | Case Stefani — Desktop |
 | `#/case/benkyou-game` | `44:4` | Case Benkyou Game — Desktop |
 
+## Ícone de favoritos
+
+`apple-touch-icon.png`, na raiz: 180 × 180px, o desenho do favicon (LRA em
+Barlow 900, branco sobre preto), de ponta a ponta, porque o sistema arredonda
+os cantos. É o que aparece nos Favoritos do Safari e na tela de início. O iOS
+ignora o favicon em SVG; sem esse PNG, mostrava um quadrado preto. Foi
+desenhado num canvas da própria página, com a Barlow carregada; se o favicon
+mudar, o PNG precisa ser refeito.
+
 ## Sistema de temas
 
 O tema é controlado por `data-theme` no `<html>` e todo o CSS consome tokens
@@ -381,9 +390,12 @@ do `i18n.js`; a data do "Atualizado em" é `wip.data`.
   Tab vai para o painel. O "Hoje" é só visual; a aba anuncia "Validação,
   etapa atual".
 - **Atual × selecionada**: o andamento é o ponto e o trilho, que nunca mudam
-  com a seleção. A selecionada é a única com rótulo em `--fg`, peso 600 e o
-  marcador de 22×2px — a atual, quando não está aberta, fica no tom das
+  com a seleção. A selecionada é a única com rótulo em `--fg` e sublinhado de
+  1px no acento — a atual, quando não está aberta, fica no tom das
   concluídas.
+- **Micro interação**: a do menu do header. No hover (só com ponteiro de
+  verdade) e na selecionada, o rótulo acende para `--fg` e o sublinhado cresce
+  da esquerda para a direita, em 280ms. O peso não muda.
 - **Painel**: abre com o status ("Em andamento", "Concluída", "Próxima
   etapa") no estilo de título dos cards compactos; depois o texto e, se
   houver, o destaque "● …". O nome da etapa não se repete: ele já está aceso
@@ -392,8 +404,8 @@ do `i18n.js`; a data do "Atualizado em" é `wip.data`.
 - **Altura estável, sem rolagem**: em qualquer largura o painel fica embaixo da
   linha inteira, e os cinco painéis dividem a mesma célula de grade — a caixa
   tem sempre a altura do maior, com o conteúdo no topo. Trocar de etapa não
-  mexe na página. Cada rótulo leva uma cópia invisível em negrito
-  (`.wip__etapa-reserva`), para a seleção nunca quebrar uma linha a mais.
+  mexe na página. A seleção não muda o peso do rótulo, então não quebra uma
+  linha a mais.
 - **Mobile (até 860px)**: a linha fica de pé e o painel vem logo depois dela,
   em coluna única. Até dez/2026 o painel abria sob a etapa tocada; trocar de
   etapa fechava o de cima e obrigava a página a rolar para compensar, e essa
@@ -409,14 +421,24 @@ texto muda de idioma. A ordem é a cronológica, do mais antigo para o mais
 novo (na grade, da esquerda para a direita): um projeto novo entra no fim do
 array.
 
+- **Por ora sem capa**: os cards são só texto, e o `app.js` não monta a capa.
+  Os dados (`thumb`, `thumbAlt`, `thumbFoco`), as imagens e as regras de CSS
+  continuam, para a capa voltar repondo só o `<span class="outro-card__thumb">`
+  no `renderOutrosProjetos`. O que vem abaixo sobre capa vale quando ela
+  voltar.
+- **Chamada para o perfil** (`.behance-cta`, no `index.html`): uma faixa
+  embaixo dos cards, com a marca do Behance, "Mais trabalhos no Behance",
+  `behance.net/ludgero` e "[ Ver perfil ↗ ]". Usa a moldura das mídias
+  (`--media-frame`, `--radius`, `--bg-elev`) e a tipografia dos cards. A única
+  cor nova é a da marca, `#1769ff` (o azul do Behance), num quadrado de 48px
+  com o Bē em branco. No celular o link desce para baixo do texto.
 - **Capa**: em `assets/img/outros-projetos/`, sempre **808 × 632** (a proporção
   das capas do Behance), em `.webp` com o `.jpg` de reserva, mesmo nome. Em
   `thumb` vai o caminho sem a extensão. No card a capa aparece numa faixa
-  16:9 (a proporção dos vídeos do site), mais baixa que a capa: ela entra
-  inteira (`object-fit: contain`), e as laterais que sobram ficam em
-  `--capa-fundo`, o branco das capas, então a faixa parece uma peça só. Um
-  recorte em 16:9 cortaria os logos, que ficam na base das capas. Uma capa
-  nova precisa de fundo branco, ou as laterais vão aparecer.
+  baixa, de 5:1, recortada (`object-fit: cover`): mostra um trecho da capa, e
+  o assunto do card é o texto. `thumbFoco` escolhe a altura do trecho, de
+  `"0%"` (topo) a `"100%"` (base); sem ele, o meio. Em 1440px a faixa tem
+  422 × 84px; no celular, 350 × 70px.
 - **Card**: um único link para o Behance, com `target="_blank"`,
   `rel="noopener noreferrer"` e `aria-label` "Abrir … no Behance (abre em nova
   aba)". Título em `<h3>`, como nos cards de case.
@@ -429,9 +451,7 @@ array.
   no escuro, 1 no claro) baixa o brilho sem tocar no matiz, e o hover devolve
   o brilho cheio.
 - **Grade**: 3 colunas a partir de 1024px, 2 a partir de 640px (o terceiro
-  card fica sozinho, à esquerda, com a mesma largura), 1 abaixo disso. Em
-  1440px as capas ficam mais largas que as imagens dos cases (422px contra
-  359px), mas, em faixa, mais baixas (237px contra 298px).
+  card fica sozinho, à esquerda, com a mesma largura), 1 abaixo disso.
 
 ## Menu mobile
 
@@ -562,6 +582,28 @@ quando o quadro escolhido pelo Vimeo não conversar com a página.
 O player entra com `dnt=1`, que desliga o rastreamento e impede o cookie do
 Vimeo. Isso mantém a política do site, que é a mesma razão de o Analytics ser
 o do Cloudflare: nada de cookie, nada de aviso de consentimento.
+
+## Analytics
+
+Dois medidores, os dois sem cookie e sem aviso de consentimento:
+
+- **Cloudflare Web Analytics** (no fim do `index.html`): visitas e origem, sem
+  o modo SPA, porque ele tira o hash da URL.
+- **Umami** (no `<head>`): páginas e cliques. O `data-domains` faz contar só
+  `ludgeroabilino.com.br`: em localhost o script carrega e não envia nada.
+  - **Páginas**: cada `history.pushState` vira uma visualização, com o hash.
+    Abrir um case pelos cards, pelo pager ou por "Todos os cases" aparece
+    como `/#/case/<slug>`. O voltar e o avançar do navegador e os links do
+    menu que saem de um case mudam só o hash, e isso o Umami não vê: o
+    `avisarAnalytics()`, no roteador do `app.js`, repassa o endereço num
+    `replaceState` para ele contar. Os saltos entre seções da home (#sobre,
+    #contato) não contam como página. A troca de idioma conta uma
+    visualização a mais da mesma página (o `?lang=` muda a URL).
+  - **Eventos** (`data-umami-event`): `cv-download`, `whatsapp`, `email`,
+    `linkedin`, `behance-perfil`, `vimeo` no `index.html`; nos cards de Mais
+    Projetos o nome vem do campo `evento` de `OUTROS_PROJETOS`, no `cases.js`
+    (`behance-matriz-competencias`, `behance-click-conta`, `behance-rob`). Um
+    projeto novo precisa do seu `evento`.
 
 ## Ícones das ferramentas
 

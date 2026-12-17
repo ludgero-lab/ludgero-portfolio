@@ -61,10 +61,6 @@
      isso brilho, e não inversão nem opacidade, que mostraria o fundo). No
      claro a capa já está no tom da página e fica intacta. */
   --capa-brilho: 0.88;
-  /* O fundo das capas do Behance (medido nos arquivos: branco puro). Preenche
-     as laterais da faixa de Outros Projetos, para a capa inteira caber sem
-     corte e a faixa parecer uma peça só. */
-  --capa-fundo: #ffffff;
 
   /* Identidade do Percurso — só no nome do projeto, no card da home: a
      serifa do nome no topo do protótipo do produto (ui-serif: New York no
@@ -1114,12 +1110,14 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 /* A mesma moldura do card de case: filete de ponta a ponta, marcador de
    acento sobre ele e o recuo passado para dentro. Sem hover nem fundo, porque
    aqui o bloco não é um link — a única ação é o colchete. Como os cases, só o
-   filete de cima: quem fecha o card é o título da seção seguinte. */
+   filete de cima: quem fecha o card é o título da seção seguinte. O respiro
+   é o do card de case, em todas as larguras (48px até o conteúdo, 64px até a
+   seção seguinte), para as três seções de Projetos terem o mesmo ritmo. */
 .wip {
   position: relative;
   border-top: 1px solid var(--line);
   margin-inline: calc(var(--gutter) * -1);
-  padding: 48px var(--gutter) 56px;
+  padding: 48px var(--gutter) 64px;
 }
 .wip::after {
   content: "";
@@ -1157,13 +1155,17 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   line-height: 1.62;
   color: var(--fg-4);
 }
+/* A descrição do card fica no tom da descrição dos cases e de Mais Projetos
+   (--fg-4). O texto do painel sobe um degrau (--fg-3): é o que está sendo
+   lido, o detalhe da etapa escolhida. */
 .wip__texto {
   padding-inline: 24px;
   font-size: 14px;
   line-height: 1.62;
-  color: var(--fg-3);
+  color: var(--fg-4);
   max-width: 46ch;
 }
+.wip__painel .wip__texto { color: var(--fg-3); }
 .wip__col-c {
   align-self: stretch;
   border-left: 1px solid var(--line);
@@ -1272,16 +1274,10 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   color: var(--fg-6);
   transition: color 200ms var(--ease);
 }
-/* Selecionado, o rótulo vai a 600 e fica mais largo; se quebrasse uma linha
-   a mais, a linha do tempo cresceria e a página pularia. Uma cópia invisível
-   já em 600 divide a célula com o nome e reserva esse espaço desde o começo:
-   a altura é a mesma com qualquer etapa selecionada, em qualquer largura e
-   nos dois idiomas. */
 /* Do tamanho do texto, e não da coluna: é o rótulo que recebe o anel de
-   foco, e o anel abraça só o nome e o marcador. */
-.wip__etapa-nome { display: grid; width: fit-content; max-width: 100%; padding-bottom: 8px; }
-.wip__etapa-nome > span { grid-area: 1 / 1; }
-.wip__etapa-reserva { visibility: hidden; font-weight: 600; }
+   foco e o sublinhado, e os dois abraçam só o nome. 6px entre o texto e o
+   sublinhado, a folga do menu do header. */
+.wip__etapa-nome { display: block; width: fit-content; max-width: 100%; padding-bottom: 6px; }
 
 .wip__linha [data-estado="feito"]::before,
 .wip__linha [data-estado="feito"]::after { background: var(--accent); }
@@ -1293,13 +1289,29 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 .wip__linha [data-estado="feito"] .wip__etapa-nome,
 .wip__linha [data-estado="atual"] .wip__etapa-nome { color: var(--fg-3); }
 
-/* Hover: o rótulo sobe um passo a partir do próprio tom — as futuras
-   (--fg-6) vão a --fg-4, as concluídas e a atual (--fg-3) a --fg-2. Nos dois
-   temas os degraus andam na direção do --fg, então "clarear" vale também no
-   claro, onde o rótulo escurece. A selecionada já está no topo e não muda. */
+/* A micro interação do menu do header (.main-nav a): o rótulo acende para
+   --fg e um sublinhado de 1px no acento cresce da esquerda para a direita,
+   em 280ms. Vale para o hover e para a etapa selecionada, como no menu vale
+   para o hover e para a seção atual. O peso não muda, então o rótulo não
+   alarga e a linha do tempo não quebra uma linha a mais ao trocar de etapa.
+
+   O hover só vale com ponteiro de verdade: no toque o :hover grudaria na
+   etapa tocada. */
+.wip__etapa-nome::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 280ms var(--ease-out);
+}
 @media (hover: hover) {
-  .wip__etapa:not([aria-selected="true"]):hover .wip__etapa-nome { color: var(--fg-2); }
-  .wip__linha [data-estado="futuro"] .wip__etapa:not([aria-selected="true"]):hover .wip__etapa-nome { color: var(--fg-4); }
+  .wip__etapa:hover .wip__etapa-nome { color: var(--fg); }
+  .wip__etapa:hover .wip__etapa-nome::after { transform: scaleX(1); }
 }
 
 /* Hoje: o ponto tem o tamanho dos outros e pulsa — o mesmo pulso do
@@ -1312,19 +1324,11 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 }
 
 /* Selecionada — o que a pessoa está lendo, e não o andamento do projeto: o
-   ponto não muda. Rótulo no tom mais alto e o marcador de 22×2px, o mesmo
-   traço que abre o card sobre o filete de cima. Sob o texto, e não sobre o
-   trilho, para não se confundir com um trecho concluído. */
-.wip__etapa[aria-selected="true"] .wip__etapa-nome { color: var(--fg); font-weight: 600; }
-.wip__etapa[aria-selected="true"] .wip__etapa-nome::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 22px;
-  height: 2px;
-  background: var(--accent);
-}
+   ponto não muda. Rótulo em --fg e o sublinhado inteiro, como a seção atual
+   no menu. Sob o texto, e não sobre o trilho, para não se confundir com um
+   trecho concluído. */
+.wip__etapa[aria-selected="true"] .wip__etapa-nome { color: var(--fg); }
+.wip__etapa[aria-selected="true"] .wip__etapa-nome::after { transform: scaleX(1); }
 /* Foco: o anel do site (2px --accent, 3px de folga), no rótulo. No botão
    inteiro ele cortava o ponto e o trilho e invadia a coluna vizinha. */
 .wip__etapa:focus-visible { outline: none; }
@@ -1412,20 +1416,21 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
    a borda como o das outras duas seções, para as três começarem do mesmo
    jeito; sem o marcador de acento, que lá anuncia cada case.
 
-   Três colunas de ponta a ponta. As capas ficam mais largas que as imagens
-   dos cases, mas, em faixa (16:9), mais baixas: em 1440px, 237px de altura
-   contra 298px. */
+   Três colunas de ponta a ponta, só de texto, e a chamada para o perfil no
+   Behance embaixo. O respiro é o do card de case, em todas as larguras. */
 .outros {
+  border-top: 1px solid var(--line);
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 48px var(--gutter) 64px;
+}
+.outros__lista {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 48px 24px;
-  border-top: 1px solid var(--line);
-  margin-inline: calc(var(--gutter) * -1);
-  padding: 40px var(--gutter) 0;
 }
 /* A grade estica cada item até a altura da linha; o card ocupa o item
    inteiro e empurra o link para a base, então os três terminam juntos. */
-.outros > li { display: flex; }
+.outros__lista > li { display: flex; }
 .outro-card {
   display: flex;
   flex-direction: column;
@@ -1433,48 +1438,50 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 }
 .outro-card:focus-visible { border-radius: var(--radius); }
 
-/* Mesma moldura da miniatura dos cases, mas em faixa: 16:9, a proporção dos
-   vídeos do site, em vez da quase quadrada das capas do Behance (808 × 632),
-   e por isso mais baixa e mais leve que as imagens dos cases.
+/* Por ora as capas não entram no card (app.js não as monta). As regras
+   ficam para elas poderem voltar sem refazer nada.
 
-   A capa entra inteira (contain), e não recortada: o conteúdo dela ocupa
-   ~500 dos 632px de altura, com logos na base, e um recorte em 16:9 cortaria
-   as marcas. As laterais que sobram ficam no branco da própria capa, e o
-   brilho vale para a faixa toda, então a junta não aparece. */
+   Mesma moldura da miniatura dos cases, mas numa faixa baixa (5:1): a capa
+   é só um sinal do projeto, e o assunto do card é o texto. A faixa é bem mais
+   baixa que a capa do Behance (808 × 632), então a imagem cobre a faixa
+   (cover) e mostra só um trecho dela; qual trecho, cada projeto diz em
+   `thumbFoco`, no cases.js (a posição vertical do recorte). */
 .outro-card__thumb {
   display: block;
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--bg-elev);
   border: var(--media-frame);
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 5 / 1;
 }
 .outro-card__thumb picture {
   display: block;
   height: 100%;
-  background: var(--capa-fundo);
   filter: brightness(var(--capa-brilho));
   transition: filter 400ms var(--ease);
 }
 .outro-card__thumb img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: 50% var(--foco, 50%);
   transition: transform 700ms var(--ease-out);
 }
 
-/* Linha de apoio no microtipo do cliente do card de case. */
+/* Linha de apoio no microtipo do cliente do card de case. Sem capa, ela abre
+   o card; com capa, fica 20px abaixo dela. */
 .outro-card__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 0;
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--fg-4);
 }
+.outro-card__thumb + .outro-card__meta { margin-top: 20px; }
 .outro-card__dot { color: var(--fg-8); letter-spacing: 0; }
 
 .outro-card__title {
@@ -1537,13 +1544,93 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 .outro-card:focus-visible .outro-card__cta { color: var(--fg); }
 .outro-card:focus-visible .outro-card__cta svg { transform: translate(3px, -3px); }
 
+/* Chamada para o perfil no Behance. Os três cards são uma amostra; esta
+   faixa diz que há mais, e onde. Fica na moldura das mídias do site (o
+   filete de --media-frame, o raio de --radius, o fundo --bg-elev), com a
+   distância entre linhas da grade acima dela, e fala a língua dos cards:
+   título em Barlow 18px, apoio em 14px no tom das descrições e o
+   "[ Ver perfil ↗ ]" na gramática do "[ Ver no Behance ↗ ]".
+
+   A única cor nova é a da marca: o azul do Behance, num quadrado com o Bē
+   em branco, como o ícone do app. É o que identifica o destino de relance,
+   e por isso não vai no azul de acento do site. */
+.behance-cta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  margin-top: 48px;
+  padding: 24px;
+  border: var(--media-frame);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  transition: border-color 260ms var(--ease);
+}
+.behance-cta__marca {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  background: #1769ff; /* azul do Behance */
+  color: #ffffff;
+}
+.behance-cta__marca svg { width: 26px; height: 26px; }
+.behance-cta__texto { display: flex; flex-direction: column; gap: 4px; }
+.behance-cta__titulo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--fg);
+  transition: color 260ms var(--ease);
+}
+.behance-cta__url {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--fg-4);
+}
+.behance-cta__ver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--fg-6);
+  transition: color 260ms var(--ease);
+}
+.behance-cta__ver svg {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  transition: transform 320ms var(--ease-out);
+}
+/* O mesmo hover dos cards: o título ganha o acento, o link acende e a seta
+   avança. A moldura sobe um degrau de linha. */
+@media (hover: hover) {
+  .behance-cta:hover { border-color: var(--line-loud); }
+  .behance-cta:hover .behance-cta__titulo { color: var(--accent); }
+  .behance-cta:hover .behance-cta__ver { color: var(--fg); }
+  .behance-cta:hover .behance-cta__ver svg { transform: translate(3px, -3px); }
+}
+.behance-cta:focus-visible { border-color: var(--line-loud); }
+.behance-cta:focus-visible .behance-cta__titulo { color: var(--accent); }
+.behance-cta:focus-visible .behance-cta__ver { color: var(--fg); }
+.behance-cta:focus-visible .behance-cta__ver svg { transform: translate(3px, -3px); }
+
 /* Duas colunas no tablet; o terceiro card fica sozinho, à esquerda, com a
-   mesma largura dos outros. Uma coluna no celular. */
+   mesma largura dos outros. Uma coluna no celular, onde o link da chamada
+   desce para baixo do texto. */
 @media (max-width: 1023px) {
-  .outros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .outros__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 639px) {
-  .outros { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; }
+  .outros__lista { grid-template-columns: 1fr; gap: 40px; }
+  .behance-cta { grid-template-columns: auto minmax(0, 1fr); margin-top: 40px; }
+  .behance-cta__ver { grid-column: 2; }
 }
 
 /* ==========================================================================
@@ -3432,7 +3519,6 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
   /* Em andamento: tudo empilha na mesma ordem e a linha do tempo fica de pé.
      Cada trecho do trilho passa a descer do seu ponto até o próximo; o último
      some, porque na vertical não há borda para ele seguir. */
-  .wip { padding-block: 40px 48px; }
   .wip__grid { grid-template-columns: 1fr; row-gap: 24px; }
   .wip__col-a { padding-right: 0; }
   /* Numa coluna só, o "Atualizado em" segue o texto sem filete: o intervalo

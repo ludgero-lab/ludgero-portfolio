@@ -1127,7 +1127,9 @@
      só, para a página do projeto no Behance. Capas em
      assets/img/outros-projetos/, sempre em 808 × 632 (a proporção das capas
      do Behance), em .webp com o .jpg de reserva — mesmo nome, só muda a
-     extensão; `thumb` é o caminho sem ela.
+     extensão; `thumb` é o caminho sem ela. No card a capa aparece numa faixa
+     baixa (5:1), recortada: `thumbFoco` é a altura do trecho mostrado, de "0%"
+     (o topo da capa) a "100%" (a base); sem ele, o meio.
 
      `meta` vira a linha de cima do card, com as partes separadas por ponto
      médio. Os trechos entre [colchetes] ainda não foram confirmados e
@@ -1149,7 +1151,10 @@
         en: "Playful digital learning objects for teacher training at Instituto Ayrton Senna."
       },
       url: "https://www.behance.net/gallery/135328169/Matriz-de-competencias-para-o-sculo-21-IAS",
+      // Nome do clique no Umami (data-umami-event).
+      evento: "behance-matriz-competencias",
       thumb: "assets/img/outros-projetos/instituto-ayrton-senna",
+      thumbFoco: "96%",
       thumbAlt: {
         pt: "Tablet com a matriz de competências: um personagem no centro de uma rede, cercado de ícones de competências",
         en: "Tablet showing the competency matrix: a character at the center of a network, surrounded by competency icons"
@@ -1163,7 +1168,10 @@
         en: "FIAP × Bradesco academic project: benchmarking, wireframes and visual identity for a digital account."
       },
       url: "https://www.behance.net/gallery/130760991/Bradesco-Click-Conta",
+      // Nome do clique no Umami (data-umami-event).
+      evento: "behance-click-conta",
       thumb: "assets/img/outros-projetos/click-conta",
+      thumbFoco: "93%",
       thumbAlt: {
         pt: "Tela de jogo do app Click Conta num celular, com o robô mascote ao lado",
         en: "Game screen of the Click Conta app on a phone, with the robot mascot beside it"
@@ -1177,7 +1185,10 @@
         en: "Proof of concept for an AI conversational assistant for corporate learning."
       },
       url: "https://www.behance.net/gallery/255391573/IA-para-Aprendizado-Corporativo",
+      // Nome do clique no Umami (data-umami-event).
+      evento: "behance-rob",
       thumb: "assets/img/outros-projetos/rob",
+      thumbFoco: "93%",
       thumbAlt: {
         pt: "Robô assistente em 3D acenando ao lado de uma janela com o ambiente virtual da conversa",
         en: "3D assistant robot waving beside a window showing the virtual chat environment"

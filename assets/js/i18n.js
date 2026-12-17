@@ -124,6 +124,11 @@
     "outros.abrir":     { pt: "Abrir", en: "Open" },
     "outros.abrirNota": { pt: "no Behance (abre em nova aba)",
                           en: "on Behance (opens in a new tab)" },
+    // Chamada para o perfil, no fim da seção.
+    "outros.perfil.titulo": { pt: "Mais trabalhos no Behance", en: "More work on Behance" },
+    "outros.perfil.ver":    { pt: "Ver perfil", en: "View profile" },
+    "outros.perfil.aria":   { pt: "Ver o perfil no Behance (abre em nova aba)",
+                              en: "View the Behance profile (opens in a new tab)" },
 
     /* --- Sobre ---------------------------------------------------------- */
     "sobre.titulo":     { pt: "Sobre", en: "About" },
