@@ -46,8 +46,8 @@
      uma vez, em vez de misturado.
 
      Formato: data da publicação e uma letra, para o caso de duas no mesmo dia. -->
-<link rel="stylesheet" href="assets/css/styles.css?v=20261217f">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261217g">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <!-- Favicon e ícone de favoritos, os dois em PNG, com o mesmo desenho: LRA
      em Barlow 900, branco sobre preto.
 
@@ -58,8 +58,12 @@
      aba ficar como era; o de 180px, para favoritos e tela de início (iPhone,
      iPad e Android), vai de ponta a ponta, porque o sistema arredonda os
      cantos. Fica na raiz porque o iOS também procura /apple-touch-icon.png
-     sozinho. Se o desenho mudar, os dois PNG precisam ser refeitos. -->
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+     sozinho. Se o desenho mudar, os dois PNG precisam ser refeitos.
+
+     O ?v= existe porque o Safari do iPhone guarda o ícone de cada site e não
+     o busca de novo só porque o arquivo mudou: com um endereço novo, ele
+     trata o ícone como outro. Trocou o desenho, sobe o número. -->
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 
 <script>
   /* Aplica o tema antes da primeira pintura para não haver flash.
@@ -584,10 +588,10 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- O mesmo ?v= do <link> do <head>. Ver a nota lá sobre por que existe. -->
-<script src="assets/js/i18n.js?v=20261217f"></script>
-<script src="assets/js/tool-icons.js?v=20261217f"></script>
-<script src="assets/js/cases.js?v=20261217f"></script>
-<script src="assets/js/app.js?v=20261217f"></script>
+<script src="assets/js/i18n.js?v=20261217g"></script>
+<script src="assets/js/tool-icons.js?v=20261217g"></script>
+<script src="assets/js/cases.js?v=20261217g"></script>
+<script src="assets/js/app.js?v=20261217g"></script>
 
 <!-- Cloudflare Web Analytics: sem cookies e sem identificar ninguém, então
      não exige aviso de consentimento.

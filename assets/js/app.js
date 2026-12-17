@@ -655,8 +655,40 @@
       a.setAttribute("aria-selected", String(j === i));
       a.tabIndex = j === i ? 0 : -1;
     });
+    const caixa = $(".wip__paineis", raiz);
+    const antes = caixa.offsetHeight;
     $$('[role="tabpanel"]', raiz).forEach((p, j) => { p.dataset.ativo = String(j === i); });
+    animarAltura(caixa, antes);
     if (focar) abas[i].focus({ preventScroll: true });
+  }
+
+  /* A caixa dos painéis tem a altura do painel aberto. Na troca, ela sai da
+     altura antiga e chega à nova em 280ms, com a curva do sublinhado da
+     linha: sem isso, o que está abaixo saltaria de uma vez. Com movimento
+     reduzido, a troca é direta. */
+  let fimDaAltura = null;
+  function animarAltura(caixa, antes) {
+    if (fimDaAltura) fimDaAltura();
+    const depois = caixa.offsetHeight;
+    if (prefersReduced.matches || antes === depois) return;
+    caixa.style.overflow = "hidden";
+    caixa.style.height = `${antes}px`;
+    void caixa.offsetHeight;
+    caixa.style.transition = "height 280ms var(--ease-out)";
+    caixa.style.height = `${depois}px`;
+    let reserva = 0;
+    const aoTerminar = (e) => { if (e.target === caixa) fim(); };
+    const fim = () => {
+      clearTimeout(reserva);
+      caixa.removeEventListener("transitionend", aoTerminar);
+      caixa.style.transition = "";
+      caixa.style.height = "";
+      caixa.style.overflow = "";
+      fimDaAltura = null;
+    };
+    reserva = setTimeout(fim, 400);
+    caixa.addEventListener("transitionend", aoTerminar);
+    fimDaAltura = fim;
   }
 
   (function ligarPercurso() {

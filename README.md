@@ -404,7 +404,11 @@ do `i18n.js`; a data do "Atualizado em" é `wip.data`.
   houver, o destaque "● …". O nome da etapa não se repete: ele já está aceso
   na linha, logo acima, e o leitor de tela recebe o nome pela aba
   (`aria-labelledby`).
-- **Altura estável, sem rolagem**: em qualquer largura o painel fica embaixo da
+- **Altura que acompanha (desde dez/2026)**: a caixa tem a altura do painel
+  aberto, para o fim da seção ficar no respiro das outras (148px até Mais
+  Projetos). Na troca a altura anda em 280ms; a linha e o painel não se
+  mexem, só o que vem abaixo. O item a seguir descreve a versão anterior.
+- **Altura estável, sem rolagem (até dez/2026)**: em qualquer largura o painel fica embaixo da
   linha inteira, e os cinco painéis dividem a mesma célula de grade — a caixa
   tem sempre a altura do maior, com o conteúdo no topo. Trocar de etapa não
   mexe na página. A seleção não muda o peso do rótulo, então não quebra uma

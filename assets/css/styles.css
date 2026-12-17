@@ -1353,8 +1353,12 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 
 /* --- Painel da etapa -------------------------------------------------------
    Embaixo da linha, atrás de um filete de ponta a ponta como o de cima do
-   card. Os cinco painéis ocupam a mesma célula da grade e só o aberto
-   aparece: a caixa tem a altura do mais alto, e a página não pula na troca.
+   card. Só o painel aberto ocupa espaço, então a caixa tem a altura dele e
+   o fim da seção fica no mesmo respiro das outras (148px até o título
+   seguinte). Antes a caixa reservava a altura do painel mais alto, e as
+   etapas curtas deixavam até 110px a mais antes de Mais Projetos. Na troca,
+   a altura anda com uma transição (app.js, animarAltura): a linha e o
+   painel ficam parados, e o que vem abaixo sobe ou desce sem salto.
    Por dentro, as colunas do próprio card (.wip__grid): nome e status,
    texto, destaque. */
 .wip__paineis {
@@ -1363,15 +1367,14 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   padding: 32px var(--gutter) 0;
   border-top: 1px solid var(--line);
 }
-/* align-content: os painéis mais curtos esticam até a altura do maior, e
-   sem isto a grade repartia a sobra entre as linhas — o texto descia para o
-   meio da caixa. O conteúdo fica sempre no topo e a sobra, embaixo. */
+/* align-content: durante a transição a caixa pode ficar mais alta que o
+   painel, e sem isto a grade repartiria a sobra entre as linhas. */
 .wip__painel { grid-area: 1 / 1; align-content: start; }
 /* O painel recebe foco (padrão de abas, para quem lê com Tab). Com a folga
    padrão de 3px o anel colava no nome da etapa; com 8px e o raio dos cards,
    ele abraça o painel como o anel dos cards de Outros Projetos. */
 .wip__painel:focus-visible { outline-offset: 8px; border-radius: var(--radius); }
-.wip__painel[data-ativo="false"] { visibility: hidden; }
+.wip__painel[data-ativo="false"] { display: none; }
 /* Só o que entra anima; o que sai some na hora, para os dois textos não se
    sobreporem no meio da troca. */
 .wip__painel[data-ativo="true"] { animation: painelEntra 180ms var(--ease) both; }
@@ -3541,8 +3544,9 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
   }
   .wip__linha li:last-child::before { display: none; }
   .wip__etapa-nome { line-height: var(--ponto); }
-  /* O painel fica embaixo da linha, como no desktop, com a altura do maior:
-     tocar numa etapa não mexe na página. Coluna única, na ordem status,
+  /* O painel fica embaixo da linha, como no desktop, com a altura da etapa
+     aberta: tocar numa etapa não mexe na linha, só no que vem abaixo do
+     painel. Coluna única, na ordem status,
      texto e destaque — a mesma do topo do card nesta largura. */
   .wip__paineis { margin-top: 28px; padding-top: 28px; }
   .wip__linha em { position: static; display: block; margin-bottom: 8px; line-height: var(--ponto); }
