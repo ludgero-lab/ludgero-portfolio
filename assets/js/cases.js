@@ -49,7 +49,12 @@
     },
     // O recorte do totem substitui a arte que trazia o logotipo embutido —
     // a marca agora entra no layout, como SVG.
+    // Miniatura do card da home. O original fica como reserva para navegador
+    // sem WebP; os WebP vêm em 360px (desktop), 720px (o dobro, telas de alta
+    // densidade, e o tablet) e na largura maior, para o tablet em alta
+    // densidade. Os arquivos são <base>-<largura>.webp.
     thumb: `${IMG}/votorantim/totem.png`,
+    thumbWebp: { base: `${IMG}/votorantim/totem`, larguras: [360, 720, 1256] },
     thumbFit: "contain",
     thumbAlt: { pt: "Totem interativo de atendimento ao motorista da Votorantim Cimentos",
                 en: "Votorantim Cimentos interactive kiosk for driver check-in" },
@@ -322,7 +327,7 @@
     index: "02",
     client: "Stefani · Benkyou Learn",
     shortName: "Stefani",
-    clientAlso: "Andritz • Grupo Equatorial",
+    clientAlso: "Andritz · Grupo Equatorial",
     logo: { neg: `${LOGO}/stefani-neg.svg`, pos: `${LOGO}/stefani-pos.svg` },
     logoAlt: "Stefani",
     title: { pt: "Transformação Digital de Treinamentos Corporativos",
@@ -334,6 +339,7 @@
       en: "A scalable SaaS product that moved more than 60 hours of dense in-person training into a digital journey."
     },
     thumb: `${IMG}/home/case-stefani.jpg`,
+    thumbWebp: { base: `${IMG}/home/case-stefani`, larguras: [360, 720, 1400] },
     thumbAlt: { pt: "Plataforma Benkyou Learn desenvolvida para a Stefani",
                 en: "Benkyou Learn platform built for Stefani" },
     tags: [{ pt: "Design Instrucional", en: "Instructional Design" }, "UI/UX", "B2B SaaS"],
@@ -644,7 +650,12 @@
     index: "03",
     client: "Benkyou Game",
     shortName: "Benkyou Game",
-    clientAlso: "Grupo Boticário • Cielo • Norton • Ibema",
+    clientAlso: "Grupo Boticário · Cielo · Norton · Ibema",
+    // Frentes que ficam fora da linha de papel do card da home. O case diz
+    // que o desenvolvimento em Unity e a modelagem 3D foram da equipe, a
+    // partir das minhas especificações; "Liderei … tecnologia" no card
+    // contradizia isso. O bloco "Meu envolvimento" do case não muda.
+    papelForaDaHome: ["tecnologia"],
     logo: { neg: `${LOGO}/benkyou-neg.svg`, pos: `${LOGO}/benkyou-pos.svg` },
     logoAlt: "Benkyou Game",
     title: { pt: "Plataforma de Aprendizagem Gamificada e Imersiva",
@@ -658,6 +669,7 @@
     // Aponta direto para o arquivo do case, como o totem faz no Votorantim,
     // em vez de uma segunda cópia em img/home.
     thumb: `${IMG}/benkyou/perfil-jogador.jpg`,
+    thumbWebp: { base: `${IMG}/benkyou/perfil-jogador`, larguras: [360, 720, 1400] },
     thumbAlt: { pt: "Tela de perfil do jogador da plataforma Benkyou Game, com avatar, progresso, pontos e rankings",
                 en: "Benkyou Game player profile screen, with avatar, progress, points and rankings" },
     tags: ["UX/UI Design", "B2B2C", { pt: "Plataformas Escaláveis", en: "Scalable Platforms" }],

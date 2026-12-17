@@ -46,7 +46,7 @@
      uma vez, em vez de misturado.
 
      Formato: data da publicação e uma letra, para o caso de duas no mesmo dia. -->
-<link rel="stylesheet" href="assets/css/styles.css?v=20261217m">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261217s">
 <!-- Favicon e ícone de favoritos, os dois em PNG, com o mesmo desenho: LRA
      em Barlow 900, branco sobre preto.
 
@@ -176,9 +176,9 @@
 
   <!-- Só no mobile: concentra navegação, tema, idioma, contato e social.
        Os três filetes viram um X ao abrir; o rótulo fica para leitor de tela. -->
-  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="drawer">
+  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menu">
     <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="sr-only" data-menu-label data-i18n="menu.abrir">Abrir menu</span>
+    <span class="sr-only" data-menu-label>Abrir menu</span>
   </button>
 </header>
 
@@ -253,7 +253,7 @@
         </div>
 
         <button type="button" class="hero__scroll" data-scroll-to="cases">
-          <b aria-hidden="true"></b> <span data-i18n="hero.role">Role para ver os cases</span>
+          <b aria-hidden="true"></b> <span data-i18n="hero.role">Role para ver os projetos</span>
         </button>
       </section>
 
@@ -373,7 +373,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm-.169-7.071c.509.02 1.012-.12 1.437-.4.389-.333.594-.833.551-1.343a1.736 1.736 0 0 0-.183-.844 1.383 1.383 0 0 0-.497-.507 1.957 1.957 0 0 0-.704-.255 4.18 4.18 0 0 0-.843-.067H3.271v3.416h3.272Zm13.418.926a2.188 2.188 0 0 0-1.692-.614 2.399 2.399 0 0 0-1.11.229 2.13 2.13 0 0 0-.71.568 2.064 2.064 0 0 0-.371.719 3.007 3.007 0 0 0-.13.672h4.766a3.137 3.137 0 0 0-.753-1.574ZM15.36 5.07h5.97v1.453h-5.97V5.07Z"/></svg>
           </span>
           <span class="behance-cta__texto">
-            <span class="behance-cta__titulo" data-i18n="outros.perfil.titulo">Mais trabalhos no Behance</span>
+            <span class="behance-cta__titulo" data-i18n="outros.perfil.titulo">Perfil completo no Behance</span>
             <span class="behance-cta__url">behance.net/ludgero</span>
           </span>
           <span class="behance-cta__ver" aria-hidden="true">
@@ -398,8 +398,16 @@
 
         <aside class="about__aside">
           <div class="avatar reveal">
+            <!-- WebP em 192px e no dobro, para telas de alta densidade: o
+                 retrato aparece com 190px (146px no celular), e o JPG
+                 original, de 1024px, fica só como reserva. -->
+            <picture>
+              <source type="image/webp"
+                      srcset="assets/img/home/portrait-192.webp 192w, assets/img/home/portrait-384.webp 384w"
+                      sizes="(max-width: 520px) 148px, 192px">
             <img src="assets/img/home/portrait.jpg" alt="Retrato de Ludgero Ricardo Abilino"
                  data-i18n-alt="sobre.retratoAlt" loading="lazy" decoding="async">
+            </picture>
           </div>
           <p class="availability reveal" style="--reveal-delay:90ms">
             <b aria-hidden="true"></b>
@@ -427,7 +435,8 @@
 
         <div>
           <div class="about__block reveal">
-            <p data-i18n-html="sobre.bio">Sou Product Designer com <strong>15 anos de experiência</strong> em design e uma trajetória construída, nos últimos 10 anos, entre <strong>produtos digitais</strong>, <strong>EdTech e soluções de T&amp;D</strong>. Combino UX/UI, gamificação, prototipagem e <strong>Design Systems</strong> para transformar problemas (desde regras de negócio até experiências de aprendizagem) em produtos claros, intuitivos e relevantes para quem os utiliza. Venho de uma fase sólida em <strong>direção de arte, motion design e audiovisual</strong>, o que influencia diretamente a forma como penso produto: com atenção à experiência como um todo, à coerência dos sistemas e à qualidade de execução. Mais recentemente, tenho me aproximado de um perfil <strong>designer engineer</strong>, unindo Figma, prototipagem assistida por IA e integrações via MCP para reduzir a distância entre design e desenvolvimento.</p>
+            <p data-i18n-html="sobre.bio">Sou Product Designer com <strong>15 anos de experiência</strong> em design e uma trajetória construída, nos últimos 10 anos, entre <strong>produtos digitais, EdTech e soluções de T&amp;D</strong>. Combino UX/UI, gamificação, prototipagem e Design Systems para transformar problemas (desde regras de negócio até experiências de aprendizagem) em produtos claros, intuitivos e relevantes para quem os utiliza.</p>
+            <p data-i18n-html="sobre.bio2">Venho de uma fase sólida em direção de arte, motion design e audiovisual, o que influencia diretamente a forma como penso produto: com atenção à experiência como um todo, à coerência dos sistemas e à qualidade de execução. Mais recentemente, tenho me aproximado de um perfil de <strong>design engineer</strong>, unindo Figma, prototipagem assistida por IA e integrações via MCP para reduzir a distância entre design e desenvolvimento.</p>
           </div>
 
           <div class="about__block reveal">
@@ -596,7 +605,12 @@
   </div>
   <div class="site-footer__cols">
     <div>
-      <h4 data-i18n="rodape.contato">Contato</h4>
+      <!-- No rodapé o título é "Contato"; no menu mobile, para onde este bloco
+           vai, é "E-mail", porque lá "Contato" já é o item de navegação. -->
+      <h4>
+        <span class="rotulo-rodape" data-i18n="rodape.contato">Contato</span>
+        <span class="rotulo-menu" data-i18n="rodape.email">E-mail</span>
+      </h4>
       <ul>
         <li>
           <span class="mail-row">
@@ -642,10 +656,10 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- O mesmo ?v= do <link> do <head>. Ver a nota lá sobre por que existe. -->
-<script src="assets/js/i18n.js?v=20261217m"></script>
-<script src="assets/js/tool-icons.js?v=20261217m"></script>
-<script src="assets/js/cases.js?v=20261217m"></script>
-<script src="assets/js/app.js?v=20261217m"></script>
+<script src="assets/js/i18n.js?v=20261217s"></script>
+<script src="assets/js/tool-icons.js?v=20261217s"></script>
+<script src="assets/js/cases.js?v=20261217s"></script>
+<script src="assets/js/app.js?v=20261217s"></script>
 
 <!-- Cloudflare Web Analytics: sem cookies e sem identificar ninguém, então
      não exige aviso de consentimento.

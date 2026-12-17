@@ -461,8 +461,9 @@
     // As frentes de um nível, na ordem de ENVOLVIMENTO.frentes (não na do
     // case), já escritas como lista: "a, b e c".
     const frentesDe = (nivel) => {
+      const fora = new Set(c.papelForaDaHome || []);
       const ids = new Set(
-        c.involvement.filter((x) => x.level === nivel).map((x) => x.area)
+        c.involvement.filter((x) => x.level === nivel && !fora.has(x.area)).map((x) => x.area)
       );
       const nomes = ENVOLVIMENTO.frentes.filter((f) => ids.has(f.id)).map((f) => t(f.curto));
       if (!nomes.length) return "";
@@ -474,26 +475,50 @@
     const lidera = frentesDe("lidera");
     if (!lidera) return "";
 
+    // Cada nível no mesmo formato da linha de cima: rótulo em caixa alta e
+    // o texto. Na segunda linha, os dois níveis seguem separados por "·".
     const contribui = frentesDe("contribui");
     const acompanha = frentesDe("acompanha");
-    // Ponto e vírgula entre as duas: com "e" a frase ficaria com dois "e"
-    // seguidos ("decisões de produto e acompanhei pesquisa e produção").
-    // Em inglês o segundo verbo não muda de caixa no meio da frase, então a
-    // forma minúscula só é aplicada quando o idioma a distingue.
-    const seguido = t("papel.acompanhei");
     const resto = [
-      contribui ? `${t("papel.contribuiEm")} ${contribui}` : "",
-      acompanha
-        ? `${contribui ? seguido.charAt(0).toLowerCase() + seguido.slice(1) : seguido} ${acompanha}`
-        : ""
+      contribui ? `<span class="case-card__papel-item"><span>${esc(t("papel.contribui"))}</span> ${esc(contribui)}</span>` : "",
+      acompanha ? `<span class="case-card__papel-item"><span>${esc(t("papel.acompanhei"))}</span> ${esc(acompanha)}</span>` : ""
     ]
       .filter(Boolean)
-      .join("; ");
+      .join(' <i class="case-card__papel-sep" aria-hidden="true">·</i> ');
 
     return (
       `<p class="case-card__papel"><span>${esc(t("papel.liderei"))}</span> ${esc(lidera)}</p>` +
-      (resto ? `<p class="case-card__papel case-card__papel--resto">${esc(resto)}</p>` : "")
+      (resto ? `<p class="case-card__papel case-card__papel--resto">${resto}</p>` : "")
     );
+  }
+
+  /* Linha de metadados do card: um separador só (·) e um estilo só. Cliente
+     e demais clientes eram dois estilos (caixa alta e texto menor) com dois
+     separadores (· e •); agora cada nome é um item igual aos outros. */
+  function metaClientesHTML(c) {
+    const nomes = [c.client, c.clientAlso]
+      .filter(Boolean)
+      .join(" · ")
+      .split(" · ");
+    return nomes
+      .map((n) => `<span class="case-card__dot" aria-hidden="true">·</span>
+          <span class="case-card__client">${esc(n)}</span>`)
+      .join("\n          ");
+  }
+
+  /* Miniatura do card. Os originais chegavam a 1600px e 240KB para uma
+     imagem exibida com uns 360px; agora o navegador escolhe o WebP do
+     tamanho certo. O `sizes` acompanha a grade: um quarto da tela no
+     desktop, quase metade até 1180px e a largura toda (menos as margens)
+     abaixo de 860px. */
+  const SIZES_THUMB = "(max-width: 860px) 91vw, (max-width: 1180px) 46vw, 25vw";
+  function thumbCardHTML(c) {
+    const img = `<img src="${esc(c.thumb)}" alt="${esc(t(c.thumbAlt))}" loading="lazy" decoding="async">`;
+    if (!c.thumbWebp) return img;
+    const srcset = c.thumbWebp.larguras
+      .map((w) => `${c.thumbWebp.base}-${w}.webp ${w}w`)
+      .join(", ");
+    return `<picture><source type="image/webp" srcset="${esc(srcset)}" sizes="${SIZES_THUMB}">${img}</picture>`;
   }
 
   function renderCaseCards() {
@@ -504,9 +529,7 @@
          aria-label="${esc(t("cases.abrir"))} ${esc(t(c.title))}">
         <p class="case-card__meta">
           <span class="case-card__idx">${esc(c.index)}</span>
-          <span class="case-card__dot" aria-hidden="true">·</span>
-          <span class="case-card__client">${esc(c.client)}</span>
-          ${c.clientAlso ? `<span class="case-card__also">· ${esc(c.clientAlso)}</span>` : ""}
+          ${metaClientesHTML(c)}
         </p>
 
         <div class="tags">${c.tags.map((tag) => `<span class="tag">${esc(t(tag))}</span>`).join("")}</div>
@@ -524,7 +547,7 @@
 
           <div class="case-card__col-b">
             <div class="case-card__thumb${c.thumbFit === "contain" ? " case-card__thumb--contain" : ""}">
-              <img src="${esc(c.thumb)}" alt="${esc(t(c.thumbAlt))}" loading="lazy" decoding="async">
+              ${thumbCardHTML(c)}
             </div>
           </div>
 
@@ -1931,6 +1954,7 @@
 
   $("#lang-btn").addEventListener("click", () => {
     aplicarIdioma(idioma === "pt" ? "en" : "pt", { navegar: true });
+    if (typeof rotularMenu === "function") rotularMenu();
   });
 
   /* Atalho: T alterna o tema. */
@@ -1988,18 +2012,34 @@
     medirHeader();
     drawer.hidden = false;
     menuBtn.setAttribute("aria-expanded", "true");
-    $("[data-menu-label]", menuBtn).textContent = t("menu.fechar");
+    rotularMenu();
     document.body.style.overflow = "hidden";
     // O header não pode se esconder com o painel aberto.
     header.dataset.hidden = "false";
     positionThumb();
+    // O foco vai para o primeiro item do painel (Projetos): quem usa teclado
+    // ou leitor de tela começa a navegação ali. Ao fechar, volta ao botão.
+    const primeiro = $("a[href]", drawer);
+    if (primeiro) primeiro.focus({ preventScroll: true });
   }
+
+  /* Nome do botão: "Abrir menu" ou "Fechar menu", no idioma da página. Vai
+     no aria-label, e não só no texto escondido, porque algumas ferramentas
+     de acessibilidade não leem texto recortado e mostravam o botão sem nome.
+     É chamada também ao trocar o idioma, que pode acontecer com o painel
+     aberto (o botão de idioma fica dentro dele). */
+  function rotularMenu() {
+    const texto = t(drawer.hidden ? "menu.abrir" : "menu.fechar");
+    $("[data-menu-label]", menuBtn).textContent = texto;
+    menuBtn.setAttribute("aria-label", texto);
+  }
+  rotularMenu();
 
   function fecharMenu({ devolverFoco = true } = {}) {
     if (drawer.hidden) return;
     drawer.hidden = true;
     menuBtn.setAttribute("aria-expanded", "false");
-    $("[data-menu-label]", menuBtn).textContent = t("menu.abrir");
+    rotularMenu();
     document.body.style.overflow = "";
     if (devolverFoco) menuBtn.focus();
   }
@@ -2047,9 +2087,9 @@
   }
 
   /* A altura do rodapé também: a seção de Contato, a última, usa para ter a
-     altura da tela menos o rodapé e poder subir até o topo como as outras.
-     Observada, e não medida no resize, porque no mobile o contato e o social
-     saem do rodapé para o menu e ele encolhe. */
+     altura da tela menos o rodapé e o título dela poder encostar no topo
+     como o das outras. Observada, e não medida no resize, porque no mobile o
+     contato e o social saem do rodapé para o menu e ele encolhe. */
   const rodape = $(".site-footer");
   if (rodape && "ResizeObserver" in window) {
     new ResizeObserver(() => {

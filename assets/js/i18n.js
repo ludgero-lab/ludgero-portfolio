@@ -46,7 +46,7 @@
     "hero.tag.1":       { pt: "Product Designer,",         en: "Product Designer," },
     "hero.tag.2":       { pt: "Moldando Experiências de",  en: "Shaping Learning and" },
     "hero.tag.3":       { pt: "Aprendizagem e Negócios",   en: "Business Experiences" },
-    "hero.role":        { pt: "Role para ver os cases",    en: "Scroll to see the work" },
+    "hero.role":        { pt: "Role para ver os projetos", en: "Scroll to see the projects" },
 
     /* --- Faixa de números ---------------------------------------------- */
     "stats.aria":       { pt: "Números da carreira", en: "Career in numbers" },
@@ -78,7 +78,7 @@
     // Conector da última vírgula numa lista: "a, b e c" / "a, b and c".
     "lista.conector":   { pt: "e", en: "and" },
     "papel.liderei":     { pt: "Liderei",      en: "Led" },
-    "papel.contribuiEm": { pt: "Contribuí em", en: "Contributed to" },
+    "papel.contribui":   { pt: "Contribuí",    en: "Contributed" },
     "papel.acompanhei":  { pt: "Acompanhei",   en: "Followed" },
     // Contador "04 de 07" no bloco de envolvimento.
     "envolv.de":        { pt: "de", en: "of" },
@@ -125,7 +125,7 @@
     "outros.abrirNota": { pt: "no Behance (abre em nova aba)",
                           en: "on Behance (opens in a new tab)" },
     // Chamada para o perfil, no fim da seção.
-    "outros.perfil.titulo": { pt: "Mais trabalhos no Behance", en: "More work on Behance" },
+    "outros.perfil.titulo": { pt: "Perfil completo no Behance", en: "Full profile on Behance" },
     "outros.perfil.ver":    { pt: "Ver perfil", en: "View profile" },
     "outros.perfil.aria":   { pt: "Ver o perfil no Behance (abre em nova aba)",
                               en: "View the Behance profile (opens in a new tab)" },
@@ -139,9 +139,15 @@
     "sobre.cv":         { pt: "Ver currículo", en: "View CV" },
     "sobre.cvNota":     { pt: "(PDF, abre em nova aba)", en: "(PDF, opens in a new tab)" },
 
+    // O texto do Sobre em dois parágrafos: o segundo começa na trajetória
+    // em direção de arte. Inteiro, eram cerca de 130 palavras de uma vez.
     "sobre.bio": {
-      pt: "Sou Product Designer com <strong>15 anos de experiência</strong> em design e uma trajetória construída, nos últimos 10 anos, entre <strong>produtos digitais</strong>, <strong>EdTech e soluções de T&amp;D</strong>. Combino UX/UI, gamificação, prototipagem e <strong>Design Systems</strong> para transformar problemas (desde regras de negócio até experiências de aprendizagem) em produtos claros, intuitivos e relevantes para quem os utiliza. Venho de uma fase sólida em <strong>direção de arte, motion design e audiovisual</strong>, o que influencia diretamente a forma como penso produto: com atenção à experiência como um todo, à coerência dos sistemas e à qualidade de execução. Mais recentemente, tenho me aproximado de um perfil <strong>designer engineer</strong>, unindo Figma, prototipagem assistida por IA e integrações via MCP para reduzir a distância entre design e desenvolvimento.",
-      en: "I'm a Product Designer with <strong>15 years of experience</strong> in design, the last 10 of them spent across <strong>digital products</strong>, <strong>EdTech and L&amp;D solutions</strong>. I combine UX/UI, gamification, prototyping and <strong>Design Systems</strong> to turn problems (from business rules to learning experiences) into products that are clear, intuitive and relevant to the people who use them. I come from a solid background in <strong>art direction, motion design and film</strong>, and that shapes the way I think about product: attentive to the experience as a whole, to the coherence of systems and to the quality of execution. More recently, I have been moving toward a <strong>design engineer</strong> profile, combining Figma, AI-assisted prototyping and MCP integrations to close the gap between design and development."
+      pt: "Sou Product Designer com <strong>15 anos de experiência</strong> em design e uma trajetória construída, nos últimos 10 anos, entre <strong>produtos digitais, EdTech e soluções de T&amp;D</strong>. Combino UX/UI, gamificação, prototipagem e Design Systems para transformar problemas (desde regras de negócio até experiências de aprendizagem) em produtos claros, intuitivos e relevantes para quem os utiliza.",
+      en: "I'm a Product Designer with <strong>15 years of experience</strong> in design, the last 10 of them spent across <strong>digital products, EdTech and L&amp;D solutions</strong>. I combine UX/UI, gamification, prototyping and Design Systems to turn problems (from business rules to learning experiences) into products that are clear, intuitive and relevant to the people who use them."
+    },
+    "sobre.bio2": {
+      pt: "Venho de uma fase sólida em direção de arte, motion design e audiovisual, o que influencia diretamente a forma como penso produto: com atenção à experiência como um todo, à coerência dos sistemas e à qualidade de execução. Mais recentemente, tenho me aproximado de um perfil de <strong>design engineer</strong>, unindo Figma, prototipagem assistida por IA e integrações via MCP para reduzir a distância entre design e desenvolvimento.",
+      en: "I come from a solid background in art direction, motion design and film, and that shapes the way I think about product: attentive to the experience as a whole, to the coherence of systems and to the quality of execution. More recently, I have been moving toward a <strong>design engineer</strong> profile, combining Figma, AI-assisted prototyping and MCP integrations to close the gap between design and development."
     },
 
     "sobre.trabalho.titulo": { pt: "Como Eu Trabalho", en: "How I Work" },
@@ -202,6 +208,7 @@
 
     /* --- Rodapé --------------------------------------------------------- */
     "rodape.contato":   { pt: "Contato", en: "Contact" },
+    "rodape.email":     { pt: "E-mail", en: "Email" },
 
     // Seção de Contato, no fim da home.
     "contato.titulo":   { pt: "Contato", en: "Contact" },

@@ -444,7 +444,7 @@ array.
   no `renderOutrosProjetos`. O que vem abaixo sobre capa vale quando ela
   voltar.
 - **Chamada para o perfil** (`.behance-cta`, no `index.html`): uma faixa
-  embaixo dos cards, com a marca do Behance, "Mais trabalhos no Behance",
+  embaixo dos cards, com a marca do Behance, "Perfil completo no Behance",
   `behance.net/ludgero` e "[ Ver perfil ↗ ]". Usa a moldura das mídias
   (`--media-frame`, `--radius`, `--bg-elev`) e a tipografia dos cards. A única
   cor nova é a da marca, `#1769ff` (o azul do Behance), num quadrado de 48px
@@ -479,9 +479,10 @@ Seção no fim da home, entre as experiências do Sobre e o rodapé. A âncora
   cabeçalho preso e a mesma grade. A chamada "Vamos conversar?", grande
   (estilo do título dos cases), ocupa a coluna da foto; o corpo é um bloco do
   Sobre, na coluna do texto.
-- Altura mínima da tela menos o rodapé (`--rodape-h`, medido no app.js): sem
-  isso a última seção parava no meio da tela, o cabeçalho dela não prendia e
-  o "Contato" do menu não a trazia para o topo.
+- Altura mínima da tela menos o rodapé (`--rodape-h`, medido no app.js), para
+  o título encostar no topo como o das outras seções. Sem ela a página
+  acabava antes, o título parava no meio da tela e o "SOBRE" ficava preso. O
+  espaço abaixo dos botões é o preço disso.
 - O e-mail é o ponto mais forte, com o botão de copiar ao lado. Os botões de
   copiar (aqui e no rodapé) usam o mesmo código, pelo `data-email`.
 - WhatsApp e LinkedIn em `btn-ghost`, com a seta diagonal de link externo. No
@@ -542,6 +543,23 @@ rádio ARIA no seletor de tema (navegável por setas), `alt` descritivo em todas
 imagens, foco visível e ordem de tabulação preservada.
 
 ## Imagens
+
+### WebP nas miniaturas da home e no retrato
+
+As miniaturas dos cards (`thumb` em `cases.js`) e o retrato do Sobre vêm em
+WebP, com `srcset`: 360px e 720px nos cards, mais uma versão larga para o
+tablet em alta densidade; 192px e 384px no retrato. O original (PNG ou JPG)
+fica como reserva para navegador sem WebP e continua sendo o usado nas
+páginas de case. Os arquivos seguem `<base>-<largura>.webp`, declarados em
+`thumbWebp: { base, larguras }`. O totem é WebP com transparência.
+
+Para gerar de novo (precisa do `cwebp`):
+
+```
+cwebp -q 82 -m 6 -resize 360 0 original.png -o original-360.webp
+```
+
+Trocou a imagem, refaz os WebP.
 
 Os PNGs exportados do Figma somavam **29,6 MB**. Foram reprocessados para
 **4,55 MB** (−85%): redimensionados para no máximo 1600 px de largura e
@@ -782,6 +800,18 @@ navegação vira uma régua horizontal rolável.
 O thumb do case Votorantim (`.case-card__thumb--contain`) é um recorte
 transparente e fica **sem moldura, sem fundo e sem canto arredondado**,
 diferente dos outros dois. É intencional — não "corrigir por consistência".
+
+### Rótulos
+
+Os textos pequenos em caixa alta (números da carreira, KPI, tags, etapas da
+linha do tempo, linha de papel dos cards, títulos do rodapé e do menu, rótulos
+das páginas de case) usam dois tokens: `--rotulo-tamanho` (11px) e
+`--rotulo-espaco` (0.14em). Eram 10px com 0.2em a 0.45em. Ficam de fora os
+títulos de seção em azul (`.eyebrow`) e os botões, que já tinham 11px.
+
+Na linha de papel dos cards, cada nível vem como rótulo + texto ("LIDEREI …",
+"CONTRIBUÍ …", "ACOMPANHEI …"), e na linha de metadados todos os nomes usam
+o mesmo estilo, separados por "·".
 
 ### Contraste
 

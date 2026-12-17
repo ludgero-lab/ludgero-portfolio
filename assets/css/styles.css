@@ -9,6 +9,13 @@
   /* --- Tipografia --- */
   --font-display: "Barlow", "Inter", system-ui, -apple-system, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Rótulos: os textos pequenos em caixa alta (números da carreira, KPI,
+     tags, etapas da linha do tempo, títulos do rodapé e do menu…). Eram
+     10px com 0.2em a 0.45em de espaço entre letras, pequenos e espaçados
+     demais para ler bem; um token só para todos. Ficam de fora os títulos
+     de seção em azul (.eyebrow) e os botões, que já têm 11px. */
+  --rotulo-tamanho: 11px;
+  --rotulo-espaco: 0.14em;
 
   /* --- Ritmo / layout --- */
   --gutter: clamp(20px, 4.4vw, 64px);
@@ -201,8 +208,8 @@ figure, blockquote { margin: 0; }
 }
 
 .label {
-  font-size: 10px;
-  letter-spacing: 0.35em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   color: var(--fg-6);
   margin: 0;
@@ -370,7 +377,9 @@ figure, blockquote { margin: 0; }
   transition: color 200ms var(--ease);
 }
 .lang-btn:hover { color: var(--fg); }
-.lang-btn span { opacity: 0.6; font-size: 9px; }
+/* "PT" no tamanho dos itens do menu (era 9px, a 60% de opacidade); só a
+   seta continua menor e mais apagada. */
+.lang-btn span[aria-hidden] { opacity: 0.6; font-size: 9px; }
 
 /* ==========================================================================
    Views / transição de rota
@@ -573,8 +582,8 @@ figure, blockquote { margin: 0; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 10px;
-  letter-spacing: 0.3em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   color: var(--fg-5);
   background: none;
@@ -734,7 +743,7 @@ figure, blockquote { margin: 0; }
   margin-top: 12px;
   font-variant-numeric: tabular-nums;
 }
-.stats .label { letter-spacing: 0.4em; color: var(--fg-6); }
+.stats .label { color: var(--fg-6); }
 
 /* Lado a lado, as três células dividem as mesmas linhas: rótulo, número e
    nota. Sem isso, um rótulo que quebra em duas linhas — "Sessões de Uso por
@@ -898,18 +907,17 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 }
 /* O número é o que diz em qual case a pessoa está; no degrau mais apagado
    da escala ele sumia. */
-.case-card__idx { color: var(--fg-3); letter-spacing: 0.3em; }
+.case-card__idx { color: var(--fg-3); letter-spacing: var(--rotulo-espaco); }
 .case-card__dot { color: var(--fg-8); }
-.case-card__client { color: var(--fg-4); letter-spacing: 0.2em; text-transform: uppercase; }
-.case-card__also { color: var(--fg-6); font-size: 10px; }
+.case-card__client { color: var(--fg-4); letter-spacing: var(--rotulo-espaco); text-transform: uppercase; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .tag {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-pill);
   padding: 6px 12px;
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   color: var(--fg-5);
   transition: border-color 260ms var(--ease), color 260ms var(--ease);
@@ -971,10 +979,14 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
    Antes esta linha era 12px num tom mais claro que a de cima, o que invertia
    a hierarquia: a secundária saltava mais que a principal. */
 .case-card__papel--resto { margin-top: 4px; }
-.case-card__papel span {
+/* Separador entre "Contribuí …" e "Acompanhei …" na mesma linha. Cada nível
+   quebra de linha inteiro, para o rótulo não ficar sozinho no fim dela. */
+.case-card__papel-item { display: inline-block; }
+.case-card__papel-sep { font-style: normal; color: var(--fg-8); margin-inline: 4px; }
+.case-card__papel span:not(.case-card__papel-item) {
   margin-right: 8px;
-  font-size: 10px;
-  letter-spacing: 0.2em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   color: var(--fg-2);
 }
@@ -1092,8 +1104,8 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   color: var(--bg);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 10px;
-  letter-spacing: 0.22em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
@@ -1274,8 +1286,8 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 .wip__etapa-nome {
   position: relative;
   display: block;
-  font-size: 10px;
-  letter-spacing: 0.3em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   line-height: 1.6;
   /* Futuro: o degrau mais baixo da escala que ainda passa de 4.5:1. */
@@ -1353,8 +1365,8 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   font-style: normal;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 10px;
-  letter-spacing: 0.45em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -1490,8 +1502,8 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   align-items: center;
   gap: 8px;
   margin-top: 0;
-  font-size: 11px;
-  letter-spacing: 0.2em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   color: var(--fg-4);
 }
@@ -1674,11 +1686,12 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   padding-block: 48px 0;
 }
 .contato { padding-bottom: 96px; }
-/* A última seção também sobe até o topo, como as outras: sem isto ela parava
-   no meio da tela, porque a página acabava antes. O cabeçalho dela não
-   prendia (ficava o do Sobre lá em cima) e o "Contato" do menu não a trazia
-   para o topo. Com a seção da altura da tela menos o rodapé, a página
-   termina exatamente quando ela chega lá. --rodape-h vem do app.js. */
+/* O título do Contato encosta no topo, como o das outras seções. Para isso
+   a página precisa continuar depois dele por uma tela inteira: sendo a
+   última seção e curta, sem esta altura mínima a página acabava antes, o
+   título parava no meio da tela e o "SOBRE" ficava preso lá em cima. A
+   seção tem a altura da tela menos o rodapé (--rodape-h vem do app.js), o
+   mínimo para isso; o espaço abaixo dos botões é o preço. */
 #contato { min-height: calc(100svh - var(--rodape-h, 0px)); }
 .about > :last-child,
 .contato > :last-child { padding-left: 24px; }
@@ -1703,6 +1716,9 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   border: 1px solid var(--line-strong);
 }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
+/* O <picture> do WebP não forma caixa: o <img> continua medindo como antes. */
+.avatar picture,
+.case-card__thumb picture { display: contents; }
 
 .availability {
   display: inline-flex;
@@ -1817,8 +1833,10 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
    brilho e de peso, sem cor. O azul fica reservado aos títulos e rótulos —
    usado também aqui, disputaria com eles e leria como link.
 
-   São poucas de propósito: cinco marcas num parágrafo, para o olho que
-   passa por cima pegar o essencial sem transformar o texto num mosaico.
+   São poucas de propósito: três marcas no texto (anos de experiência, área
+   de atuação e "design engineer"), para o olho que passa por cima pegar o
+   essencial sem transformar o texto num mosaico. Eram seis, e a ênfase se
+   diluía.
    Contraste: 21:1 no escuro, 19.1:1 no claro. */
 .about__block strong {
   font-weight: 600;
@@ -2008,8 +2026,8 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 .site-footer__cols { display: flex; gap: 80px; flex-wrap: wrap; }
 .site-footer h4 {
   font-family: var(--font-display);
-  font-size: 10px;
-  letter-spacing: 0.4em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   color: var(--fg-6);
   margin-bottom: 16px;
@@ -2347,8 +2365,8 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 .steps li b {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 10px;
-  letter-spacing: 0.28em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   color: var(--fg-5);
   font-variant-numeric: tabular-nums;
 }
@@ -2592,8 +2610,8 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   position: absolute;
   left: 14px; bottom: 12px;
   z-index: 1;
-  font-size: 10px;
-  letter-spacing: 0.22em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   color: #ffffff;
 }
@@ -2662,8 +2680,8 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 }
 
 .flow__idx {
-  font-size: 10px;
-  letter-spacing: 0.28em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   color: var(--fg-5);
 }
 .flow__label {
@@ -2709,8 +2727,8 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 .roles__col--self .roles__title { color: var(--fg); }
 
 .roles__label {
-  font-size: 10px;
-  letter-spacing: 0.28em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   color: var(--fg-5);
 }
@@ -2897,8 +2915,8 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 }
 .quote cite {
   font-style: normal;
-  font-size: 10px;
-  letter-spacing: 0.28em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   color: var(--fg-5);
 }
@@ -2918,8 +2936,8 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 .quote-card p { font-size: 15px; color: var(--fg-2); line-height: 1.55; }
 .quote-card cite {
   font-style: normal;
-  font-size: 10px;
-  letter-spacing: 0.24em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   color: var(--fg-5);
 }
@@ -2951,8 +2969,8 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   background: var(--accent);
 }
 .compare__label {
-  font-size: 10px;
-  letter-spacing: 0.28em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   color: var(--fg-5);
 }
@@ -3108,8 +3126,8 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
-  letter-spacing: 0.28em;
+  font-size: var(--rotulo-tamanho);
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   color: var(--fg-5);
 }
@@ -3338,9 +3356,9 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
 .drawer__label,
 .drawer h4 {
   font-family: var(--font-body);
-  font-size: 10px;
+  font-size: var(--rotulo-tamanho);
   font-weight: 400;
-  letter-spacing: 0.28em;
+  letter-spacing: var(--rotulo-espaco);
   text-transform: uppercase;
   color: var(--fg-5);
   margin: 0 0 14px;
@@ -3359,8 +3377,8 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
 }
 .drawer .main-nav a::after { display: none; }
 .drawer .main-nav a[aria-current="true"] { color: var(--accent); }
-/* Contato tem seção própria dentro do menu; o link ficaria redundante. */
-.drawer .main-nav__item--contato { display: none; }
+/* Contato entra no primeiro nível, depois de Sobre, como no desktop: agora
+   é uma seção da página. O bloco com o e-mail continua abaixo, no menu. */
 
 /* Subitens de Projetos: sempre visíveis, recuados sob o item e presos a um
    filete vertical, como os cargos sob a empresa na lista de experiências.
@@ -3388,10 +3406,15 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
    tempo de execução, então acompanha sozinho. */
 .drawer .theme-switch { width: fit-content; }
 .drawer .theme-switch button { width: 44px; height: 38px; }
-.drawer .lang-btn { margin: 0; padding: 10px 14px; }
+/* No menu mobile, área de toque de 44 × 44px. */
+.drawer .lang-btn { margin: 0; padding: 10px 14px; min-width: 44px; min-height: 44px; justify-content: center; }
 
 /* Contato e social vêm do rodapé: as duas colunas viram duas faixas. */
 .drawer__section--contato { padding: 0; border-top: 0; }
+/* Título do bloco do e-mail: "Contato" no rodapé, "E-mail" no menu, onde
+   "Contato" já é o item de navegação logo acima. */
+.site-footer .rotulo-menu,
+.drawer .rotulo-rodape { display: none; }
 .drawer .site-footer__cols { display: block; gap: 0; }
 .drawer .site-footer__cols > div { padding: 22px 0; border-top: 1px solid var(--line); }
 .drawer .site-footer__cols a { font-size: 14px; color: var(--fg-2); }
@@ -3751,8 +3774,8 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
 }
 
 @media (max-width: 560px) {
-  /* Espaço apertado: "Contato" sai do topo — continua no rodapé. */
-  .main-nav__item--contato { display: none; }
+  /* Espaço apertado: "Contato" sai do header (no menu mobile ele fica). */
+  .site-header .main-nav__item--contato { display: none; }
   .main-nav__lista { gap: 14px; }
   .case-hero { padding-block: 48px; gap: 32px; }
   .brand-mark img { height: 40px; }
