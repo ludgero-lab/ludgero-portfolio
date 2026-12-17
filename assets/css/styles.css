@@ -840,7 +840,9 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   font-variant-numeric: tabular-nums;
 }
 
-.case-list { border-bottom: 1px solid var(--line); }
+/* Sem filete de fechamento: logo abaixo vem o título da seção seguinte, que
+   já abre com o seu. Com os dois, o título ficava entre duas linhas. As três
+   seções de Projetos terminam do mesmo jeito. */
 
 /* Link real em vez de <button>: navegável por teclado, abre em nova aba com
    ctrl/cmd-clique e é anunciado como link — além de liberar marcação de
@@ -1111,10 +1113,11 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 
 /* A mesma moldura do card de case: filete de ponta a ponta, marcador de
    acento sobre ele e o recuo passado para dentro. Sem hover nem fundo, porque
-   aqui o bloco não é um link — a única ação é o colchete. */
+   aqui o bloco não é um link — a única ação é o colchete. Como os cases, só o
+   filete de cima: quem fecha o card é o título da seção seguinte. */
 .wip {
   position: relative;
-  border-block: 1px solid var(--line);
+  border-top: 1px solid var(--line);
   margin-inline: calc(var(--gutter) * -1);
   padding: 48px var(--gutter) 56px;
 }
@@ -1170,6 +1173,10 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   align-items: flex-start;
 }
 .wip__col-c .cta-colchete { margin-top: 24px; }
+/* No painel, a coluna do destaque fica sem filete: o painel já começa com
+   um, logo abaixo das etapas. O recuo continua, para o destaque cair na
+   mesma vertical do "Atualizado em" do topo do card. */
+.wip__painel .wip__col-c { border-left: 0; }
 
 /* O mesmo aviso do "Disponível para contratação", com o ponto no acento:
    verde ali quer dizer "livre"; aqui o pulso diz "em curso". */
@@ -3385,6 +3392,7 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
   .wip__col-a { padding-right: 32px; }
   .wip__texto { padding-inline: 0; }
   .wip__col-c { grid-column: 1; border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 24px; }
+  .wip__painel .wip__col-c { border-top: 0; padding-top: 0; }
   /* A grade de terços segue valendo; só o respiro entre nav e texto encolhe. */
   .case-body > .case-nav { padding-right: 28px; }
   .kpi-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3427,7 +3435,9 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
   .wip { padding-block: 40px 48px; }
   .wip__grid { grid-template-columns: 1fr; row-gap: 24px; }
   .wip__col-a { padding-right: 0; }
-  .wip__col-c { grid-column: 1; }
+  /* Numa coluna só, o "Atualizado em" segue o texto sem filete: o intervalo
+     da grade basta, e o card não acumula linhas. */
+  .wip__col-c { grid-column: 1; border-top: 0; padding-top: 0; }
   .wip__dica { margin-top: 40px; }
   .wip__linha { grid-template-columns: 1fr; margin-top: 20px; padding-top: 0; }
   .wip__linha li { padding: 0 0 28px; }
