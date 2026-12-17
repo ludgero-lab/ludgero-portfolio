@@ -109,6 +109,16 @@ no nível do documento (o Figma exporta o fundo da página junto).
 Barlow 900, branco sobre preto), de ponta a ponta, porque o sistema arredonda
 os cantos. É o que aparece nos Favoritos do Safari e na tela de início.
 
+No `<head>`, o ícone de favoritos vem antes do favicon, com o endereço
+completo, e o `manifest.webmanifest` (na raiz) aponta para o mesmo PNG: o
+Safari do iPhone chegou a mostrar nos Favoritos uma foto da página no lugar
+do ícone, e o quadrado preto era a página antes de o conteúdo aparecer.
+
+O mesmo PNG de 180px também é declarado como favicon (`rel="icon"`): os
+Favoritos do Safari usam o favicon quando ele é grande o bastante, e o de 32px
+não era (um site de referência com favicon de 64px e sem apple-touch-icon
+aparece com a imagem).
+
 O favicon da aba também é PNG (`favicon-32.png`, com os cantos arredondados).
 Ele era um SVG com o LRA em texto: num ícone a fonte da página não carrega, e
 o Safari do iPhone, que preferia o SVG, mostrava só o quadrado preto. Os dois
@@ -405,7 +415,7 @@ do `i18n.js`; a data do "Atualizado em" é `wip.data`.
   na linha, logo acima, e o leitor de tela recebe o nome pela aba
   (`aria-labelledby`).
 - **Altura que acompanha (desde dez/2026)**: a caixa tem a altura do painel
-  aberto, para o fim da seção ficar no respiro das outras (148px até Mais
+  aberto, para o fim da seção ficar no respiro das outras (86px até Mais
   Projetos). Na troca a altura anda em 280ms; a linha e o painel não se
   mexem, só o que vem abaixo. O item a seguir descreve a versão anterior.
 - **Altura estável, sem rolagem (até dez/2026)**: em qualquer largura o painel fica embaixo da

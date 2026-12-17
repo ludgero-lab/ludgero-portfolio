@@ -46,8 +46,7 @@
      uma vez, em vez de misturado.
 
      Formato: data da publicação e uma letra, para o caso de duas no mesmo dia. -->
-<link rel="stylesheet" href="assets/css/styles.css?v=20261217g">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261217i">
 <!-- Favicon e ícone de favoritos, os dois em PNG, com o mesmo desenho: LRA
      em Barlow 900, branco sobre preto.
 
@@ -62,8 +61,23 @@
 
      O ?v= existe porque o Safari do iPhone guarda o ícone de cada site e não
      o busca de novo só porque o arquivo mudou: com um endereço novo, ele
-     trata o ícone como outro. Trocou o desenho, sobe o número. -->
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+     trata o ícone como outro. Trocou o desenho, sobe o número.
+
+     O ícone de favoritos vem antes do favicon, com o endereço completo, e o
+     manifesto aponta para ele também: o Safari do iPhone mostrava nos
+     Favoritos uma foto da página no lugar do ícone (o quadrado preto, que é
+     a página antes de o conteúdo aparecer), e versões recentes do iOS leem o
+     ícone também do manifesto.
+
+     O PNG de 180px também é declarado como favicon. Um site de referência,
+     que só tem um favicon de 64px e nenhum apple-touch-icon, aparece com a
+     imagem nos Favoritos do iPhone: o Safari usa o favicon, desde que ele
+     seja grande o bastante, e o de 32px não era. Na aba do computador o
+     navegador escolhe o tamanho mais próximo, então continua no de 32px. -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://ludgeroabilino.com.br/apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+<link rel="manifest" href="manifest.webmanifest">
 
 <script>
   /* Aplica o tema antes da primeira pintura para não haver flash.
@@ -588,10 +602,10 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- O mesmo ?v= do <link> do <head>. Ver a nota lá sobre por que existe. -->
-<script src="assets/js/i18n.js?v=20261217g"></script>
-<script src="assets/js/tool-icons.js?v=20261217g"></script>
-<script src="assets/js/cases.js?v=20261217g"></script>
-<script src="assets/js/app.js?v=20261217g"></script>
+<script src="assets/js/i18n.js?v=20261217i"></script>
+<script src="assets/js/tool-icons.js?v=20261217i"></script>
+<script src="assets/js/cases.js?v=20261217i"></script>
+<script src="assets/js/app.js?v=20261217i"></script>
 
 <!-- Cloudflare Web Analytics: sem cookies e sem identificar ninguém, então
      não exige aviso de consentimento.

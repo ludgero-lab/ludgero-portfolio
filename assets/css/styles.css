@@ -858,6 +858,13 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   position: relative;
   transition: background-color 320ms var(--ease);
 }
+/* Fim de seção: o último card não leva o recuo de baixo. Quem separa uma
+   seção da outra é o cabeçalho da seguinte (72px de margem e 12px de
+   recuo), o mesmo intervalo que fica entre o hero e Cases de Destaque. Com
+   os 64px do card somados, o fim das seções de Projetos ficava a 148px do
+   título seguinte, contra 86px no começo de Cases. Os 64px continuam entre
+   um case e o outro. */
+.case-list > .case-card:last-child { padding-bottom: 0; }
 /* Marcador de acento sobre a divisa, no eixo do conteúdo — o mesmo recurso
    que abre cada período na linha do tempo. É ele que faz o olho perceber que
    ali começa outro case. */
@@ -1111,13 +1118,14 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
    acento sobre ele e o recuo passado para dentro. Sem hover nem fundo, porque
    aqui o bloco não é um link — a única ação é o colchete. Como os cases, só o
    filete de cima: quem fecha o card é o título da seção seguinte. O respiro
-   é o do card de case, em todas as larguras (48px até o conteúdo, 64px até a
-   seção seguinte), para as três seções de Projetos terem o mesmo ritmo. */
+   é o do card de case, em todas as larguras: 48px até o conteúdo e, como o
+   último case, nada embaixo; o intervalo até a seção seguinte é o do
+   cabeçalho dela, o mesmo do começo de Cases de Destaque. */
 .wip {
   position: relative;
   border-top: 1px solid var(--line);
   margin-inline: calc(var(--gutter) * -1);
-  padding: 48px var(--gutter) 64px;
+  padding: 48px var(--gutter) 0;
 }
 .wip::after {
   content: "";
@@ -1354,7 +1362,7 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 /* --- Painel da etapa -------------------------------------------------------
    Embaixo da linha, atrás de um filete de ponta a ponta como o de cima do
    card. Só o painel aberto ocupa espaço, então a caixa tem a altura dele e
-   o fim da seção fica no mesmo respiro das outras (148px até o título
+   o fim da seção fica no mesmo respiro das outras (86px até o título
    seguinte). Antes a caixa reservava a altura do painel mais alto, e as
    etapas curtas deixavam até 110px a mais antes de Mais Projetos. Na troca,
    a altura anda com uma transição (app.js, animarAltura): a linha e o
@@ -1420,11 +1428,12 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
    jeito; sem o marcador de acento, que lá anuncia cada case.
 
    Três colunas de ponta a ponta, só de texto, e a chamada para o perfil no
-   Behance embaixo. O respiro é o do card de case, em todas as larguras. */
+   Behance embaixo. O respiro é o do card de case, em todas as larguras:
+   48px até o conteúdo e nada embaixo, como o último case. */
 .outros {
   border-top: 1px solid var(--line);
   margin-inline: calc(var(--gutter) * -1);
-  padding: 48px var(--gutter) 64px;
+  padding: 48px var(--gutter) 0;
 }
 .outros__lista {
   display: grid;
@@ -3515,10 +3524,11 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
   .case-card__col-c { grid-column: 1; grid-row: auto; padding-right: 0; }
   .case-card__col-b { order: -1; }
   .about { grid-template-columns: 1fr; gap: 40px; }
-  /* Sem grude no topo, mas o alinhamento pela foto continua valendo: em
-     coluna única o retrato fica na margem e o texto e o botão seguem
-     centrados sob ele. */
-  .about__aside { position: static; }
+  /* Sem grude no topo, e o bloco inteiro (foto, disponibilidade e "Ver
+     currículo") vai para o centro da tela: em coluna única, no celular, o
+     botão fica ao alcance do polegar de quem segura com a mão direita ou com
+     a esquerda. O texto do Sobre continua alinhado à esquerda, abaixo. */
+  .about__aside { position: static; justify-self: center; }
   /* Em andamento: tudo empilha na mesma ordem e a linha do tempo fica de pé.
      Cada trecho do trilho passa a descer do seu ponto até o próximo; o último
      some, porque na vertical não há borda para ele seguir. */
