@@ -107,10 +107,13 @@ no nível do documento (o Figma exporta o fundo da página junto).
 
 `apple-touch-icon.png`, na raiz: 180 × 180px, o desenho do favicon (LRA em
 Barlow 900, branco sobre preto), de ponta a ponta, porque o sistema arredonda
-os cantos. É o que aparece nos Favoritos do Safari e na tela de início. O iOS
-ignora o favicon em SVG; sem esse PNG, mostrava um quadrado preto. Foi
-desenhado num canvas da própria página, com a Barlow carregada; se o favicon
-mudar, o PNG precisa ser refeito.
+os cantos. É o que aparece nos Favoritos do Safari e na tela de início.
+
+O favicon da aba também é PNG (`favicon-32.png`, com os cantos arredondados).
+Ele era um SVG com o LRA em texto: num ícone a fonte da página não carrega, e
+o Safari do iPhone, que preferia o SVG, mostrava só o quadrado preto. Os dois
+PNG foram desenhados num canvas da própria página, com a Barlow carregada; se
+o desenho mudar, os dois precisam ser refeitos.
 
 ## Sistema de temas
 

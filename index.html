@@ -47,13 +47,18 @@
 
      Formato: data da publicação e uma letra, para o caso de duas no mesmo dia. -->
 <link rel="stylesheet" href="assets/css/styles.css?v=20261217f">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><text x='50' y='68' font-family='Barlow,sans-serif' font-weight='900' font-size='46' fill='%23fff' text-anchor='middle'>LRA</text></svg>">
-<!-- Ícone de favoritos e da tela de início (iPhone, iPad e Android). O
-     iOS não usa o favicon em SVG acima: sem um PNG, ele mostrava um quadrado
-     preto nos Favoritos do Safari. É o mesmo desenho do favicon (LRA em
-     Barlow 900, branco sobre preto), em 180 × 180px e de ponta a ponta: o
-     próprio sistema arredonda os cantos. Fica na raiz porque o iOS também
-     procura /apple-touch-icon.png sozinho. -->
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<!-- Favicon e ícone de favoritos, os dois em PNG, com o mesmo desenho: LRA
+     em Barlow 900, branco sobre preto.
+
+     O favicon era um SVG com o LRA escrito como texto. Num ícone a fonte da
+     página não carrega, e o Safari do iPhone, que preferia esse SVG ao PNG
+     abaixo, mostrava nos Favoritos só o quadrado preto. Em PNG o LRA já vem
+     desenhado. O de 32px leva os cantos arredondados do SVG antigo, para a
+     aba ficar como era; o de 180px, para favoritos e tela de início (iPhone,
+     iPad e Android), vai de ponta a ponta, porque o sistema arredonda os
+     cantos. Fica na raiz porque o iOS também procura /apple-touch-icon.png
+     sozinho. Se o desenho mudar, os dois PNG precisam ser refeitos. -->
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <script>
