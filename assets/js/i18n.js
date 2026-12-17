@@ -155,19 +155,13 @@
       pt: "Procuro times multidisciplinares em que eu possa somar minha experiência, seja em equipes já estruturadas ou em times que ainda estão se formando. Acredito que o design contribui mais quando participa das decisões de produto, e isso acontece com mais naturalidade em ambientes com espaço para colaboração, aprendizado e conversas honestas. Quero seguir evoluindo ao lado de boas pessoas, construindo produtos digitais que resolvam problemas reais e gerem impacto consistente para o negócio.",
       en: "I'm looking for multidisciplinary teams where I can add my experience, whether in already established teams or in teams that are still taking shape. I believe design contributes most when it takes part in product decisions, and that happens more naturally in environments with room for collaboration, learning and honest conversations. I want to keep growing alongside good people, building digital products that solve real problems and deliver consistent impact for the business."
     },
-    "sobre.whats":      { pt: "Fale comigo no WhatsApp", en: "Message me on WhatsApp" },
     "sobre.whatsNota":  { pt: "(abre em nova aba)",    en: "(opens in a new tab)" },
-    // Mensagem pré-preenchida, já codificada para URL.
+    // Mensagem pré-preenchida do WhatsApp (seção de Contato), já codificada para URL.
     // pt: "Olá, Ludgero! Vi seu portfólio e gostaria de conversar."
     // en: "Hi Ludgero! I saw your portfolio and would like to talk."
     "sobre.whatsLink": {
       pt: "https://wa.me/5541996556391?text=Ol%C3%A1%2C%20Ludgero!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar.",
       en: "https://wa.me/5541996556391?text=Hi%20Ludgero!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk."
-    },
-
-    "sobre.busco.fecho": {
-      pt: "Se essa forma de pensar design e produto combina com os desafios da sua equipe, vamos conversar.",
-      en: "If this way of thinking about design and product fits your team's challenges, let's talk."
     },
 
     /* --- Experiência ---------------------------------------------------- */
@@ -208,6 +202,14 @@
 
     /* --- Rodapé --------------------------------------------------------- */
     "rodape.contato":   { pt: "Contato", en: "Contact" },
+
+    // Seção de Contato, no fim da home.
+    "contato.titulo":   { pt: "Contato", en: "Contact" },
+    "contato.chamada":  { pt: "Vamos conversar?", en: "Let's talk?" },
+    "contato.texto": {
+      pt: "Se essa forma de pensar design e produto combina com os desafios da sua equipe, me escreva. O e-mail é o caminho mais direto; se preferir, me chame no WhatsApp ou no LinkedIn.",
+      en: "If this way of thinking about design and product fits your team's challenges, write to me. Email is the most direct way to reach me; if you prefer, message me on WhatsApp or LinkedIn."
+    },
     "rodape.social":    { pt: "Social",  en: "Social" },
     "rodape.copiar":    { pt: "Copiar endereço de e-mail", en: "Copy email address" },
 

@@ -46,7 +46,7 @@
      uma vez, em vez de misturado.
 
      Formato: data da publicação e uma letra, para o caso de duas no mesmo dia. -->
-<link rel="stylesheet" href="assets/css/styles.css?v=20261217i">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261217m">
 <!-- Favicon e ícone de favoritos, os dois em PNG, com o mesmo desenho: LRA
      em Barlow 900, branco sobre preto.
 
@@ -438,28 +438,6 @@
           <div class="about__block reveal">
             <h3 class="eyebrow" data-i18n="sobre.busco.titulo">O Que Busco</h3>
             <p data-i18n="sobre.busco.texto">Procuro times multidisciplinares em que eu possa somar minha experiência, seja em equipes já estruturadas ou em times que ainda estão se formando. Acredito que o design contribui mais quando participa das decisões de produto, e isso acontece com mais naturalidade em ambientes com espaço para colaboração, aprendizado e conversas honestas. Quero seguir evoluindo ao lado de boas pessoas, construindo produtos digitais que resolvam problemas reais e gerem impacto consistente para o negócio.</p>
-            <p class="about__closer" data-i18n="sobre.busco.fecho">Se essa forma de pensar design e produto combina com os desafios da sua equipe, vamos conversar.</p>
-            <!-- A mensagem já vem escrita no campo do WhatsApp, no idioma da
-                 página: quem clica só precisa enviar. O link troca junto com
-                 o idioma, pelo data-i18n-href. -->
-            <a class="cta-colchete"
-               data-umami-event="whatsapp"
-               href="https://wa.me/5541996556391?text=Ol%C3%A1%2C%20Ludgero!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar."
-               data-i18n-href="sobre.whatsLink"
-               target="_blank" rel="noopener noreferrer">
-              <span aria-hidden="true">[</span>
-              <span data-i18n="sobre.whats">Fale comigo no WhatsApp</span>
-              <!-- Seta na diagonal, não para o lado: aqui o clique sai do site
-                   e abre outro aplicativo, e é essa a convenção para link
-                   externo. A seta reta do "Ver case" fica para navegar dentro
-                   do portfólio. Desenhada em SVG porque o glifo ↗ da fonte
-                   sai fino e em outra altura que a do texto. -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7M8.5 7H17v8.5"/>
-              </svg>
-              <span aria-hidden="true">]</span>
-              <span class="sr-only" data-i18n="sobre.whatsNota">(abre em nova aba)</span>
-            </a>
           </div>
 
           <div class="about__block reveal">
@@ -537,6 +515,68 @@
 
       </div>
     </section>
+
+    <!-- Contato: o fecho da página, entre as experiências e o rodapé. É uma
+         seção principal (está no menu), então segue o Sobre: título da seção
+         no cabeçalho preso e a mesma grade. A chamada "Vamos conversar?",
+         grande, ocupa a coluna da foto; na coluna do texto vem um bloco do
+         Sobre (parágrafo de corpo). O e-mail, o caminho mais direto, vem com
+         o botão de copiar ao lado;
+         WhatsApp e LinkedIn vêm abaixo, como botões, porque abrem outro
+         aplicativo.
+
+         O texto abre com a frase que fechava o "O que busco" ("vamos
+         conversar"), que saiu de lá junto com o link do WhatsApp: as duas
+         coisas repetiam esta seção, logo abaixo.
+
+         Sem formulário de mensagem: num site estático ele dependeria de um
+         serviço de terceiros para entregar o texto, e quem recruta costuma
+         preferir escrever do próprio e-mail. A âncora #contato, que era do
+         rodapé, passou para cá. -->
+    <section class="wrap" id="contato" aria-labelledby="contato-title">
+      <div class="section-head reveal">
+        <h2 class="eyebrow" id="contato-title" data-i18n="contato.titulo">Contato</h2>
+      </div>
+      <div class="contato">
+        <h3 class="contato__chamada reveal" data-i18n="contato.chamada">Vamos conversar?</h3>
+        <div class="about__block contato__corpo reveal" style="--reveal-delay:90ms">
+          <p data-i18n="contato.texto">Se essa forma de pensar design e produto combina com os desafios da sua equipe, me escreva. O e-mail é o caminho mais direto; se preferir, me chame no WhatsApp ou no LinkedIn.</p>
+          <span class="mail-row contato__email">
+            <a href="mailto:ludgero.ra@gmail.com" data-umami-event="email" data-umami-event-local="contato">ludgero.ra@gmail.com</a>
+            <button type="button" class="copy-btn"
+                    data-email="ludgero.ra@gmail.com" aria-label="Copiar endereço de e-mail" data-i18n-aria="rodape.copiar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="12" height="12" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+            </button>
+          </span>
+          <div class="contato__acoes">
+            <a class="btn-ghost"
+               data-umami-event="whatsapp" data-umami-event-local="contato"
+               href="https://wa.me/5541996556391?text=Ol%C3%A1%2C%20Ludgero!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar."
+               data-i18n-href="sobre.whatsLink"
+               target="_blank" rel="noopener noreferrer">
+              <span>WhatsApp</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M8.5 7H17v8.5"/>
+              </svg>
+              <span class="sr-only" data-i18n="sobre.whatsNota">(abre em nova aba)</span>
+            </a>
+            <a class="btn-ghost"
+               data-umami-event="linkedin" data-umami-event-local="contato"
+               href="https://www.linkedin.com/in/ludgero-abilino"
+               target="_blank" rel="noopener noreferrer">
+              <span>LinkedIn</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M8.5 7H17v8.5"/>
+              </svg>
+              <span class="sr-only" data-i18n="sobre.whatsNota">(abre em nova aba)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- ==================================================================== -->
@@ -549,7 +589,7 @@
 <!-- ====================================================================== -->
 <!-- Rodapé                                                                 -->
 <!-- ====================================================================== -->
-<footer class="site-footer" id="contato">
+<footer class="site-footer">
   <div class="site-footer__brand">
     <b>LRA | Product Design</b>
     <small>© 2026</small>
@@ -561,7 +601,7 @@
         <li>
           <span class="mail-row">
             <a href="mailto:ludgero.ra@gmail.com" data-umami-event="email">ludgero.ra@gmail.com</a>
-            <button type="button" class="copy-btn" id="copy-email"
+            <button type="button" class="copy-btn"
                     data-email="ludgero.ra@gmail.com" aria-label="Copiar endereço de e-mail" data-i18n-aria="rodape.copiar">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="12" height="12" rx="2"/>
@@ -602,10 +642,10 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- O mesmo ?v= do <link> do <head>. Ver a nota lá sobre por que existe. -->
-<script src="assets/js/i18n.js?v=20261217i"></script>
-<script src="assets/js/tool-icons.js?v=20261217i"></script>
-<script src="assets/js/cases.js?v=20261217i"></script>
-<script src="assets/js/app.js?v=20261217i"></script>
+<script src="assets/js/i18n.js?v=20261217m"></script>
+<script src="assets/js/tool-icons.js?v=20261217m"></script>
+<script src="assets/js/cases.js?v=20261217m"></script>
+<script src="assets/js/app.js?v=20261217m"></script>
 
 <!-- Cloudflare Web Analytics: sem cookies e sem identificar ninguém, então
      não exige aviso de consentimento.

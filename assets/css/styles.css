@@ -1410,13 +1410,15 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
    cabeçalho preso se salvava, mas o que vinha logo abaixo dele não. */
 .projetos,
 .projetos > section,
-#sobre { scroll-margin-top: var(--header-h, 66px); }
+#sobre,
+#contato { scroll-margin-top: var(--header-h, 66px); }
 /* Descendo, o header se recolhe (o mesmo critério que solta o cabeçalho
    preso para o topo, acima), e a margem que o abrigaria sobrava como uma
    faixa vazia acima do título. O app.js marca o destino só nesse caso. */
 .projetos[data-descendo],
 .projetos > section[data-descendo],
-#sobre[data-descendo] { scroll-margin-top: 0; }
+#sobre[data-descendo],
+#contato[data-descendo] { scroll-margin-top: 0; }
 
 /* ==========================================================================
    HOME — Mais Projetos
@@ -1661,13 +1663,25 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
    `.case-card__col-b` tem de padding. Em proporção, e não em pixels, para o
    alinhamento se manter em qualquer largura — os dois blocos vivem em `.wrap`
    e têm exatamente a mesma medida de linha. */
-.about {
+/* Sem espaço embaixo: o Sobre termina como as seções de Projetos, a 84px do
+   título seguinte (o de Contato). Os 96px que separavam o Sobre do rodapé
+   passaram para o fim da seção de Contato. */
+.about,
+.contato {
   display: grid;
   grid-template-columns: minmax(0, 1.16fr) minmax(0, 1.97fr);
   gap: 0;
-  padding-block: 48px 96px;
+  padding-block: 48px 0;
 }
-.about > :last-child { padding-left: 24px; }
+.contato { padding-bottom: 96px; }
+/* A última seção também sobe até o topo, como as outras: sem isto ela parava
+   no meio da tela, porque a página acabava antes. O cabeçalho dela não
+   prendia (ficava o do Sobre lá em cima) e o "Contato" do menu não a trazia
+   para o topo. Com a seção da altura da tela menos o rodapé, a página
+   termina exatamente quando ela chega lá. --rodape-h vem do app.js. */
+#contato { min-height: calc(100svh - var(--rodape-h, 0px)); }
+.about > :last-child,
+.contato > :last-child { padding-left: 24px; }
 /* A coluna tem a largura do retrato, não a da célula da grade: assim o aviso
    de disponibilidade e o botão do currículo se centram no eixo da foto, e não
    num ponto qualquer da coluna — que é bem mais larga desde que o texto do
@@ -1712,6 +1726,43 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
   box-shadow: 0 0 0 0 var(--ok);
   animation: pulseDot 2.4s var(--ease) infinite;
 }
+/* Contato. A chamada ocupa a coluna da foto do Sobre, com o título dos
+   cases (Barlow 900, caixa alta). Na coluna do texto, um bloco do Sobre: o
+   parágrafo de corpo vem do .about__block, e o e-mail tem o tamanho do nome
+   das empresas nas experiências. */
+.contato__chamada {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--fg);
+  margin: 0;
+  padding-right: 24px;
+}
+/* Sem título de bloco acima, o parágrafo começa rente à chamada. */
+.contato__corpo > p:first-child { margin-top: 0; }
+.contato__email { margin-top: 28px; gap: 12px; flex-wrap: wrap; }
+.contato__email a {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.3;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+  transition: color 200ms var(--ease);
+}
+.contato__email a:hover { color: var(--accent); }
+.contato__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+/* A seta avança na direção em que aponta, como nos links em colchetes. */
+.contato__acoes .btn-ghost:hover svg { transform: translate(2px, -2px); }
+
 @keyframes pulseDot {
   0% { box-shadow: 0 0 0 0 rgba(0, 201, 80, 0.5); }
   70% { box-shadow: 0 0 0 9px rgba(0, 201, 80, 0); }
@@ -1750,7 +1801,7 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 .about__block + .about__block { margin-top: 56px; }
 /* Só os parágrafos de corpo do bloco — o seletor descendente também pegava
    o cargo e a empresa dentro das linhas de experiência. */
-.about__block > p:not(.eyebrow):not(.about__closer) {
+.about__block > p:not(.eyebrow) {
   margin-top: 20px;
   /* 16px, o mesmo corpo de texto dos cases: o site tem um tamanho só para
      parágrafo. A entrelinha segue mais aberta que a dos cases (1,8 contra
@@ -1775,22 +1826,11 @@ body:has(.site-header[data-hidden="true"]) .section-head { top: 0; }
 }
 .about__block .eyebrow { letter-spacing: 0.4em; }
 
-/* Fecho da seção, antes das experiências. */
-.about__closer {
-  margin-top: 40px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(18px, 2vw, 22px);
-  line-height: 1.45;
-  color: var(--fg);
-  max-width: 34ch;
-}
-
-/* Resposta direta ao convite logo acima ("vamos conversar"), na mesma
-   gramática do "[ Ver case → ]" dos cards: colchetes, caixa alta espaçada e a
-   seta que avança no hover. Mesmos tokens, para as duas ações se lerem como
-   uma família. A diferença é que aqui o hover é do próprio link, e não de um
-   card inteiro em volta dele. */
+/* Link em colchetes (hoje, o do Projeto em Andamento), na mesma gramática do
+   "[ Ver case → ]" dos cards: colchetes, caixa alta espaçada e a seta que
+   avança no hover. Mesmos tokens, para as ações se lerem como uma família. A
+   diferença é que aqui o hover é do próprio link, e não de um card inteiro
+   em volta dele. */
 .cta-colchete {
   margin-top: 28px;
   display: inline-flex;
@@ -3483,8 +3523,10 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
      da linha. O Sobre acompanha, para o texto continuar no mesmo eixo da
      imagem. Aqui `.case-card__col-b` perde o padding lateral, então o recuo
      de 24px do texto sai junto. */
-  .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
-  .about > :last-child { padding-left: 0; }
+  .about,
+  .contato { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+  .about > :last-child,
+  .contato > :last-child { padding-left: 0; }
   /* Em andamento: título e texto lado a lado, a ação desce para baixo do
      título com filete por cima — como o KPI desce no card de case. */
   .wip__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 32px; }
@@ -3523,7 +3565,9 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
   .case-card__col-b,
   .case-card__col-c { grid-column: 1; grid-row: auto; padding-right: 0; }
   .case-card__col-b { order: -1; }
-  .about { grid-template-columns: 1fr; gap: 40px; }
+  .about,
+  .contato { grid-template-columns: 1fr; gap: 24px; }
+  .contato__chamada { padding-right: 0; }
   /* Sem grude no topo, e o bloco inteiro (foto, disponibilidade e "Ver
      currículo") vai para o centro da tela: em coluna única, no celular, o
      botão fica ao alcance do polegar de quem segura com a mão direita ou com
@@ -3719,6 +3763,9 @@ body:has(.drawer:not([hidden])) .to-top { opacity: 0; pointer-events: none; }
   .site-header .theme-switch button { width: 28px; }
   .site-header .theme-switch__thumb { width: 28px; }
   .avatar { width: 148px; height: 148px; }
+  /* Os dois botões do Contato dividem a largura da tela: ficam ao alcance do
+     polegar de quem segura com a mão direita ou com a esquerda. */
+  .contato__acoes .btn-ghost { flex: 1 1 0; justify-content: center; }
   .to-top { right: 14px; bottom: 14px; }
 }
 

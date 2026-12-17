@@ -470,6 +470,33 @@ array.
 - **Grade**: 3 colunas a partir de 1024px, 2 a partir de 640px (o terceiro
   card fica sozinho, à esquerda, com a mesma largura), 1 abaixo disso.
 
+## Contato
+
+Seção no fim da home, entre as experiências do Sobre e o rodapé. A âncora
+`#contato` (o item "Contato" do menu) passou do rodapé para ela.
+
+- Seção principal (está no menu), como o Sobre: o título da seção no
+  cabeçalho preso e a mesma grade. A chamada "Vamos conversar?", grande
+  (estilo do título dos cases), ocupa a coluna da foto; o corpo é um bloco do
+  Sobre, na coluna do texto.
+- Altura mínima da tela menos o rodapé (`--rodape-h`, medido no app.js): sem
+  isso a última seção parava no meio da tela, o cabeçalho dela não prendia e
+  o "Contato" do menu não a trazia para o topo.
+- O e-mail é o ponto mais forte, com o botão de copiar ao lado. Os botões de
+  copiar (aqui e no rodapé) usam o mesmo código, pelo `data-email`.
+- WhatsApp e LinkedIn em `btn-ghost`, com a seta diagonal de link externo. No
+  celular os dois dividem a largura, ao alcance do polegar de qualquer mão.
+- Eventos do Umami com os mesmos nomes (`email`, `whatsapp`, `linkedin`) e a
+  propriedade `local=contato`, que separa no painel os cliques desta seção.
+- O texto abre com a frase que fechava o "O que busco" ("Se essa forma de
+  pensar design e produto combina com os desafios da sua equipe…"). Ela saiu
+  do Sobre junto com o link "Fale comigo no WhatsApp", que repetiam esta
+  seção logo abaixo.
+- Sem formulário: num site estático ele dependeria de um serviço de terceiros
+  para entregar a mensagem.
+- Ritmo: o Sobre termina a 84px do título de Contato; os 96px antes do rodapé
+  ficam no fim da seção de Contato.
+
 ## Menu mobile
 
 Abaixo de 860px o topo fica só com a marca e o botão do menu: três filetes

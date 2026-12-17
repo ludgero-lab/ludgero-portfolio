@@ -1239,7 +1239,7 @@
      com data-descendo, que zera a margem no CSS; quem sobe encontra o header
      de volta e mantém a margem. O navegador lê a margem ao começar a rolar,
      então a marca sai logo depois. */
-  const ALVOS_COM_MARGEM = ".projetos, .projetos > section, #sobre";
+  const ALVOS_COM_MARGEM = ".projetos, .projetos > section, #sobre, #contato";
   function marcarDescida(el) {
     if (!el || !el.matches(ALVOS_COM_MARGEM)) return;
     delete el.dataset.descendo;
@@ -1913,8 +1913,8 @@
      11 · Miudezas
      ========================================================================== */
 
-  const copyBtn = $("#copy-email");
-  copyBtn.addEventListener("click", async () => {
+  /* Copiar e-mail: há um botão na seção de Contato e outro no rodapé. */
+  $$(".copy-btn[data-email]").forEach((copyBtn) => copyBtn.addEventListener("click", async () => {
     const email = copyBtn.dataset.email;
     try {
       await navigator.clipboard.writeText(email);
@@ -1924,7 +1924,7 @@
     } catch (e) {
       toast(email);
     }
-  });
+  }));
 
   /* Ao trocar de rota, nenhum vídeo deve continuar tocando fora da tela. */
   window.addEventListener("hashchange", () => $$("video").forEach((v) => v.pause()));
@@ -2044,6 +2044,17 @@
   function medirHeader() {
     alturaHeader = header.offsetHeight;
     document.documentElement.style.setProperty("--header-h", alturaHeader + "px");
+  }
+
+  /* A altura do rodapé também: a seção de Contato, a última, usa para ter a
+     altura da tela menos o rodapé e poder subir até o topo como as outras.
+     Observada, e não medida no resize, porque no mobile o contato e o social
+     saem do rodapé para o menu e ele encolhe. */
+  const rodape = $(".site-footer");
+  if (rodape && "ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--rodape-h", rodape.offsetHeight + "px");
+    }).observe(rodape);
   }
 
   /* Contador da seção de cases: acompanha qual card está à frente enquanto a
