@@ -1258,7 +1258,7 @@
           en: "I reviewed the wireframe changes with her and took the chosen alternative to guerrilla testing. I'm gathering what we learned to adjust the prototype."
         },
         // Atualizar o número a cada nova rodada de testes.
-        destaque: { pt: "2 participantes até agora", en: "2 participants so far" }
+        destaque: { pt: "5 participantes até agora", en: "5 participants so far" }
       },
       {
         id: "design",
